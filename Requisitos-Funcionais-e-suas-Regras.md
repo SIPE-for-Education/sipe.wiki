@@ -548,6 +548,17 @@
 
 **** REGISTRO DE PLANEJAMENTOS
 
+**RF64 O sistema deve permitir o registro de planejamentos emuma abaespecífica.**
+
+**Regras de negócios**
+
+* 
+* 
+* 
+* 
+
+**RF65 O sistema deve permitir o registro da data de entrega do planejamento.**
+
 **Regras de negócios**
 
 * 
@@ -555,82 +566,82 @@
 * 
 * 
 
-**Regras de negócios**
-
-****
-
-* 
-* 
-* 
-* 
-
+**RF66 O sistema deve permitir o registro do horário de entrega do planejamento.**
 
 **Regras de negócios**
 
-****
+* 
+* 
+* 
+* 
 
-* 
-* 
-* 
-* 
+**RF67 O sistema deve permitir o registro da disciplina no planejamento.**
 
 **Regras de negócios**
-
-****
 
 * 
 * 
 * 
 *
 
-**Regras de negócios**
+**RF68 O sistema deve permitir o registro da turma no planejamento.**
 
-****
+**Regras de negócios**
 
 * 
 * 
 * 
 *
 
-**Regras de negócios**
+**RF69 O sistema deve permitir a visualização dos planejamentos cadastrados.**
 
-****
+**Regras de negócios**
 
 * 
 * 
 * 
 *
 
-**Regras de negócios**
+**RF70 O sistema deve atribuir e exibir o status atual de cada plano deaula(ex:
+Rascunho, Enviado, Ajuste Necessário, Aprovado).**
 
-****
+**Regras de negócios**
 
 * 
 * 
 * 
 *
 
-**Regras de negócios**
+**RF71 O sistema deve permitir que o perfil de Coordenação insira comentárioseapontamentos técnicos em planejamentos com status "Enviado".**
 
-****
+**Regras de negócios**
 
 * 
 * 
 * 
 *
 
-**Regras de negócios**
+**RF 72 O sistema deve notificar o professor automaticamente quandoumplanejamento receber o status "Ajuste Necessário" da coordenação.**
 
-****
+**Regras de negócios**
 
 * 
 * 
 * 
 *
 
+**RF73 O sistema deve permitir que a IA realize perguntas estratégicas aoprofessorpara identificar causas de baixo desempenho ou dispersão da turmadurantea edição de um plano.**
+
 **Regras de negócios**
 
-****
+* 
+* 
+* 
+*
+
+**RF74 O sistema deve permitir que o professor reenvie umplano editado, mantendoo histórico de versões e feedbacks anteriores.**
+
+**Regras de negócios**
 
 * 
 * 
