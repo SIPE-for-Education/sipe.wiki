@@ -28,7 +28,7 @@
 ### ESTRUTURA ACADÊMICA
 
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
@@ -37,24 +37,14 @@
 
 ****
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
 * 
 * 
 
-*Regras de negócios*
-
-****
-
-* 
-* 
-* 
-* 
-
-
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -63,7 +53,17 @@
 * 
 * 
 
-*Regras de negócios*
+
+**Regras de negócios**
+
+****
+
+* 
+* 
+* 
+* 
+
+**Regras de negócios**
 
 ****
 
@@ -76,7 +76,7 @@
 ### PLANEJAMENTO DE AULAS
 
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
@@ -85,24 +85,14 @@
 
 ****
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
 * 
 * 
 
-*Regras de negócios*
-
-****
-
-* 
-* 
-* 
-* 
-
-
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -111,16 +101,17 @@
 * 
 * 
 
-*Regras de negócios*
+
+**Regras de negócios**
 
 ****
 
 * 
 * 
 * 
-*
+* 
 
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -129,7 +120,16 @@
 * 
 *
 
-*Regras de negócios*
+**Regras de negócios**
+
+****
+
+* 
+* 
+* 
+*
+
+**Regras de negócios**
 
 ****
 
@@ -142,7 +142,7 @@
 ### INTELIGÊNCIA ARTIFICIAL
 
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
@@ -151,24 +151,14 @@
 
 ****
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
 * 
 * 
 
-*Regras de negócios*
-
-****
-
-* 
-* 
-* 
-* 
-
-
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -177,7 +167,16 @@
 * 
 * 
 
-*Regras de negócios*
+**Regras de negócios**
+
+****
+
+* 
+* 
+* 
+* 
+
+**Regras de negócios**
 
 ****
 
@@ -191,7 +190,7 @@
 
 **RF28**
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
@@ -200,7 +199,7 @@
 
 **RF29**
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
@@ -212,7 +211,7 @@
 
 **RF30**
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
@@ -221,24 +220,14 @@
 
 ****
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
 * 
 * 
 
-*Regras de negócios*
-
-****
-
-* 
-* 
-* 
-* 
-
-
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -247,7 +236,17 @@
 * 
 * 
 
-*Regras de negócios*
+
+**Regras de negócios**
+
+****
+
+* 
+* 
+* 
+* 
+
+**Regras de negócios**
 
 ****
 
@@ -260,7 +259,7 @@
 ### CRONOGRAMA
 
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
@@ -269,14 +268,14 @@
 
 ****
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
 * 
 * 
 
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -286,7 +285,7 @@
 * 
 
 
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -300,7 +299,7 @@
 ### REPOSIÇÃO DE AULAS
 
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
@@ -309,24 +308,14 @@
 
 ****
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
 * 
 * 
 
-*Regras de negócios*
-
-****
-
-* 
-* 
-* 
-* 
-
-
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -335,7 +324,17 @@
 * 
 * 
 
-*Regras de negócios*
+
+**Regras de negócios**
+
+****
+
+* 
+* 
+* 
+* 
+
+**Regras de negócios**
 
 ****
 
@@ -349,7 +348,7 @@
 
 **RF44**
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
@@ -358,14 +357,14 @@
 
 ****
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
 * 
 * 
 
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -375,7 +374,7 @@
 * 
 
 
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -389,7 +388,7 @@
 
 **RF48
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
@@ -398,14 +397,14 @@
 
 ****
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
 * 
 * 
 
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -419,7 +418,7 @@
 
 **RF51**
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
@@ -428,14 +427,14 @@
 
 ****
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
 * 
 * 
 
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -445,44 +444,9 @@
 * 
 
 ***
-### GESTÃO DE LOGIN DE PROFESSORES
+### ACESSO
 
-*Regras de negócios*
-
-* 
-* 
-* 
-* 
-
-****
-
-*Regras de negócios*
-
-* 
-* 
-* 
-* 
-
-*Regras de negócios*
-
-****
-
-* 
-* 
-* 
-* 
-
-
-*Regras de negócios*
-
-****
-
-* 
-* 
-* 
-* 
-
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -491,25 +455,7 @@
 * 
 *
 
-*Regras de negócios*
-
-****
-
-* 
-* 
-* 
-*
-
-*Regras de negócios*
-
-****
-
-* 
-* 
-* 
-*
-
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -519,10 +465,9 @@
 *
 
 ***
-### 
+### GESTÃO DE LOGIN DE PROFESSORES
 
-
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
@@ -531,24 +476,14 @@
 
 ****
 
-*Regras de negócios*
+**Regras de negócios**
 
 * 
 * 
 * 
 * 
 
-*Regras de negócios*
-
-****
-
-* 
-* 
-* 
-* 
-
-
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -557,16 +492,17 @@
 * 
 * 
 
-*Regras de negócios*
+
+**Regras de negócios**
 
 ****
 
 * 
 * 
 * 
-*
+* 
 
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -575,7 +511,7 @@
 * 
 *
 
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -584,7 +520,7 @@
 * 
 *
 
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -593,7 +529,7 @@
 * 
 *
 
-*Regras de negócios*
+**Regras de negócios**
 
 ****
 
@@ -602,7 +538,43 @@
 * 
 *
 
-*Regras de negócios*
+
+**Regras de negócios**
+
+* 
+* 
+* 
+* 
+
+**** REGISTRO DE PLANEJAMENTOS
+
+**Regras de negócios**
+
+* 
+* 
+* 
+* 
+
+**Regras de negócios**
+
+****
+
+* 
+* 
+* 
+* 
+
+
+**Regras de negócios**
+
+****
+
+* 
+* 
+* 
+* 
+
+**Regras de negócios**
 
 ****
 
@@ -611,7 +583,52 @@
 * 
 *
 
-*Regras de negócios*
+**Regras de negócios**
+
+****
+
+* 
+* 
+* 
+*
+
+**Regras de negócios**
+
+****
+
+* 
+* 
+* 
+*
+
+**Regras de negócios**
+
+****
+
+* 
+* 
+* 
+*
+
+**Regras de negócios**
+
+****
+
+* 
+* 
+* 
+*
+
+**Regras de negócios**
+
+****
+
+* 
+* 
+* 
+*
+
+**Regras de negócios**
 
 ****
 
