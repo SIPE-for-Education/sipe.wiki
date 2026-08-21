@@ -20,30 +20,30 @@
 * A senha deve corresponder ao usuário informado._
 * O sistema deve permitir o acesso somente a usuários previamente cadastrados._
 
-**RF03**
+**RF03 O sistema deve permitir a edição de dados dos usuários.**
 
 **Regras de negócios**
 
-* 
-* 
-* 
-* 
+* O usuário pode alterar nome, e-mail e outros dados pessoais.
+* O novo e-mail não pode pertencer a outro usuário.
+* O e-mail informado deve possuir formato válido.
+* Alterações de dados devem ser aplicadas somente após confirmação.
 
-**RF04**
+**RF04 O sistema deve permitir a desativação de usuários.**
 
 **Regras de negócios**
 
-* 
-* 
-* 
-* 
+* O usuário desativado não poderá realizar login.
+* A desativação não deve apagar os dados cadastrados.
+* Usuários desativados podem ser reativados posteriormente.
+* A desativação deve alterar o status da conta para inativo.
 
-**RF05**
+**RF05 O sistema deve permitir a definição de perfis de acesso.**
 
-* 
-* 
-* 
-* 
+* Cada usuário deve possuir um perfil de acesso.
+* Cada perfil deve possuir permissões específicas.
+* Um usuário pode ter apenas um perfil principal.
+* As permissões devem determinar quais funcionalidades o usuário pode acessar.
 
 ***
 ### INSTITUIÇÕES E SISTEMA DE ENSINO
