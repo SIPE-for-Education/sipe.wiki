@@ -22,3 +22,600 @@
 
 ***
 ### INSTITUIÇÕES E SISTEMA DE ENSINO
+
+
+***
+### ESTRUTURA ACADÊMICA
+
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+****
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+***
+### PLANEJAMENTO DE AULAS
+
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+****
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+***
+### INTELIGÊNCIA ARTIFICIAL
+
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+****
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+***
+### ESTRATÉGIAS PEDAGÓGICAS
+
+**RF28**
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+**RF29**
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+***
+### AVALIAÇÕES
+
+**RF30**
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+****
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+***
+### CRONOGRAMA
+
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+****
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+
+***
+### REPOSIÇÃO DE AULAS
+
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+****
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+***
+### CHATBOT
+
+**RF44**
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+****
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+***
+### RELATÓRIOS
+
+**RF48
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+****
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+***
+### NOTIFICAÇÕES
+
+**RF51**
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+****
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+***
+### GESTÃO DE LOGIN DE PROFESSORES
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+****
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+***
+### 
+
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+****
+
+*Regras de negócios*
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+* 
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
+
+*Regras de negócios*
+
+****
+
+* 
+* 
+* 
+*
