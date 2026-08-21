@@ -457,7 +457,6 @@
 
 **Regras de negócios**
 
-****
 
 * 
 * 
@@ -467,6 +466,19 @@
 ***
 ### GESTÃO DE LOGIN DE PROFESSORES
 
+**RF56 O sistema deve permitir que o administrador crie contas de acessoparaprofessores.**
+
+**Regras de negócios**
+
+**RF57 O sistema deve permitir que o administrador defina login para professores.**
+
+* 
+* 
+* 
+* 
+
+**RF58 O sistema deve permitir que o administrador defina senha inicial para professores.**
+
 **Regras de negócios**
 
 * 
@@ -474,7 +486,7 @@
 * 
 * 
 
-****
+**RF59 O sistema deve permitir que o professores redefina a senha.**
 
 **Regras de negócios**
 
@@ -483,68 +495,36 @@
 * 
 * 
 
-**Regras de negócios**
-
-****
-
-* 
-* 
-* 
-* 
-
+**RF60 O sistema deve permitir que o administrador ative contas de professores.**
 
 **Regras de negócios**
 
-****
+* 
+* 
+* 
+* 
 
-* 
-* 
-* 
-* 
+**RF61 O sistema deve permitir que o administrador desative contas deprofessores.**
 
 **Regras de negócios**
 
-****
 
 * 
 * 
 * 
 *
 
+**RF62 O sistema deve exigir alteração de senha no primeiro acesso.**
+
 **Regras de negócios**
 
-****
 
 * 
 * 
 * 
 *
 
-**Regras de negócios**
-
-****
-
-* 
-* 
-* 
-*
-
-**Regras de negócios**
-
-****
-
-* 
-* 
-* 
-*
-
-
-**Regras de negócios**
-
-* 
-* 
-* 
-* 
+**RF63 O sistema deve enviar credenciais de acesso ao professor.**
 
 **** REGISTRO DE PLANEJAMENTOS
 
