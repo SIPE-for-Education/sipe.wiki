@@ -606,7 +606,7 @@
 * 
 *
 
-**** REGISTRO DE PLANEJAMENTOS
+**REGISTRO DE PLANEJAMENTOS**
 
 **RF64 O sistema deve permitir o registro de planejamentos emuma abaespecífica.**
 
