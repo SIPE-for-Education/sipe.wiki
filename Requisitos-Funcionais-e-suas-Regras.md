@@ -2,47 +2,47 @@
 ***
 
 
-**RF01 O sistema deve permitir o cadastro de usuários.**
+**RF01 O sistema deve permitir que administradores criem contas de acesso para professores e outros usuários.**
    
 **Regras de negócios**
 
-* O sistema deve exigir nome, e-mail e senha para realizar o cadastro.
-* O e-mail informado deve ser único e válido.
-* A senha deve atender aos critérios mínimos de segurança.
+* A conta deve estar vinculada a um usuário/professor previamente cadastrado
+* O e-mail/login informado deve ser único e válido na plataforma.
+* O perfil de acesso (ex.: Administrador, Professor, Coordenação) deve ser definido no momento da criação.
 * O sistema deve informar se o cadastro foi realizado com sucesso ou se ocorreu algum erro.
 
-**RF02 O sistema deve permitir a autenticação de usuários por login e senha.**
+**RF02 O sistema deve permitir a autenticação de usuários por meio de login e senha.**
 
 **Regras de negócios**
 
-* A senha deve corresponder ao usuário informado._
-* O login deve pertencer a um usuário cadastrado._
-* A senha deve corresponder ao usuário informado._
-* O sistema deve permitir o acesso somente a usuários previamente cadastrados._
+* O acesso só será liberado mediante combinação correta de login e senha válidos.
+* O sistema deve controlar as permissões e funcionalidades visíveis de acordo com o perfil do usuário logado.
+* A senha deve corresponder ao usuário informado.
+* O sistema deve permitir o acesso somente a usuários previamente cadastrados.
 
-**RF03 O sistema deve permitir a edição de dados dos usuários.**
+**RF03 O sistema deve gerenciar credenciais temporárias para novos usuários.**
 
 **Regras de negócios**
 
-* O usuário pode alterar nome, e-mail e outros dados pessoais.
-* O novo e-mail não pode pertencer a outro usuário.
-* O e-mail informado deve possuir formato válido.
+* A senha inicial criada pelo administrador deve atender aos critérios de segurança e ser marcada como temporária.
+* O sistema deve enviar as credenciais de acesso ao e-mail cadastrado do usuário.
+* O sistema deve exigir obrigatoriamente a troca de senha no primeiro acesso antes de liberar as demais funcionalidades. 
 * Alterações de dados devem ser aplicadas somente após confirmação.
 
-**RF04 O sistema deve permitir a desativação de usuários.**
+**RF04 O sistema deve permitir a atualização de dados cadastrais e redefinição de senha.**
 
 **Regras de negócios**
 
-* O usuário desativado não poderá realizar login.
-* A desativação não deve apagar os dados cadastrados.
-* Usuários desativados podem ser reativados posteriormente.
+* O usuário pode alterar seus dados pessoais e redefinir sua senha.
+* A nova senha deve ser diferente da anterior e confirmada pelo usuário.
+* Alterações de e-mail devem garantir que o novo endereço permaneça único.
 * A desativação deve alterar o status da conta para inativo.
 
-**RF05 O sistema deve permitir a definição de perfis de acesso.**
+**RF05 O sistema deve permitir que o administrador altere o status de acesso de uma conta.**
 
-* Cada usuário deve possuir um perfil de acesso.
-* Cada perfil deve possuir permissões específicas.
-* Um usuário pode ter apenas um perfil principal.
+* Contas desativadas ficam impedidas de realizar novos logins, e sessões ativas podem ser encerradas.
+* A desativação não remove os dados históricos do usuário no banco de dados.
+* Contas desativadas podem ser reativadas posteriormente por um administrador.
 * As permissões devem determinar quais funcionalidades o usuário pode acessar.
 
 ***
@@ -84,13 +84,13 @@
 * Os dados devem ser validados.
 * Apenas usuários autorizados podem realizar o cadastro.
 
-**RF10 O sistema deve permitir a integração com sistemas de ensino externos.**
+**RF10 O sistema deve permitir a comunicação e troca de dados com sistemas educacionais externos compatíveis.**
 
 **Regras de negócios**
 
-* O sistema externo deve ser compatível com a integração.
-* A integração deve ser ajustada conforme o tamanho da tela.
-* O sistema deve funcionar como em qualquer dispositivo.
+* A integração deve utilizar protocolos padrão de comunicação, como APIs REST.
+* Falhas ou indisponibilidades na comunicação com sistemas externos devem ser registradas em log.
+* Falhas de comunicação com sistemas externos não devem travar a execução local do SIPE.
 * Falhas na integração devem ser registradas.
 
 
