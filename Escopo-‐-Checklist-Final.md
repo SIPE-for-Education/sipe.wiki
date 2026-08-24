@@ -1,5 +1,3 @@
-# PROJETO SIPE — ESCOPO E CHECKLIST FINAL DO PROJETO
-
 > **Documento Oficial de Alinhamento de Escopo e Entrega Final**  
 > **Data Limite de Homologação:** 27/11/2026  
 > **Repositório:** Projeto SIPE (Sistema Integrado de Planejamento Educacional)
@@ -62,20 +60,20 @@ O desenvolvimento do **PROJETO SIPE** está estruturado em três níveis de prio
 
 ## ****Checklist Final de Entrega — 27/11/2026
 
-### 🎨 1. Produto & Proposta de Valor
+###  1. Produto & Proposta de Valor
 - [ ] Problema e proposta de valor devidamente documentados.
 - [ ] Escopo final consolidado e aprovado.
 - [ ] MVP demonstrável e funcional sem impedimentos.
 - [ ] Fluxos principais (*happy paths*) totalmente operacionais.
 - [ ] Interface gráfica final revisada quanto a Usabilidade (UX/UI).
 
-### 📑 2. Gestão de Requisitos
+###  2. Gestão de Requisitos
 - [ ] Requisitos Funcionais (**RF01–RF74**) rastreados e validados.
 - [ ] Requisitos Funcionais não implementados devidamente justificados no mapa de rastreabilidade.
 - [ ] Requisitos Não Funcionais (**RNF01–RNF23**) validados.
 - [ ] Critérios de aceite devidamente atendidos e homologados.
 
-### 💻 3. Frontend
+###  3. Frontend
 - [ ] Estruturação HTML final em conformidade com padrões semânticos.
 - [ ] Estilização CSS refinada, modular e sem inconsistências.
 - [ ] Scripts JavaScript otimizados e sem erros de execução no console.
@@ -84,14 +82,14 @@ O desenvolvimento do **PROJETO SIPE** está estruturado em três níveis de prio
 - [ ] Layout responsivo testado em múltiplas resoluções (*desktop*, *tablet*, *mobile*).
 - [ ] Suporte e alternância do Tema Claro/Escuro (*Dark/Light mode*) homologados.
 
-### 🗄️ 4. Engenharia de Dados
+###  4. Engenharia de Dados
 - [ ] Diagramas **MER / DER** atualizados no repositório.
 - [ ] Modelo Lógico de Dados documentado.
 - [ ] Scripts **DDL** (Criação de Tabelas, Índices, *Constraints*) revisados.
 - [ ] Chaves Primárias (PKs) e Estrangeiras (FKs) auditadas.
 - [ ] Integridade referencial e validação de restrições de dados executadas.
 
-### 🛡️ 5. Segurança & Governança
+###  5. Segurança & Governança
 - [ ] Módulo de Autenticação validado e protegido.
 - [ ] Controle de Autorização e Granularidade por Perfis configurado.
 - [ ] Criptografia/Hashing para proteção de dados sensíveis e senhas.
@@ -99,14 +97,14 @@ O desenvolvimento do **PROJETO SIPE** está estruturado em três níveis de prio
 - [ ] Histórico e trilha de auditoria de alterações operacionais.
 - [ ] Adequação às diretrizes da **LGPD** (Privacidade, Consentimento, Exclusão).
 
-### 🧪 6. Qualidade & Testes
+###  6. Qualidade & Testes
 - [ ] Execução de baterias de testes funcionais.
 - [ ] Mapeamento e correção de bugs críticos/bloqueantes.
 - [ ] Avaliação de desempenho e tempo de resposta das rotas principais.
 - [ ] Feedback visual de carregamento e estado de erro (*Toast*, *Spinners*, *Alerts*).
 - [ ] Mecanismos de tratamento e recuperação graciosa após falhas.
 
-### 📚 7. Documentação Técnico-Acadêmica
+###  7. Documentação Técnico-Acadêmica
 - [ ] Documento de Requisitos atualizado no repositório.
 - [ ] Arquitetura da Solução detalhada (Diagramas de Componentes/Implantação).
 - [ ] Dicionário do Banco de Dados atualizado.
@@ -115,7 +113,7 @@ O desenvolvimento do **PROJETO SIPE** está estruturado em três níveis de prio
 - [ ] Histórico e memórias das *Sprints* registradas.
 - [ ] Repositório do GitHub organizado, limpo e com *Commits* padronizados.
 
-### 🎤 8. Apresentação & Homologação
+###  8. Apresentação & Homologação
 - [ ] Roteiro e *script* da apresentação elaborados.
 - [ ] Apresentação gráfica (Slides) concluída.
 - [ ] Ambiente e massa de dados de demonstração (*Demo*) devidamente preparados.
