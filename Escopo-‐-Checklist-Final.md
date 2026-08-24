@@ -58,7 +58,7 @@ O desenvolvimento do **PROJETO SIPE** está estruturado em três níveis de prio
 
 ---
 
-## ****Checklist Final de Entrega — 27/11/2026
+## Checklist Final de Entrega — 27/11/2026
 
 ###  1. Produto & Proposta de Valor
 - [ ] Problema e proposta de valor devidamente documentados.
