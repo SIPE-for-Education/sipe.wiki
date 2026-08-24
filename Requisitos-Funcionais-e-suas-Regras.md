@@ -1,4 +1,4 @@
-### AUTENTIFICAÇÃO DE USUÁRIOS
+### AUTENTIFICAÇÃO E GESTÃO DE ACESSOS
 ***
 
 
@@ -182,7 +182,7 @@
 * O novo plano deve possuir identificação própria.
 * O plano original não pode ser modificado durante a duplicação.
 
-**RF20 O sistema deve permitir a associação de conteúdos ao plano deaula.**
+**RF20 O sistema deve permitir a associação de conteúdos ao plano de aula.**
 
 **Regras de negócios**
 
@@ -191,7 +191,7 @@
 * O professor pode remover conteúdos associados.
 * A ordem dos conteúdos pode ser definida pelo professor.
 
-**RF21 O sistema deve permitir a associação de objetivos ao plano deaula.**
+**RF21 O sistema deve permitir a associação de objetivos ao plano de aula.**
 
 **Regras de negócios**
 
@@ -269,7 +269,7 @@
 * A estratégia deve possuir descrição.
 * A estratégia pode possuir uma categoria pedagógica.
 
-**RF29 O sistema deve permitir a associação de estratégias ao plano deaula.**
+**RF29 O sistema deve permitir a associação de estratégias ao plano de aula.**
 
 **Regras de negócios**
 
@@ -535,83 +535,9 @@
 * O aplicativo deve permitir o recebimento de notificações.
 
 ***
-### GESTÃO DE LOGIN DE PROFESSORES
-
-**RF56 O sistema deve permitir que o administrador crie contas de acesso para professores.**
-
-**Regras de negócios**
-
-* A conta deve estar vinculada a um professor cadastrado.
-* Cada professor deve possuir uma conta própria.
-* O administrador deve definir o perfil da conta.
-* A conta deve possuir um status de acesso.
-
-**RF57 O sistema deve permitir que o administrador defina login para professores.**
-
-**Regras de negócios**
-
-* O login deve ser único.
-* O administrador pode utilizar o nome ou identificador do professor.
-* O login não deve possuir espaços.
-* O sistema deve informar quando o login escolhido já estiver em uso.
-
-**RF58 O sistema deve permitir que o administrador defina senha inicial para professores.**
-
-**Regras de negócios**
-
-* A senha inicial deve possuir tamanho mínimo definido.
-* A senha deve conter caracteres conforme a política de segurança.
-* A senha inicial deve ser diferente de dados públicos do professor.
-* A senha deve ser marcada como temporária.
-
-**RF59 O sistema deve permitir que o professores redefina a senha.**
-
-**Regras de negócios**
-
-* O professor deve informar sua identificação para iniciar a redefinição.
-* A redefinição deve invalidar a senha anterior.
-* A nova senha deve ser diferente da senha anterior.
-* O sistema deve solicitar confirmação da nova senha.
-
-**RF60 O sistema deve permitir que o administrador ative contas de professores.**
-
-**Regras de negócios**
-
-* O administrador deve selecionar a conta desejada.
-* A conta ativada deve permitir autenticação.
-* O professor deve receber a informação da ativação.
-* O status deve mudar para ativo.
-
-**RF61 O sistema deve permitir que o administrador desative contas de professores.**
-
-**Regras de negócios**
-
-* O administrador deve selecionar a conta desejada.
-* A conta desativada não deve permitir novos logins.
-* Sessões ativas podem ser encerradas.
-* A conta pode ser reativada posteriormente.
-
-**RF62 O sistema deve exigir alteração de senha no primeiro acesso.**
-
-**Regras de negócios**
-
-* O sistema deve identificar o primeiro acesso.
-* A alteração deve ser obrigatória.
-* A senha temporária deve deixar de funcionar após a troca.
-*O acesso completo deve ser liberado depois da alteração.
-
-**RF63 O sistema deve enviar credenciais de acesso ao professor.**
-
-**Regras de negócios**
-
-* O professor deve possuir um meio de contato cadastrado.
-* O sistema deve informar o login criado.
-* O envio deve ocorrer após a criação da conta.
-* O sistema deve informar se o envio não for concluído.
-
 **REGISTRO DE PLANEJAMENTOS**
 
-**RF64 O sistema deve permitir o registro de planejamentos em uma aba específica.**
+**RF56 O sistema deve permitir o registro de planejamentos em uma aba específica.**
 
 **Regras de negócios**
 
@@ -620,7 +546,7 @@
 * Os planejamentos devem aparecer em ordem definida.
 * A aba deve apresentar o status de cada planejamento.
 
-**RF65 O sistema deve permitir o registro da data de entrega do planejamento.**
+**RF57 O sistema deve permitir o registro da data de entrega do planejamento.**
 
 **Regras de negócios**
 
@@ -629,7 +555,7 @@
 * A data deve ser apresentada no planejamento.
 * Reenvios devem possuir sua própria data.
 
-**RF66 O sistema deve permitir o registro do horário de entrega do planejamento.**
+**RF58 O sistema deve permitir o registro do horário de entrega do planejamento.**
 
 **Regras de negócios**
 
@@ -638,7 +564,7 @@
 * O professor não deve alterar o horário registrado.
 * Reenvios devem possuir seu próprio horário
 
-**RF67 O sistema deve permitir o registro da disciplina no planejamento.**
+**RF59 O sistema deve permitir o registro da disciplina no planejamento.**
 
 **Regras de negócios**
 
@@ -647,7 +573,7 @@
 * A disciplina selecionada deve aparecer no planejamento.
 * A alteração da disciplina pode exigir novo envio.
 
-**RF68 O sistema deve permitir o registro da turma no planejamento.**
+**RF60 O sistema deve permitir o registro da turma no planejamento.**
 
 **Regras de negócios**
 
@@ -656,7 +582,7 @@
 * A turma deve estar vinculada ao professor.
 * A turma selecionada deve aparecer no planejamento.
 
-**RF69 O sistema deve permitir a visualização dos planejamentos cadastrados.**
+**RF61 O sistema deve permitir a visualização dos planejamentos cadastrados.**
 
 **Regras de negócios**
 
@@ -665,7 +591,7 @@
 * A lista deve permitir busca por identificação.
 * O usuário pode abrir um planejamento para consultar seus detalhes.
 
-**RF70 O sistema deve atribuir e exibir o status atual de cada plano de aula(ex: Rascunho, Enviado, Ajuste Necessário, Aprovado).**
+**RF62 O sistema deve atribuir e exibir o status atual de cada plano de aula(ex: Rascunho, Enviado, Ajuste Necessário, Aprovado).**
 
 **Regras de negócios**
 
@@ -674,7 +600,7 @@
 * O envio deve alterar o status para "Enviado".
 * A Coordenação pode alterar o status para "Ajuste Necessário" ou "Aprovado".
 
-**RF71 O sistema deve permitir que o perfil de Coordenação insira comentários e apontamentos técnicos em planejamentos com status "Enviado".**
+**RF63 O sistema deve permitir que o perfil de Coordenação insira comentários e apontamentos técnicos em planejamentos com status "Enviado".**
 
 **Regras de negócios**
 
@@ -683,7 +609,7 @@
 * Um planejamento pode possuir vários apontamentos.
 * A Coordenação pode indicar pontos que precisam de alteração.
 
-**RF 72 O sistema deve notificar o professor automaticamente quandoumplanejamento receber o status "Ajuste Necessário" da coordenação.**
+**RF 64 O sistema deve notificar o professor automaticamente quando um planejamento receber o status "Ajuste Necessário" da coordenação.**
 
 **Regras de negócios**
 
@@ -692,7 +618,7 @@
 * O professor deve receber o aviso em seu canal cadastrado.
 * O professor deve poder acessar o planejamento pela notificação.
 
-**RF73 O sistema deve permitir que a IA realize perguntas estratégicas aoprofessorpara identificar causas de baixo desempenho ou dispersão da turmadurantea edição de um plano.**
+**RF65 O sistema deve permitir que a IA realize perguntas estratégicas ao professor para identificar causas de baixo desempenho ou dispersão da turma durante a edição de um plano.**
 
 **Regras de negócios**
 
@@ -701,7 +627,7 @@
 * O professor deve poder responder ou ignorar uma pergunta.
 * As respostas podem gerar recomendações para o planejamento.
 
-**RF74 O sistema deve permitir que o professor reenvie umplano editado, mantendoo histórico de versões e feedbacks anteriores.**
+**RF66 O sistema deve permitir que o professor reenvie um plano editado, mantendo o histórico de versões e feedbacks anteriores.**
 
 **Regras de negócios**
 
