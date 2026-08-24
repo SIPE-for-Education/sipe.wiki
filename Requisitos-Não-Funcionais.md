@@ -21,7 +21,7 @@
 
 * Requisições simultâneas ao mesmo registro devem aplicar bloqueio otimista (optimistic locking) para evitar sobrescrita de dados.
 
-O envio de requisições em massa (como importações) deve ser enfileirado para processamento em segundo plano (background job).
+* O envio de requisições em massa (como importações) deve ser enfileirado para processamento em segundo plano (background job).
 
 **RNF03 O sistema deve criptografar dados sensíveis.**
 
@@ -77,7 +77,7 @@ semana.**
 
 **Regras de Negócio**
 
-*As manutenções programadas devem ocorrer exclusivamente no horário que a instituição definir.
+* As manutenções programadas devem ocorrer exclusivamente no horário que a instituição definir.
 
 * Avisos sobre manutenções preventivas devem ser exibidos na tela do usuário com no mínimo 48 horas de antecedência.
 
