@@ -6,7 +6,7 @@
    
 **Regras de negócios**
 
-* A conta deve estar vinculada a um usuário/professor previamente cadastrado
+* A conta deve estar vinculada a um usuário/professor previamente cadastrado.
 * O e-mail/login informado deve ser único e válido na plataforma.
 * O perfil de acesso (ex.: Administrador, Professor, Coordenação) deve ser definido no momento da criação.
 * O sistema deve informar se o cadastro foi realizado com sucesso ou se ocorreu algum erro.
@@ -36,14 +36,12 @@
 * O usuário pode alterar seus dados pessoais e redefinir sua senha.
 * A nova senha deve ser diferente da anterior e confirmada pelo usuário.
 * Alterações de e-mail devem garantir que o novo endereço permaneça único.
-* A desativação deve alterar o status da conta para inativo.
 
 **RF05 O sistema deve permitir que o administrador altere o status de acesso de uma conta.**
 
 * Contas desativadas ficam impedidas de realizar novos logins, e sessões ativas podem ser encerradas.
 * A desativação não remove os dados históricos do usuário no banco de dados.
 * Contas desativadas podem ser reativadas posteriormente por um administrador.
-* As permissões devem determinar quais funcionalidades o usuário pode acessar.
 
 ***
 ### INSTITUIÇÕES E SISTEMA DE ENSINO
@@ -55,7 +53,6 @@
 * A instituição deve possuir nome e dados obrigatórios.
 * Não devem existir instituições com o mesmo cadastro.
 * Os dados informados devem ser validados.
-* Apenas usuários autorizados podem realizar o cadastro.
 
 **RF07 O sistema deve permitir a edição de instituições de ensino.**
 
@@ -81,8 +78,6 @@
 
 * A diretriz deve possuir nome e descrição.
 * Não devem existir diretrizes duplicadas.
-* Os dados devem ser validados.
-* Apenas usuários autorizados podem realizar o cadastro.
 
 **RF10 O sistema deve permitir a comunicação e troca de dados com sistemas educacionais externos compatíveis.**
 
@@ -92,7 +87,6 @@
 * Falhas ou indisponibilidades na comunicação com sistemas externos devem ser registradas em log.
 * Falhas de comunicação com sistemas externos não devem travar a execução local do SIPE.
 * Falhas na integração devem ser registradas.
-
 
 ***
 ### ESTRUTURA ACADÊMICA
@@ -104,7 +98,6 @@
 * A turma deve possuir identificação e dados obrigatórios.
 * A turma deve estar vinculada a uma série.
 * Não devem existir turmas duplicadas.
-* Apenas usuários autorizados podem realizar o cadastro.
 
 **RF12 O sistema deve permitir o cadastro de disciplinas.**
 
@@ -113,7 +106,6 @@
 * A disciplina deve possuir nome e identificação.
 * Não devem existir disciplinas duplicadas.
 * A disciplina deve estar vinculada a uma série ou etapa.
-* Apenas usuários autorizados podem realizar o cadastro.
 
 **RF13 O sistema deve permitir o cadastro de séries.**
 
@@ -136,7 +128,6 @@
 **RF15 O sistema deve permitir a associação de professores às disciplinas.**
 
 **Regras de negócios**
-
 
 * O professor deve estar cadastrado.
 * A disciplina deve estar disponível na instituição.
@@ -520,16 +511,13 @@
 **Regras de negócios**
 
 * O sistema deve funcionar em navegadores compatíveis.
-* O usuário deve realizar login para acessar sua conta.
 * A interface deve se adaptar ao tamanho da tela.
 * O sistema deve encerrar sessões expiradas.
 
 **RF55 O sistema deve permitir acesso via aplicativo móvel.**
 
-
 **Regras de negócios**
 
-* O aplicativo deve permitir autenticação do usuário.
 * O aplicativo deve sincronizar dados com o sistema.
 * As funcionalidades disponíveis devem respeitar o perfil.
 * O aplicativo deve permitir o recebimento de notificações.
