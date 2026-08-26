@@ -23,19 +23,7 @@
 
 * O envio de requisições em massa (como importações) deve ser enfileirado para processamento em segundo plano (background job).
 
-**RNF03 O sistema deve criptografar dados sensíveis.**
-
-**Regras de Negócio**
-
-* As senhas de acesso dos usuários devem ser salvas utilizando algoritmo de hash com sal (salted hash) de uso exclusivo do sistema.
-
-* Dados identificáveis de alunos e turmas armazenados no banco devem ser criptografados em repouso (at rest).
-
-* Qualquer comunicação entre o cliente e o servidor deve exigir tráfego exclusivo sob protocolo HTTPS com certificado TLS atualizado.
-
-* Chaves de criptografia e credenciais de acesso a serviços externos devem ser armazenadas em cofre de segredos (secret manager) e rotacionadas periodicamente.
-
-**RNF04 O sistema deve estar disponível 24 horas por dia, 7 dias por 
+**RNF03 O sistema deve estar disponível 24 horas por dia, 7 dias por 
 semana.**
 
 **Regras de Negócio**
@@ -48,7 +36,7 @@ semana.**
 
 * Funcionalidades críticas (ex: lançamento de presença) devem permanecer acessíveis mesmo durante janelas de manutenção parcial de módulos secundários.
 
-**RNF05 O sistema deve suportar o crescimento de usuários.**
+**RNF04 O sistema deve suportar o crescimento de usuários.**
 
 **Regras de Negócio**
 
@@ -56,7 +44,7 @@ semana.**
 
 * O provisionamento de instâncias de servidores adicionais deve ser ativado automaticamente quando o uso de CPU ultrapassar 75% por 5 minutos.
 
-**RNF06 O sistema deve registrar logs de uso.**
+**RNF05 O sistema deve registrar logs de uso.**
 
 **Regras de Negócio**
 
@@ -68,7 +56,7 @@ semana.**
 
 * Registros de logs com mais de 12 meses devem ser arquivados em armazenamento frio (cold storage) para auditoria futura.
 
-**RNF07 O sistema deve garantir baixa taxa de erros durante a operação.**
+**RNF06 O sistema deve garantir baixa taxa de erros durante a operação.**
 
 **Regras de Negócio**
 
@@ -80,7 +68,7 @@ semana.**
 
 * Alterações de código que falhem nos testes unitários e de integração automatizados não podem ser publicadas em ambiente de produção.
 
-**RNF08 O sistema deve permitir monitoramento em tempo real de sua performance.**
+**RNF07 O sistema deve permitir monitoramento em tempo real de sua performance.**
 
 **Regras de Negócio**
 
@@ -92,7 +80,7 @@ semana.**
 
 * Requisições ao banco de dados que levem mais de 1 segundo para responder devem ser marcadas como slow queries no painel de performance.
 
-**RNF09 O sistema deve garantir recuperação rápida após pequenas falhas.**
+**RNF08 O sistema deve garantir recuperação rápida após pequenas falhas.**
 
 **Regras de Negócio**
 
@@ -104,7 +92,7 @@ semana.**
 
 * A aplicação deve ser capaz de reiniciar seus serviços de aplicação de forma autônoma (auto-healing) caso detecte parada não planejada.
 
-**RNF10 O sistema deve possuir integração com serviços de envio de e-mails.**
+**RNF09 O sistema deve possuir integração com serviços de envio de e-mails.**
 
 **Regras de Negócio**
 
@@ -119,7 +107,7 @@ semana.**
 ***
 ### FRONT END
 
-**RNF11 O sistema deve possuir controle de acesso por perfil.**
+**RNF10 O sistema deve possuir controle de acesso por perfil.**
 
 **Regras de Negócio**
 
@@ -131,7 +119,7 @@ semana.**
 
 * Usuários com o perfil "Aluno" possuem permissão apenas de leitura sobre seus próprios históricos e feedbacks recebidos.
 
-**RNF12 O sistema deve permitir uso em redes com baixa velocidade de internet.**
+**RNF11 O sistema deve permitir uso em redes com baixa velocidade de internet.**
 
 **Regras de Negócio**
 
@@ -143,7 +131,7 @@ semana.**
 
 * As requisições de atualização de dados devem enviar ao servidor apenas os campos alterados (payload reduzido), em vez do formulário completo.
 
-**RNF13 O sistema deve sincronizar dados automaticamente após reconexão.**
+**RNF12 O sistema deve sincronizar dados automaticamente após reconexão.**
 
 **Regras de Negócio**
 
@@ -158,7 +146,7 @@ semana.**
 ***
 ### UX/UI
 
-**RNF14 O sistema deve possuir interface intuitiva.**
+**RNF13 O sistema deve possuir interface intuitiva.**
 
 **Regras de Negócio**
 
@@ -170,7 +158,7 @@ semana.**
 
 * Ações destrutivas (como remover um registro) devem exigir obrigatoriamente uma etapa de confirmação prévia com o usuário.
 
-**RNF15 O sistema deve ser responsivo.**
+**RNF14 O sistema deve ser responsivo.**
 
 **Regras de Negócio**
 
@@ -182,7 +170,7 @@ semana.**
 
 * Gráficos e painéis do sistema devem redimensionar dinamicamente ao alterar a orientação do dispositivo (retrato/paisagem).
 
-**RNF16 O sistema deve oferecer suporte técnico ao usuário.**
+**RNF15 O sistema deve oferecer suporte técnico ao usuário.**
 
 **Regras de Negócio**
 
@@ -194,7 +182,7 @@ semana.**
 
 * Ao abrir um chamado, o sistema deve anexar automaticamente informações do ambiente do usuário (navegador, sistema operacional e versão da aplicação).
 
-**RNF17 O sistema deve apresentar feedback visual para ações do usuário.**
+**RNF16 O sistema deve apresentar feedback visual para ações do usuário.**
 
 **Regras de Negócio**
 
@@ -206,7 +194,7 @@ semana.**
 
 * Botões de envio de formulários devem ser desabilitados visualmente logo após o primeiro clique para evitar múltiplos envios acidentais.
 
-**RNF18 O sistema deve permitir configuração de temas (modo claro/escuro).**
+**RNF17 O sistema deve permitir configuração de temas (modo claro/escuro).**
 
 **Regras de Negócio**
 
@@ -218,7 +206,7 @@ semana.**
 
 * A alternância entre o modo claro e escuro deve ser executada instantaneamente via CSS sem necessidade de recarregar a página.
 
-**RNF19 O sistema deve apresentar indicadores visuais de status.**
+**RNF18 O sistema deve apresentar indicadores visuais de status.**
 
 **Regras de Negócio**
 
@@ -245,7 +233,7 @@ semana.**
 
 * O processo de restauração (restore) do banco de dados deve ser testado automaticamente em ambiente isolado no primeiro dia de cada mês.
 
-**RNF21 O sistema deve manter a integridade dos dados.**
+**RNF19 O sistema deve manter a integridade dos dados.**
 
 **Regras de Negócio**
 
@@ -269,7 +257,7 @@ semana.**
 
 * O sistema deve disponibilizar um relatório exportável contendo todos os dados pessoais armazenados de um determinado titular quando solicitado.
 
-**RNF23 O sistema deve registrar de forma imutável a data e hora de cada alteração de status.**
+**RNF20 O sistema deve registrar de forma imutável a data e hora de cada alteração de status.**
 
 **Regras de Negócio**
 
@@ -280,3 +268,42 @@ semana.**
 * O registro de mudança de status deve incluir obrigatoriamente a justificativa e o identificador do usuário responsável pela alteração.
 
 * O sistema deve utilizar uma chave de validação de integridade (hash) encadeada entre os registros históricos para garantir que não houve adulteração.
+
+### SEGURANÇA
+
+**RNF21 O sistema deve criptografar dados sensíveis.**
+
+**Regras de Negócio**
+
+* As senhas de acesso dos usuários devem ser salvas utilizando algoritmo de hash com sal (salted hash) de uso exclusivo do sistema.
+
+* Dados identificáveis de alunos e turmas armazenados no banco devem ser criptografados em repouso (at rest).
+
+* Qualquer comunicação entre o cliente e o servidor deve exigir tráfego exclusivo sob protocolo HTTPS com certificado TLS atualizado.
+
+* Chaves de criptografia e credenciais de acesso a serviços externos devem ser armazenadas em cofre de segredos (secret manager) e rotacionadas periodicamente.
+
+**RNF22 O sistema deve garantir recuperação rápida após pequenas falhas.**
+
+**Regras de Negócio**
+
+* Em caso de falha de comunicação com a API principal, o sistema deve tentar a reconexão automática até 3 vezes com intervalos progressivos.
+
+* O sistema deve possuir um mecanismo de Circuit Breaker para isolar módulos que apresentem erros contínuos, mantendo o restante da aplicação operacional.
+
+* Se a sessão do usuário for interrompida por falha no servidor, os dados inseridos em formulários em preenchimento devem ser preservados na tela localmente.
+
+* A aplicação deve ser capaz de reiniciar seus serviços de aplicação de forma autônoma (auto-healing) caso detecte parada não planejada.
+
+**RNF23 O sistema deve garantir baixa taxa de erros durante a operação.**
+
+**Regras de Negócio**
+
+* Erros internos não tratados (erros 500) devem exibir uma tela amigável ao usuário e enviar o rastreio da falha (stacktrace) automaticamente para o monitoramento técnico.
+
+* Qualquer input de formulário deve passar por sanitização antes de ser persistido para evitar falhas de injeção de código (XSS/SQLi).
+
+* O sistema deve validar a integridade de dependências externas via testes de saúde (health checks) a cada 5 minutos.
+
+* Alterações de código que falhem nos testes unitários e de integração automatizados não podem ser publicadas em ambiente de produção.
+
