@@ -20,7 +20,7 @@ O desenvolvimento do **PROJETO SIPE** está estruturado em três níveis de prio
 | **Avaliações** | Gestão de notas, rubricas, exames e critérios de avaliação. |
 | **Cronograma** | Visualização temporal de entregas, aulas e eventos acadêmicos. |
 | **Interface Web** | Frontend completo, intuitivo e responsivo para os atores do sistema. |
-| **IA Demonstrável** | Assistência por Inteligência Artificial integrada e operacional para demonstração. |
+| **IA Integrada** | Assistência por Inteligência Artificial integrada e operacional. |
 | **Fluxo de Aprovação** | Workflow de validação e aprovação dos planejamentos por coordenadores. |
 | **Banco de Dados Modelado** | Modelagem conceitual, lógica e física em conformidade com as regras de negócio. |
 | **DDL (Data Definition Language)** | Scripts de criação e estrutura do banco de dados relacional. |
