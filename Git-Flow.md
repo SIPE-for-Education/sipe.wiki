@@ -12,3 +12,6 @@
 | **`feira`** *(temporária)* | Branch pontual para entregas, apresentações ou eventos específicos. | `development` | `development` |
 
 <img width="1800" height="1536" alt="image" src="https://github.com/user-attachments/assets/15b85e51-b4e3-4b50-8b6a-d8ed1bc40c04" />
+
+### Versionamento Semântico:
+versão.funcionalidade.correção - (ex: 1.2.1) 
