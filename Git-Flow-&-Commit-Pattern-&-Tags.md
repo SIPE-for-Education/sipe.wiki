@@ -1,18 +1,17 @@
-## Padrões de commit
+## Padrão de conteúdo Commit
 
-### Recomendações para Mensagens de Commit
+| Regra / Diretriz | Descrição da Prática | Exemplo / Padrão |
+| :--- | :--- | :--- |
+| **Modo Direto e Imperativo** | Escreva a primeira linha no imperativo. | `feature(auth): add login page` (evite `added login page`) |
+| **Limite de Caracteres** | Mantenha o título do commit com no máximo 50 caracteres para boa visualização. | Até 50 caracteres no título |
+| **Capitalização e Pontuação** | Inicie a descrição em letras minúsculas e não use ponto final no título. | `fix(auth): message` |
+| **Escopo Opcional** | Use parênteses para indicar o módulo afetado quando necessário. | `refactor(auth): message` |
+| **Detalhamento do Porquê** | Explique a motivação no corpo da mensagem caso o commit exija contexto extra. | Corpo da mensagem do git |
+| **Commits Atômicos** | Faça commits pequenos e focados em uma única alteração para facilitar revisões. | Alteração única e focada |
+| **Estrutura do Título** | Siga estritamente o modelo base definido para o repositório. | `prefixo(modulo): message` |
+| **Exemplo Prático** | Implementação de nova funcionalidade com escopo. | `message` |
 
-- Seja direto e imperativo: Escreva a primeira linha no imperativo (ex: `feature(auth): add login page` em vez de `added login page`).
-- Respeite o limite de caracteres: Mantenha o título do commit com no máximo 50 caracteres para garantir boa visualização na interface.
-- Capitalização e pontuação: Inicie a descrição do commit em letras minúsculas e não coloque ponto final no título.
-- Separe o escopo quando necessário: Use parênteses para indicar o módulo afetado, ex: `refactor(auth): ajusta validação do token`.
-- Detalhe o "porquê" no corpo: Caso o commit exija contexto extra, adicione ao bloco de mensagem do git e explique a motivação do ajuste.
-- Mantenha commits atômicos:** Faça commits pequenos e focados em uma única alteração para facilitar revisões de código.
-
-Modelo: prefixo(modulo): descrição do commit
-- Exemplo 1: feature(auth): add login endpoint
-- Exemplo 2: refactor(login): reuse classes and remove styles from HTML
-- Exemplo 3: fix(feedback): fix non-responsive form
+## Prefixos de Commit
 
 | Tipo | Descrição | Impacto no Código / Versionamento |
 | :--- | :--- | :--- |
@@ -32,20 +31,9 @@ Modelo: prefixo(modulo): descrição do commit
 
 ## Tipos de Branches e Hierarquia
 
-| Branch / Padrão | Descrição | Origem | Destino (PR) |
-| :--- | :--- | :--- | :--- |
-| **`main`** | Código em produção. Altamente estável. | — | `main` |
-| **`staging`** | Ambiente de homologação e validação. | `main` | `main` |
-| **`development`** | Branch principal de desenvolvimento ativo. | `staging` | `staging` |
-| **`feat/{nome}`** | Desenvolvimento de novas funcionalidades. | `development` | `development` |
-| **`refactor/{nome}`** | Melhorias de código, estrutura ou outra coisa sem alterar comportamento. | `development` | `development` |
-| **`fix/{nome}`** | Correção de bugs encontrados durante o desenvolvimento. | `development` | `development` |
-| **`hotfix/{nome}`** | Correções emergenciais diretamente em produção/homologação. | `main` | `main` |
-
 <img width="1063" height="616" alt="image" src="https://github.com/user-attachments/assets/7c852f08-1a74-4f8e-a9d2-5f8b7e30cc77" />
 
-
-### Versionamento Semântico através de Tags nos commits
+## Versionamento Semântico através de Tags nos commits
 
 | Versão | Funcionalidade | Correção | Significado |
 | :--- | :--- | :--- | :--- |
