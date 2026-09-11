@@ -40,5 +40,3 @@
 | 0 | 3 | 14 | Produto não está pronto para lançamento, tem 3 funcionalidades e 14 correções referente a essa última funciolidade |
 | 3 | 0 | 0 | Produto lançou a terceira versão, não tem funcionalidades nem correções novas |
 | 2 | 1 | 0 | Produto lançou a segunda versão, tem 1 funcionlidade a implementada e ainda não foram detectados/consertados bugs |
-
-versão.funcionalidade.correção - (ex: 1.2.1) 
