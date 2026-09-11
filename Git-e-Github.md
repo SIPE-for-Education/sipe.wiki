@@ -1,3 +1,5 @@
+Curso recomendado para começar com Git e Github: https://www.youtube.com/watch?v=BAmvmaKQklQ&list=PLh2Y_pKOa4Uf-cUQOVNGlz_GVHx8QYoE6&index=10
+
 ## Padrão de conteúdo Commit
 
 | Regra / Diretriz | Descrição da Prática | Exemplo / Padrão |
