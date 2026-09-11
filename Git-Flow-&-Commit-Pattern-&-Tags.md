@@ -31,7 +31,7 @@
 
 ## Tipos de Branches e Hierarquia
 
-<img width="1063" height="616" alt="image" src="https://github.com/user-attachments/assets/7c852f08-1a74-4f8e-a9d2-5f8b7e30cc77" />
+<img width="683" height="538" alt="image" src="https://github.com/user-attachments/assets/6a4d5bba-211b-4325-8fe9-244957154ef4" />
 
 ## Versionamento Semântico através de Tags nos commits
 
