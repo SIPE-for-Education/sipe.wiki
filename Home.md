@@ -1,4 +1,4 @@
-### Bem-vindo à Wiki do projeto.
+**Bem-vindo à Wiki do projeto.**
 
 Este espaço reúne a documentação necessária para compreender, desenvolver, testar e manter o projeto, centralizando informações técnicas, processos e padrões utilizados pela equipe.
 
