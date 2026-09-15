@@ -1,6 +1,7 @@
-** Esse Roadmap foi baseado no Plano de Ensino da matéria **
+**Esse Roadmap foi baseado no Plano de Ensino da matéria**
 Todos os conteúdos abaixo são complementares à disciplina, ou seja, aceleradores do conhecimento individual de cada membro do time.
 
+### Frontend
 | Tecnologia | Finalidade | Motivo | Link |
 |---|---|---|---|
 | HTML | **Construir Base** | Ideal para aprender o básico e ter uma visão geral sobre HTML | [LINK](https://www.w3schools.com/html/) |
@@ -14,4 +15,8 @@ Todos os conteúdos abaixo são complementares à disciplina, ou seja, acelerado
 | CSS | **Unidades para responsibilidade** | Ideal para tipografia e outros | [LINK](https://www.youtube.com/watch?v=8HkGwdUDOcc&t=12s) |
 | JavaScript | **Construir Base** | Ideal para aprender o básico e ter uma visão geral sobre JavaScript | [LINK](https://www.youtube.com/watch?v=EerdGm-ehJQ) |
 | Angular | **Construir Base** | Ideal para aprender o básico e ter uma visão geral sobre Angular e frameworks web | [LINK](https://loiane.training/cursos/angular) |
+
+### Backend
+| Tecnologia | Finalidade | Motivo | Link |
+|---|---|---|---|
 | Java | **Construir Base** | Ideal para aprender o básico e ter uma visão geral sobre Java | [LINK](https://loiane.training/cursos/java-basico) |
