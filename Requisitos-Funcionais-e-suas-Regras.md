@@ -2,7 +2,7 @@
 ### RF01 O sistema deve permitir que administradores criem contas de acesso para professores e outros usuários
 - [ ] A conta deve estar vinculada a um usuário/professor previamente cadastrado.
 - [ ] O e-mail/login informado deve ser único e válido na plataforma.
-- [ ] O perfil de acesso (ex.: Administrador, Professor, Coordenação) deve ser definido no momento da criação.
+- [ ] O perfil de acesso deve ser definido no momento da criação.
 - [ ] O sistema deve informar se o cadastro foi realizado com sucesso ou se ocorreu algum erro.
 
 ### RF02 O sistema deve permitir a autenticação de usuários por meio de login e senha
@@ -227,7 +227,7 @@
 - [ ] Devem ser exibidas as turmas relacionadas à disciplina.
 - [ ] O usuário pode consultar diferentes períodos letivos.
 
-## REPOSIÇÃO DE AULAS
+~~## REPOSIÇÃO DE AULAS~~
 ### RF39 O sistema deve permitir o registro de faltas de professores
 - [ ] A falta deve indicar o professor ausente.
 - [ ] A data da falta deve ser informada.
@@ -327,11 +327,10 @@
 - [ ] A interface deve se adaptar ao tamanho da tela.
 - [ ]  sistema deve encerrar sessões expiradas.
 
-### RF55 O sistema deve permitir acesso via aplicativo móvel
+~~RF55 O sistema deve permitir acesso via aplicativo móvel~~
 - [ ] O aplicativo deve sincronizar dados com o sistema.
 - [ ] As funcionalidades disponíveis devem respeitar o perfil.
 - [ ] O aplicativo deve permitir o recebimento de notificações.
-
 
 ## REGISTRO DE PLANEJAMENTOS
 ### RF56 O sistema deve permitir o registro de planejamentos em uma aba específica
