@@ -53,6 +53,14 @@ Responsável pela gestão pedagógica, acompanhamento dos professores e revisão
 | `Aprovar` | Pode aprovar/submeter decisão formal |
 | `Executar` | Pode executar uma ação operacional/serviço |
 
+| Símbolo / ação | Significado |
+|---|---|
+| `NA` | Não permitido |
+| `Ler` | Pode consultar dados |
+| `Criar` | Pode criar novos registros |
+| `Atualizar` | Pode alterar registros existentes |
+| `Excluir/Inativar` | Pode excluir ou inativar o registro |
+
 ### Escopo de dados
 
 Quando indicado **próprio**, significa que o usuário atua apenas sobre seus próprios registros.
