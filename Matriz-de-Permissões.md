@@ -27,7 +27,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 ## 3.1 Autenticação e gestão de acessos
 | RF | Recurso | Ação | Escopo | Diretor | Coordenador | Professor |
 |---|---|---|---|---|---|---|
-| RF01 | Usuário | Criar conta | Institucional | ✓ | A DEFINIR | — |
+| RF01 | Usuário | Criar conta | Institucional | ✓ | — | — |
 | RF02 | Usuário | Autenticar | Próprio | ✓ | ✓ | ✓ |
 | RF03 | Credencial | Gerenciar credencial temporária | Próprio | ✓ | A DEFINIR | A DEFINIR |
 | RF04 | Usuário | Atualizar dados cadastrais | Próprio | ✓ | ✓ | ✓ |
