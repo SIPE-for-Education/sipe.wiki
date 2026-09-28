@@ -7,8 +7,8 @@ A matriz foi construída a partir dos requisitos funcionais e das definições d
 > **Observação:** decisões específicas de negócio registradas nesta matriz prevalecem como decisão do projeto, mas devem posteriormente ser refletidas nos requisitos/UML correspondentes quando ainda não estiverem documentadas neles.
 
 ## 2. Perfis
-### Administrador
-Responsável pela administração e personalização do sistema, incluindo usuários, instituição, estrutura acadêmica, banco de conteúdos, calendário, modelos de planejamento, avaliações e configurações institucionais.
+### Diretor
+Responsável pela administração e personalização da instituição, incluindo usuários, instituição, estrutura acadêmica, banco de conteúdos, calendário, modelos de planejamento, avaliações e configurações institucionais.
 
 O Administrador possui acesso administrativo amplo, porém **não edita o conteúdo pedagógico dos planejamentos dos professores**.
 
@@ -18,18 +18,26 @@ Responsável pela elaboração e manutenção de seus próprios planejamentos, a
 ### Coordenação
 Responsável pela gestão pedagógica, acompanhamento dos professores e revisão dos planejamentos submetidos.
 
-## 3. Legenda de permissões
-| Símbolo / ação | Significado |
-|---|---|
-| `✓` | Permitido |
-| `X` | Não permitido |
-
-### Escopo de dados
-Quando indicado **próprio**, significa que o usuário atua apenas sobre seus próprios registros.
-Quando indicado **sob gestão**, significa registros vinculados às turmas/professores sob responsabilidade da Coordenação.
-Quando indicado **institucional**, significa dados da instituição administrada.
-
 # 4. Matriz de permissões
+## 4.1 Instituições de Ensino
+| # | Funcionalidade | Ação | Administrador | Diretor | Professor | Coordenação |
+|---|---|---|---|---|---|
+| 001 | Gestão de instituições de ensino | Criar | Sim | Não | Não |
+| 001 | = | Criar| ✓ | X | X |
+| 001 | = | Criar| ✓ | X | X |
+
+| 07 | Editar instituição de ensino | RF07 | ✓ | X | X |
+
+| 08 | Associar instituição a sistema educacional | RF08 | ✓ | X | X |
+| 09 | Cadastrar diretrizes pedagógicas | RF09 | ✓ | X | X |
+| 10 | Integrar sistema de ensino externo | RF10 | ✓ | X | X |
+
+## 4.2 Usuários 
+| # | Funcionalidade | Requisitos | Administrador | Diretor | Professor | Coordenação |
+
+
+## 4.2 Sistemas de ensino
+
 ## 4.1 Autenticação e usuários
 | # | Funcionalidade | Requisitos | Administrador | Professor | Coordenação |
 |---|---|---|---|---|---|
@@ -39,14 +47,7 @@ Quando indicado **institucional**, significa dados da instituição administrada
 | 04 | Desativar usuários | RF04 | ✓ | X | ✓ |
 | 05 | Definir perfis de acesso | RF05 | ✓ | X | X |
 
-## 4.2 Instituições e sistemas de ensino
-| # | Funcionalidade | Requisitos | Administrador | Professor | Coordenação |
-|---|---|---|---|---|---|
-| 06 | Cadastrar instituição de ensino | RF06 | ✓ | X | X |
-| 07 | Editar instituição de ensino | RF07 | ✓ | X | X |
-| 08 | Associar instituição a sistema educacional | RF08 | ✓ | X | X |
-| 09 | Cadastrar diretrizes pedagógicas | RF09 | ✓ | X | X |
-| 10 | Integrar sistema de ensino externo | RF10 | ✓ | X | X |
+
 
 | 64 | Criar contas de professores | RF56 | Criar / Gerenciar | — | A DEFINIR |
 | 65 | Definir login de professores | RF57 | Criar / Gerenciar | — | — |
