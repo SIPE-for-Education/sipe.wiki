@@ -19,66 +19,31 @@ Responsável pela elaboração e manutenção de seus próprios planejamentos, a
 Responsável pela gestão pedagógica, acompanhamento dos professores e revisão dos planejamentos submetidos.
 
 # 4. Matriz de permissões
-## 4.1 Instituições de Ensino
-| # | Funcionalidade | Ação | Administrador | Diretor | Professor | Coordenação |
+| # | Módulo | Ação | Diretor | Professor | Coordenação |
 |---|---|---|---|---|---|
-| 001 | Gestão de instituições de ensino | Criar | Sim | Não | Não |
-| 001 | = | Criar| ✓ | X | X |
-| 001 | = | Criar| ✓ | X | X |
+| 001 | Instituição de ensino | CRUD | Nenhum Acesso | Nenhum Acesso |
+| 002 | Associação entre instituição e sistema educacional | CRUD | Nenhum Acesso | Nenhum Acesso|
+| 003 | Usuários | CRD | RU(Itself)| R(Itself/Professores) |
+| 004 | Autenticação | CRD | CRD | CRD |
+| 005 | Estrutura acadêmica | CRUD | Nenhum Acesso | CRUD |
+| 006 | Planejamento de aulas | Nenhuma Acesso | CRUD | R |
+| 007 | Avaliações | Nenhum Acesso | CRUD | R |
+| 008 | Associar avaliação ao cronograma | 
 
-| 07 | Editar instituição de ensino | RF07 | ✓ | X | X |
-
-| 08 | Associar instituição a sistema educacional | RF08 | ✓ | X | X |
-| 09 | Cadastrar diretrizes pedagógicas | RF09 | ✓ | X | X |
-| 10 | Integrar sistema de ensino externo | RF10 | ✓ | X | X |
-
-## 4.2 Usuários 
-| # | Funcionalidade | Requisitos | Administrador | Diretor | Professor | Coordenação |
-
-
-## 4.2 Sistemas de ensino
-
-## 4.1 Autenticação e usuários
+## 4.7 
 | # | Funcionalidade | Requisitos | Administrador | Professor | Coordenação |
 |---|---|---|---|---|---|
-| 01 | Cadastrar usuários | RF01 | ✓ | X | X |
-| 02 | Autenticar usuário | RF02 | ✓ | ✓ | ✓ |
-| 03 | Editar dados de usuários | RF03 | ✓ | X | ✓ |
-| 04 | Desativar usuários | RF04 | ✓ | X | ✓ |
-| 05 | Definir perfis de acesso | RF05 | ✓ | X | X |
+| 37 | Sugerir questões com IA | RF33 | X | ✓ | X |
+| 38 | Associar avaliação ao cronograma | RF34 | X | ✓ | ✓ |
+| 39 | Aprovar avaliação para publicação | decisão do projeto | X | X | ✓ |
+| 40 | Publicar/disponibilizar avaliação após aprovação | decisão do projeto | X | ✓ | X |
+> **Regra validada:** a Coordenação é responsável por decidir se uma avaliação criada pelo Professor pode ser disponibilizada/publicada. A documentação funcional original descreve RF30–RF34, mas não explicita o fluxo de aprovação/publicação; por isso, essa regra é registrada como decisão de negócio do projeto e deve ser incorporada à especificação formal.
 
-
-
-| 64 | Criar contas de professores | RF56 | Criar / Gerenciar | — | A DEFINIR |
-| 65 | Definir login de professores | RF57 | Criar / Gerenciar | — | — |
-| 66 | Definir senha inicial | RF58 | Criar / Gerenciar | — | — |
-| 67 | Redefinir própria senha | RF59 | Executar | Executar | Executar |
-| 68 | Ativar conta de professor | RF60 | Gerenciar / Ativar | — | A DEFINIR |
-| 69 | Desativar conta de professor | RF61 | Gerenciar / Desativar | — | A DEFINIR |
-| 70 | Exigir alteração de senha no primeiro acesso | RF62 | Gerenciar configuração | Executar | Executar |
-| 71 | Enviar credenciais ao professor | RF63 | Executar | Receber | A DEFINIR |
-
-## 4.3 Estrutura acadêmica
+## 4.6 Estratégias pedagógicas
 | # | Funcionalidade | Requisitos | Administrador | Professor | Coordenação |
 |---|---|---|---|---|---|
-| 11 | Cadastrar turmas | RF11 | ✓ | X | ✓ |
-| 12 | Cadastrar disciplinas | RF12 | ✓ | X | ✓ |
-| 13 | Cadastrar séries | RF13 | ✓ | X | ✓ |
-| 14 | Associar professores às turmas | RF14 | ✓ | X | ✓ |
-| 15 | Associar professores às disciplinas | RF15 | ✓ | X | ✓ |
-
-## 4.4 Planejamento de aulas
-| # | Funcionalidade | Requisitos | Administrador | Professor | Coordenação |
-|---|---|---|---|---|---|
-| 16 | Criar plano de aula | RF16 | X | ✓ | ✓ |
-| 17 | Editar plano de aula | RF17 | X | ✓ | X |
-| 18 | Excluir plano de aula | RF18 | ✓ | ✓ | ✓ |
-| 19 | Duplicar plano de aula | RF19 | X | ✓ | X |
-| 20 | Associar conteúdos ao plano | RF20 | X | ✓ | X |
-| 21 | Associar objetivos ao plano | RF21 | X | ✓ | X |
-| 22 | Anexar materiais ao plano | RF22 | X | ✓ | X |
-| 23 | Enviar planejamento para revisão | — (fluxo documentado) | X | ✓ | X |
-| 24 | Ajustar planejamento após feedback | RF17 / RF71 / RF74 | X | ✓ | X |
+| 32 | Cadastrar estratégias de ensino | RF28 | ✓ | X | ✓ |
+| 33 | Associar estratégia ao plano de aula | RF29 | ✓ | X | ✓ |
 
 ## 4.5 Inteligência artificial
 | # | Funcionalidade | Requisitos | Administrador | Professor | Coordenação |
@@ -92,23 +57,8 @@ Responsável pela gestão pedagógica, acompanhamento dos professores e revisão
 | 31 | Realizar diagnóstico de sala com IA | RF73 | ✓ | ✓ | ✓ |
 > A utilização da IA é permitida aos três perfis conforme decisão do projeto. A IA não altera automaticamente registros: qualquer alteração deve ocorrer mediante ação explícita do usuário.
 
-## 4.6 Estratégias pedagógicas
-| # | Funcionalidade | Requisitos | Administrador | Professor | Coordenação |
-|---|---|---|---|---|---|
-| 32 | Cadastrar estratégias de ensino | RF28 | ✓ | X | ✓ |
-| 33 | Associar estratégia ao plano de aula | RF29 | ✓ | X | ✓ |
 
-## 4.7 Avaliações
-| # | Funcionalidade | Requisitos | Administrador | Professor | Coordenação |
-|---|---|---|---|---|---|
-| 34 | Criar avaliação | RF30 | X | ✓ | X |
-| 35 | Editar avaliação | RF31 | X | ✓ | X |
-| 36 | Excluir avaliação | RF32 | X | ✓ | X |
-| 37 | Sugerir questões com IA | RF33 | X | ✓ | X |
-| 38 | Associar avaliação ao cronograma | RF34 | X | ✓ | ✓ |
-| 39 | Aprovar avaliação para publicação | decisão do projeto | X | X | ✓ |
-| 40 | Publicar/disponibilizar avaliação após aprovação | decisão do projeto | X | ✓ | X |
-> **Regra validada:** a Coordenação é responsável por decidir se uma avaliação criada pelo Professor pode ser disponibilizada/publicada. A documentação funcional original descreve RF30–RF34, mas não explicita o fluxo de aprovação/publicação; por isso, essa regra é registrada como decisão de negócio do projeto e deve ser incorporada à especificação formal.
+
 
 ## 4.8 Cronograma
 | # | Funcionalidade | Requisitos | Administrador | Professor | Coordenação |
