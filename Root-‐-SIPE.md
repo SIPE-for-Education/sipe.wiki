@@ -9,6 +9,7 @@ O Design System tem como objetivo definir uma base visual para o sistema, garant
 Os padrões apresentados nesta página devem ser utilizados como referência durante a criação e implementação das interfaces.
 
 ---
+<img width="2298" height="6809" alt="Design System - SIPE_removed_page-0001" src="https://github.com/user-attachments/assets/dd5b665a-2ee3-4a7d-a9fe-2f9616c7b965" />
 
 ## Escopo
 
