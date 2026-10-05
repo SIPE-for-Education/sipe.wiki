@@ -1,5 +1,6 @@
 ## AUTENTIFICAÇÃO E GESTÃO DE ACESSOS
 ### RF01 O sistema deve permitir que administradores criem contas de acesso para professores e outros usuários
+
 - [ ] A conta deve estar vinculada a um usuário/professor previamente cadastrado.
 - [ ] O e-mail/login informado deve ser único e válido na plataforma.
 - [ ] O perfil de acesso deve ser definido no momento da criação.
