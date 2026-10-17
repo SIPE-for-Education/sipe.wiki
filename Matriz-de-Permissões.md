@@ -24,15 +24,26 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | **Institucional** | Recursos referentes à instituição como um todo |
 
 # 3. Matriz de permissões
-## 3.1 Autentucação
+## 3.1 Autenticação
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | **POST** | `/auth/login` | Autenticar usuário e gerar tokens (Access/Refresh) | Não | Público (valida credenciais no DB) |
-| | **POST** | `/auth/refresh` | Renovar o token de acesso expirado | Sim (Refresh Token) | Diretor, Coordenador, Professor |
+| | **POST** | `/auth/login` | Autenticar usuário e gerar tokens (Access/Refresh) | Não | Público |
+| | **POST** | `/auth/refresh` | Renovar o token de acesso expirado | Sim | Diretor, Coordenador, Professor |
 | | **POST** | `/auth/logout` | Invalidar a sessão e revogar os tokens ativos | Sim | Diretor, Coordenador, Professor |
 | | **POST** | `/auth/forgot-password` | Gerar credencial temporária/link de recuperação | Não | Público |
 | | **PATCH** | `/auth/reset-password` | Redefinir senha esquecida utilizando a credencial temporária | Não | Público (exige validação do token temporário) |
 | | **PATCH** | `/auth/change-password` | Redefinir senha de um usuário já logado no sistema | Sim | Diretor, Coordenador, Professor |
+
+## 3.2 Usuários
+| RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| | **POST** | `/users` | Criar nova conta no escopo Institucional | Sim | Apenas **Diretor** |
+| | **GET** | `/users` | Listar usuários da instituição (com paginação e filtros) | Sim | Diretor, Coordenador |
+| | **GET** | `/users/{id}` | Visualizar dados cadastrais de um usuário específico | Sim | Próprio, Diretor |
+| | **PUT** | `/users/{id}` | Atualizar dados cadastrais completos (substituição total do payload) | Sim | Próprio, Diretor |
+| | **PATCH** | `/users/{id}` | Atualizar dados cadastrais parcialmente (ex: mudar apenas telefone) | Sim | Próprio, Diretor |
+| | **PATCH** | `/users/{id}/status` | Alterar status de acesso (ex: Ativar/Inativar/Bloquear) | Sim | Diretor |
+| | **DELETE** | `/users/{id}` | Excluir ou anonimizar o registro do usuário (Soft Delete/Hard Delete) | Sim | Diretor |
 
 ## 3.2 Instituição e sistema de ensino
 | RF | Recurso | Ação | Escopo | Diretor | Coordenador | Professor |
