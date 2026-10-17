@@ -3,26 +3,34 @@
 ### RF01 O sistema deve permitir que administradores criem contas de acesso para usuários vinculados a uma instituição
 - [ ] A conta deve estar associada a uma identidade única previamente cadastrada ou criada durante o processo autorizado.
 - [ ] O sistema deve validar os campos obrigatórios e o formato do e-mail informado.
-- [ ] O identificador principal de autenticação deve ser único no SIPE.
 - [ ] O administrador deve selecionar um perfil institucional permitido, como Administrador, Coordenador ou Professor.
 - [ ] O sistema deve informar o resultado da operação sem expor dados sensíveis.
-- [ ] PostgreSQL - Os dados da conta e do vínculo institucional devem ser persistidos com restrições de integridade e unicidade.
+
+**Regras de negócio relacionadas**
+- [ ] **RN01:** Cada pessoa deve possuir uma única identidade principal no SIPE.
+- [ ] **RN02:** O identificador principal de autenticação deve ser único no SIPE.
+- [ ] **RN03:** A conta e o vínculo institucional devem ser registrados separadamente, mesmo quando forem criados no mesmo fluxo.
 
 ### RF02 O sistema deve permitir o cadastro individual de usuários
 - [ ] O usuário deve poder criar uma conta sem precisar estar vinculado a uma instituição.
 - [ ] O sistema deve solicitar os dados mínimos necessários para a criação da conta.
-- [ ] O identificador principal informado deve ser validado e não pode pertencer a outra conta.
 - [ ] O sistema deve solicitar a verificação do e-mail principal antes de habilitar operações que dependam da confirmação da identidade.
-- [ ] A conta individual deve iniciar no plano gratuito, conforme as condições definidas para o MVP.
-- [ ] PostgreSQL - A conta individual deve ser registrada sem exigir a criação de um vínculo institucional.
+
+**Regras de negócio relacionadas**
+- [ ] **RN01:** Cada pessoa deve possuir uma única identidade principal no SIPE.
+- [ ] **RN04:** O usuário pode manter um espaço individual sem possuir vínculo institucional ativo.
+- [ ] **RN05:** A conta individual deve iniciar no plano gratuito, conforme as condições definidas para o MVP.
 
 ### RF03 O sistema deve permitir que usuários autenticados acessem a plataforma
 - [ ] O usuário deve informar seu identificador principal e credencial de autenticação.
 - [ ] O sistema deve validar as credenciais antes de conceder acesso.
 - [ ] O sistema deve verificar se a conta está em situação que permita autenticação.
-- [ ] Após a autenticação, o sistema deve disponibilizar somente os contextos e recursos autorizados para o usuário.
+- [ ] Após a autenticação, o sistema deve disponibilizar os contextos e recursos autorizados para o usuário.
 - [ ] O sistema não deve revelar se uma tentativa falhou por conta inexistente ou por senha incorreta.
-- [ ] Spring Security (se o backend for Java/Spring) ou mecanismo equivalente do framework adotado - A autenticação e a autorização devem ser centralizadas, sem validações de permissão exclusivamente na interface.
+
+**Regras de negócio relacionadas**
+- [ ] **RN06:** Uma conta suspensa não pode autenticar-se enquanto a suspensão estiver vigente.
+- [ ] **RN07:** O acesso a cada recurso depende do perfil, do vínculo e do contexto aplicáveis.
 
 ### RF04 O sistema deve permitir que usuários aceitem convites para participar de instituições
 - [ ] O convite deve identificar a instituição de destino, o perfil proposto e o prazo de validade.
@@ -30,98 +38,126 @@
 - [ ] Se o destinatário já possuir uma conta no SIPE, o convite deve ser associado à conta existente, sem criar uma identidade duplicada.
 - [ ] Se o destinatário ainda não possuir uma conta, o sistema deve permitir o cadastro e associar o vínculo após a validação necessária.
 - [ ] O sistema deve impedir o uso de convites expirados, revogados ou já consumidos.
-- [ ] O sistema deve registrar a criação, o aceite, a recusa, a expiração ou a revogação do convite.
-- [ ] Tokens de convite aleatórios, de uso único e com validade limitada - O token não deve conter dados pessoais nem conceder acesso além da aceitação do convite.
+
+**Regras de negócio relacionadas**
+- [ ] **RN01:** Cada pessoa deve possuir uma única identidade principal no SIPE.
+- [ ] **RN08:** Cada convite deve estar associado a uma instituição e a um perfil proposto.
+- [ ] **RN09:** Convites expirados, revogados ou já utilizados não podem criar novos vínculos institucionais.
 
 ### RF05 O sistema deve permitir que usuários alterem seus dados de conta
 - [ ] O usuário deve poder editar os dados pessoais permitidos.
 - [ ] A alteração do e-mail principal deve exigir verificação do novo endereço antes de sua efetivação.
-- [ ] O novo e-mail principal deve ser único no SIPE.
-- [ ] A mudança do e-mail principal não deve criar uma nova conta nem desvincular planejamentos, materiais, avaliações ou outros dados existentes.
 - [ ] O sistema deve informar a conclusão ou a falha da alteração.
-- [ ] PostgreSQL - A atualização do e-mail principal e dos dados relacionados deve ocorrer de forma transacional, preservando a integridade dos relacionamentos.
 
-### RF06 O sistema deve permitir o registro de um e-mail profissional por vínculo institucional
+**Regras de negócio relacionadas**
+- [ ] **RN02:** O identificador principal de autenticação deve ser único no SIPE.
+- [ ] **RN10:** A alteração do e-mail principal não deve criar uma nova identidade nem desvincular os dados existentes.
+- [ ] **RN11:** O novo e-mail principal deve ser verificado antes de substituir o endereço principal atual.
+
+### RF06 O sistema deve permitir que usuários mantenham um e-mail profissional por vínculo institucional
 - [ ] O usuário deve poder informar um e-mail profissional para cada vínculo institucional, quando aplicável.
-- [ ] O e-mail profissional deve ser tratado como dado do vínculo, não como uma nova identidade de usuário.
-- [ ] O e-mail profissional de um vínculo não deve substituir automaticamente o identificador principal da conta.
-- [ ] O usuário deve poder atualizar o e-mail profissional conforme as permissões e políticas da instituição.
 - [ ] O sistema deve validar o formato do e-mail profissional.
-- [ ] PostgreSQL - O e-mail profissional deve ser armazenado no registro do vínculo institucional correspondente.
+- [ ] O usuário deve poder atualizar o e-mail profissional conforme as permissões e políticas da instituição.
 
-### RF07 O sistema deve permitir a alteração e a recuperação da senha
+**Regras de negócio relacionadas**
+- [ ] **RN12:** O e-mail profissional pertence ao vínculo institucional e não constitui uma nova identidade.
+- [ ] **RN13:** Alterar o e-mail profissional de um vínculo não deve alterar o e-mail principal da conta.
+- [ ] **RN14:** Um usuário pode possuir e-mails profissionais diferentes em vínculos institucionais distintos.
+
+### RF07 O sistema deve permitir que usuários alterem e recuperem suas senhas
 - [ ] O usuário autenticado deve poder alterar sua senha após comprovar a identidade.
 - [ ] O usuário deve poder solicitar a recuperação de acesso por um canal verificado.
-- [ ] O link ou token de recuperação deve possuir validade limitada e uso único.
-- [ ] Após a redefinição, o sistema deve invalidar o token de recuperação utilizado.
-- [ ] O sistema não deve enviar nem armazenar senhas em texto puro.
-- [ ] Argon2id - As senhas devem ser armazenadas por meio de hash adaptativo com salt individual; utilizar biblioteca confiável e parâmetros ajustáveis.
+- [ ] Após a redefinição, o sistema deve informar que a operação foi concluída.
+
+**Regras de negócio relacionadas**
+- [ ] **RN15:** O link ou token de recuperação deve ter validade limitada e não pode ser reutilizado.
+- [ ] **RN16:** Após a redefinição, o token de recuperação utilizado deve ser invalidado.
 
 ### RF08 O sistema deve permitir a gestão do estado das contas
-- [ ] Uma conta ativa deve poder autenticar-se conforme as permissões e condições do plano aplicável.
-- [ ] Uma conta suspensa deve ter o acesso bloqueado conforme a política de suspensão definida.
-- [ ] O encerramento de uma conta deve seguir a política de retenção, exportação, exclusão ou anonimização de dados aprovada pelo projeto.
-- [ ] A suspensão ou o encerramento da conta não deve ser confundido com o encerramento de um vínculo institucional específico.
-- [ ] O sistema deve registrar quem realizou uma suspensão ou alteração administrativa e quando ela ocorreu.
-- [ ] PostgreSQL - O estado da conta deve ser persistido com valores controlados e transições validadas no backend.
+- [ ] O administrador autorizado deve poder suspender ou reativar uma conta conforme as permissões administrativas definidas.
+- [ ] O sistema deve informar o resultado da alteração de estado.
+- [ ] O sistema deve permitir o encerramento da conta conforme a política de dados aprovada pelo projeto.
+
+**Regras de negócio relacionadas**
+- [ ] **RN06:** Uma conta suspensa não pode autenticar-se enquanto a suspensão estiver vigente.
+- [ ] **RN17:** O estado da conta é independente do estado de cada vínculo institucional.
+- [ ] **RN18:** O encerramento da conta deve respeitar a política de retenção, exportação, exclusão ou anonimização de dados.
 
 ### RF09 O sistema deve permitir a gestão dos vínculos institucionais dos usuários
-- [ ] Uma mesma conta pode possuir vínculos com diferentes instituições.
-- [ ] Cada vínculo deve indicar a instituição, o perfil institucional e o estado do vínculo.
-- [ ] O encerramento de um vínculo deve retirar as permissões decorrentes daquela instituição sem excluir automaticamente a conta individual do usuário.
-- [ ] O encerramento de um vínculo não deve retirar os acessos do usuário a outros vínculos ativos.
-- [ ] O sistema deve manter o histórico necessário dos vínculos e das alterações de perfil para fins de rastreabilidade.
-- [ ] PostgreSQL - Os vínculos devem referenciar a conta e a instituição por chaves estrangeiras, com integridade referencial.
+- [ ] O administrador autorizado deve poder consultar os vínculos institucionais de usuários sob sua responsabilidade.
+- [ ] O sistema deve permitir a criação, alteração de perfil, encerramento e consulta de vínculos conforme as permissões concedidas.
+- [ ] O sistema deve apresentar a instituição e o perfil associados a cada vínculo.
+
+**Regras de negócio relacionadas**
+- [ ] **RN17:** O estado da conta é independente do estado de cada vínculo institucional.
+- [ ] **RN19:** Encerrar um vínculo deve retirar as permissões daquela instituição sem encerrar automaticamente a conta individual.
+- [ ] **RN20:** Encerrar um vínculo não deve retirar o acesso a outros vínculos ativos.
+- [ ] **RN21:** O acesso institucional depende de vínculo ativo e de permissões adequadas.
 
 ### RF10 O sistema deve controlar o acesso aos recursos conforme o perfil e o contexto selecionado
-- [ ] O sistema deve verificar as permissões no backend em cada operação protegida.
-- [ ] O usuário deve acessar somente os dados de instituições às quais possua vínculo e autorização.
-- [ ] As permissões institucionais devem ser independentes das permissões do espaço individual.
-- [ ] A interface não deve ser considerada mecanismo suficiente de segurança.
-- [ ] O sistema deve negar operações não autorizadas sem revelar informações protegidas.
-- [ ] Spring Security (se aplicável) ou mecanismo equivalente - Implementar autorização centralizada baseada em papéis e contexto institucional, complementada por verificações de propriedade e escopo dos dados.
+- [ ] O sistema deve permitir somente operações autorizadas ao perfil e ao contexto ativos.
+- [ ] O sistema deve negar operações para as quais o usuário não possua autorização.
+- [ ] O sistema deve disponibilizar os recursos conforme o perfil institucional e as permissões do espaço individual.
+
+**Regras de negócio relacionadas**
+- [ ] **RN07:** O acesso a cada recurso depende do perfil, do vínculo e do contexto aplicáveis.
+- [ ] **RN22:** As permissões institucionais e as permissões do espaço individual devem ser independentes.
+- [ ] **RN23:** O plano individual pago não concede automaticamente permissões institucionais de Administrador ou Coordenador.
+- [ ] **RN24:** O usuário não pode acessar dados de instituições às quais não tenha vínculo e autorização.
 
 ### RF11 O sistema deve permitir que o usuário selecione o contexto de utilização
-- [ ] O usuário com espaço individual e um ou mais vínculos institucionais deve poder selecionar o contexto de trabalho disponível.
+- [ ] O usuário com espaço individual e um ou mais vínculos institucionais deve poder selecionar um dos contextos disponíveis.
 - [ ] O sistema deve identificar visualmente o contexto ativo.
-- [ ] A troca de contexto deve atualizar os recursos e dados disponíveis conforme as permissões correspondentes.
-- [ ] A troca de contexto não deve transferir automaticamente materiais ou planejamentos de um espaço para outro.
-- [ ] O sistema deve impedir o acesso a um contexto cujo vínculo tenha sido encerrado ou cujas permissões tenham sido revogadas.
-- [ ] Frontend - A interface deve apresentar o contexto ativo; backend - O contexto e a autorização devem ser validados novamente em cada requisição.
+- [ ] A troca de contexto deve atualizar os recursos apresentados conforme as permissões correspondentes.
+- [ ] O sistema deve impedir a seleção de um contexto cujo acesso tenha sido encerrado ou revogado.
+
+**Regras de negócio relacionadas**
+- [ ] **RN22:** As permissões institucionais e as permissões do espaço individual devem ser independentes.
+- [ ] **RN25:** A troca de contexto não transfere automaticamente materiais ou planejamentos entre espaços.
+- [ ] **RN26:** O contexto selecionado não substitui a validação de autorização para cada operação protegida.
 
 ### RF12 O sistema deve permitir que administradores visualizem planejamentos institucionais já aprovados e comentem sobre eles
-- [ ] O administrador pode visualizar somente os planejamentos que já tenham sido aprovados pelo coordenador e aos quais sua permissão institucional dê acesso.
+- [ ] O administrador pode visualizar os planejamentos já aprovados pelo coordenador e aos quais tenha acesso autorizado.
 - [ ] O administrador pode registrar comentários ou observações destinados ao coordenador.
-- [ ] O administrador não pode editar o conteúdo do planejamento.
-- [ ] O administrador não pode aprovar nem reprovar o planejamento.
 - [ ] O sistema deve preservar a autoria e a data dos comentários.
-- [ ] Backend - As operações de edição e decisão de aprovação devem ser negadas para o perfil Administrador, mesmo que uma requisição seja enviada diretamente à API.
 
-### RF13 O sistema deve permitir o uso individual do SIPE sem vínculo institucional
-- [ ] O usuário deve poder acessar o espaço individual sem estar associado a uma instituição.
-- [ ] Os planejamentos, materiais, modelos e avaliações criados no espaço individual devem permanecer associados à conta do usuário.
-- [ ] Os dados do espaço individual não devem ser disponibilizados automaticamente a instituições das quais o usuário participe.
+**Regras de negócio relacionadas**
+- [ ] **RN27:** O administrador não pode editar planejamentos.
+- [ ] **RN28:** O administrador não pode aprovar nem reprovar planejamentos.
+- [ ] **RN29:** A aprovação ou reprovação de planejamentos é responsabilidade do coordenador.
+- [ ] **RN30:** A permissão de visualização do administrador limita-se aos planejamentos já aprovados e autorizados.
+
+### RF13 O sistema deve permitir que usuários utilizem o espaço individual sem vínculo institucional
+- [ ] O usuário deve poder acessar seu espaço individual sem estar associado a uma instituição.
+- [ ] O usuário deve poder consultar e gerenciar os dados individuais disponibilizados pelo plano contratado.
 - [ ] O sistema deve distinguir os recursos individuais dos recursos institucionais.
-- [ ] O espaço individual deve respeitar os limites do plano contratado.
-- [ ] PostgreSQL - Os registros devem possuir referência clara ao proprietário e, quando aplicável, ao contexto institucional.
+
+**Regras de negócio relacionadas**
+- [ ] **RN04:** O usuário pode manter um espaço individual sem possuir vínculo institucional ativo.
+- [ ] **RN22:** As permissões institucionais e as permissões do espaço individual devem ser independentes.
+- [ ] **RN31:** Os dados individuais não são disponibilizados automaticamente às instituições das quais o usuário participa.
 
 ### RF14 O sistema deve permitir a aplicação dos limites do plano individual gratuito e do plano individual pago
-- [ ] O plano gratuito deve ter limites de armazenamento e funcionalidades definidos pela equipe.
-- [ ] O plano pago deve liberar os recursos adicionais previstos para a assinatura, incluindo maior armazenamento e as funcionalidades contratadas.
-- [ ] As funcionalidades individuais pagas previstas incluem gerenciamento de modelos, materiais e contexto da IA, além da geração de planejamentos e avaliações, conforme o escopo comercial aprovado.
-- [ ] A mudança de plano não deve alterar os perfis ou as permissões institucionais do usuário.
-- [ ] O sistema deve impedir novos envios ou operações que ultrapassem limites aplicáveis, sem apagar dados existentes automaticamente.
-- [ ] O sistema deve apresentar ao usuário informações sobre seu plano e seus limites.
-- [ ] Serviço de assinatura e controle de cotas no backend - O plano e os limites devem ser verificados no servidor; Redis pode ser utilizado para cache de cotas, mantendo o banco relacional como fonte oficial.
-- [ ] Provedor de pagamento - A integração com pagamento deve ser definida conforme o escopo do MVP; eventos de assinatura devem ser validados antes de alterar o plano da conta.
+- [ ] O sistema deve apresentar o plano individual ativo e seus limites.
+- [ ] O sistema deve permitir o acesso às funcionalidades previstas para o plano contratado.
+- [ ] O sistema deve informar quando uma operação não puder ser realizada por exceder um limite do plano.
+- [ ] O sistema deve permitir a atualização do plano após a confirmação válida da alteração da assinatura.
 
-### RF15 O sistema deve permitir o encerramento do acesso individual
-- [ ] O usuário deve poder solicitar o encerramento de sua conta individual conforme a política definida.
-- [ ] O sistema deve informar as consequências do encerramento antes da confirmação.
-- [ ] O encerramento deve respeitar obrigações legais, requisitos de retenção e dados que estejam vinculados a instituições.
-- [ ] O encerramento do espaço individual não deve excluir ou modificar indevidamente registros institucionais que precisem ser mantidos.
+**Regras de negócio relacionadas**
+- [ ] **RN05:** A conta individual deve iniciar no plano gratuito, conforme as condições definidas para o MVP.
+- [ ] **RN32:** O plano gratuito possui limites de armazenamento e funcionalidades definidos pela equipe.
+- [ ] **RN33:** O plano pago pode oferecer maior armazenamento, gerenciamento de modelos e materiais, configuração do contexto da IA e geração de planejamentos e avaliações, conforme o escopo comercial aprovado.
+- [ ] **RN34:** A mudança de plano não altera os perfis ou as permissões institucionais.
+- [ ] **RN35:** A redução de plano não deve apagar automaticamente dados existentes acima do novo limite; o tratamento desses dados deve ser definido pela equipe.
+
+### RF15 O sistema deve permitir que usuários solicitem o encerramento da conta
+- [ ] O sistema deve informar ao usuário as consequências do encerramento antes da confirmação.
 - [ ] O sistema deve registrar a solicitação e o resultado do processo.
-- [ ] Serviço de gestão de dados - A exclusão, retenção ou anonimização deve seguir uma política explícita e ser executada de forma controlada.
+- [ ] O sistema deve aplicar o procedimento de encerramento aprovado pelo projeto.
+
+**Regras de negócio relacionadas**
+- [ ] **RN18:** O encerramento da conta deve respeitar a política de retenção, exportação, exclusão ou anonimização de dados.
+- [ ] **RN36:** O encerramento do espaço individual não deve excluir ou modificar indevidamente registros institucionais que precisem ser mantidos.
 
 ## INSTITUIÇÕES E SISTEMA DE ENSINO
 ### RF06 O sistema deve permitir o cadastro de instituições de ensino
