@@ -1,532 +1,494 @@
+# REQUISITOS FUNCIONAIS E REGRAS DE NEGÓCIO — SIPE
+
+> Escopo deste documento: requisitos funcionais (RFs) e regras de negócio (RNs). Requisitos não funcionais não são revisados nesta versão.
+>
+> Os identificadores RF são únicos em todo o documento. Reposição de aulas e aplicativo móvel estão fora do MVP. O plano gratuito faz parte do MVP; a estrutura para o plano pago será preparada, mas a cobrança ficará para uma etapa posterior.
+
 ## AUTENTICAÇÃO E GESTÃO DE ACESSOS
 
-### RF01 O sistema deve permitir que administradores criem contas de acesso para usuários vinculados a uma instituição
-- [ ] A conta deve estar associada a uma identidade única previamente cadastrada ou criada durante o processo autorizado.
-- [ ] O sistema deve validar os campos obrigatórios e o formato do e-mail informado.
-- [ ] O administrador deve selecionar um perfil institucional permitido, como Administrador, Coordenador ou Professor.
-- [ ] O sistema deve informar o resultado da operação sem expor dados sensíveis.
+### RF01 O sistema deve permitir que administradores criem contas para usuários vinculados a uma instituição
+- [ ] Um administrador autorizado deve poder cadastrar diretamente uma conta para um usuário.
+- [ ] O cadastro deve coletar e validar os dados obrigatórios.
+- [ ] O usuário deve ser associado a uma identidade existente ou a uma nova identidade criada no processo, evitando duplicidade.
+- [ ] O administrador deve selecionar um perfil institucional permitido: Administrador, Coordenador ou Professor.
+- [ ] O sistema deve informar se a operação foi concluída.
 
-**Regras de negócio relacionadas**
-- [ ] **RN01:** Cada pessoa deve possuir uma única identidade principal no SIPE.
-- [ ] **RN02:** O identificador principal de autenticação deve ser único no SIPE.
-- [ ] **RN03:** A conta e o vínculo institucional devem ser registrados separadamente, mesmo quando forem criados no mesmo fluxo.
+**RN01 — Identidade única:** Cada pessoa deve possuir uma única identidade principal no SIPE, mesmo que utilize o espaço individual e participe de várias instituições.
+
+**RN02 — Identificador principal:** O identificador principal de autenticação deve ser único no SIPE.
+
+**RN03 — Separação entre conta e vínculo:** A conta da pessoa e seus vínculos institucionais são registros distintos.
 
 ### RF02 O sistema deve permitir o cadastro individual de usuários
-- [ ] O usuário deve poder criar uma conta sem precisar estar vinculado a uma instituição.
-- [ ] O sistema deve solicitar os dados mínimos necessários para a criação da conta.
-- [ ] O sistema deve solicitar a verificação do e-mail principal antes de habilitar operações que dependam da confirmação da identidade.
+- [ ] O usuário deve poder criar uma conta sem vínculo institucional.
+- [ ] O cadastro deve solicitar apenas os dados necessários para criar a conta.
+- [ ] O sistema deve permitir a verificação do e-mail principal.
 
-**Regras de negócio relacionadas**
-- [ ] **RN01:** Cada pessoa deve possuir uma única identidade principal no SIPE.
-- [ ] **RN04:** O usuário pode manter um espaço individual sem possuir vínculo institucional ativo.
-- [ ] **RN05:** A conta individual deve iniciar no plano gratuito, conforme as condições definidas para o MVP.
+**RN04 — Espaço individual:** O usuário pode utilizar o espaço individual sem possuir vínculo institucional ativo.
 
-### RF03 O sistema deve permitir que usuários autenticados acessem a plataforma
-- [ ] O usuário deve informar seu identificador principal e credencial de autenticação.
+**RN05 — Plano inicial:** A conta individual deve iniciar no plano gratuito, conforme o escopo aprovado para o MVP.
+
+### RF03 O sistema deve permitir a autenticação de usuários
+- [ ] O usuário deve informar seu identificador principal e sua credencial.
 - [ ] O sistema deve validar as credenciais antes de conceder acesso.
-- [ ] O sistema deve verificar se a conta está em situação que permita autenticação.
-- [ ] Após a autenticação, o sistema deve disponibilizar os contextos e recursos autorizados para o usuário.
-- [ ] O sistema não deve revelar se uma tentativa falhou por conta inexistente ou por senha incorreta.
+- [ ] O sistema deve impedir a autenticação de contas suspensas ou encerradas.
+- [ ] Após a autenticação, o sistema deve disponibilizar os contextos aos quais o usuário tem acesso.
+- [ ] Em caso de falha, a mensagem não deve revelar se a conta existe.
 
-**Regras de negócio relacionadas**
-- [ ] **RN06:** Uma conta suspensa não pode autenticar-se enquanto a suspensão estiver vigente.
-- [ ] **RN07:** O acesso a cada recurso depende do perfil, do vínculo e do contexto aplicáveis.
+**RN06 — Conta suspensa:** Uma conta suspensa não pode autenticar-se enquanto a suspensão estiver vigente.
 
-### RF04 O sistema deve permitir que usuários aceitem convites para participar de instituições
-- [ ] O convite deve identificar a instituição de destino, o perfil proposto e o prazo de validade.
+### RF04 O sistema deve permitir que administradores enviem convites para ingresso em instituições
+- [ ] Um administrador autorizado deve poder enviar um convite a um usuário.
+- [ ] O convite deve identificar a instituição, o perfil proposto e o prazo de validade.
 - [ ] O destinatário deve poder aceitar ou recusar o convite.
-- [ ] Se o destinatário já possuir uma conta no SIPE, o convite deve ser associado à conta existente, sem criar uma identidade duplicada.
-- [ ] Se o destinatário ainda não possuir uma conta, o sistema deve permitir o cadastro e associar o vínculo após a validação necessária.
-- [ ] O sistema deve impedir o uso de convites expirados, revogados ou já consumidos.
+- [ ] Se o destinatário já possuir conta, o convite deve ser associado a ela, sem criar outra identidade.
+- [ ] Se o destinatário ainda não possuir conta, deve poder criá-la e, após a validação necessária, aceitar o convite.
+- [ ] O sistema deve impedir o uso de convites expirados, revogados ou já utilizados.
 
-**Regras de negócio relacionadas**
-- [ ] **RN01:** Cada pessoa deve possuir uma única identidade principal no SIPE.
-- [ ] **RN08:** Cada convite deve estar associado a uma instituição e a um perfil proposto.
-- [ ] **RN09:** Convites expirados, revogados ou já utilizados não podem criar novos vínculos institucionais.
+**RN07 — Convite institucional:** Cada convite pertence a uma instituição e propõe um perfil específico; convite inválido ou já utilizado não pode criar vínculo. O convite é uma alternativa ao cadastro direto realizado pelo administrador.
 
 ### RF05 O sistema deve permitir que usuários alterem seus dados de conta
-- [ ] O usuário deve poder editar os dados pessoais permitidos.
-- [ ] A alteração do e-mail principal deve exigir verificação do novo endereço antes de sua efetivação.
-- [ ] O sistema deve informar a conclusão ou a falha da alteração.
+- [ ] O usuário deve poder alterar os dados pessoais editáveis.
+- [ ] A alteração do e-mail principal deve exigir a verificação do novo endereço.
+- [ ] O sistema deve informar o resultado da alteração.
 
-**Regras de negócio relacionadas**
-- [ ] **RN02:** O identificador principal de autenticação deve ser único no SIPE.
-- [ ] **RN10:** A alteração do e-mail principal não deve criar uma nova identidade nem desvincular os dados existentes.
-- [ ] **RN11:** O novo e-mail principal deve ser verificado antes de substituir o endereço principal atual.
+**RN08 — Preservação da identidade:** Alterar o e-mail principal não deve criar uma nova conta nem desvincular planejamentos, materiais, avaliações ou outros dados existentes.
 
-### RF06 O sistema deve permitir que usuários mantenham um e-mail profissional por vínculo institucional
-- [ ] O usuário deve poder informar um e-mail profissional para cada vínculo institucional, quando aplicável.
-- [ ] O sistema deve validar o formato do e-mail profissional.
-- [ ] O usuário deve poder atualizar o e-mail profissional conforme as permissões e políticas da instituição.
+### RF06 O sistema deve permitir o registro de um e-mail profissional por vínculo institucional
+- [ ] O usuário deve poder informar e atualizar um e-mail profissional para cada vínculo, quando aplicável.
+- [ ] O sistema deve validar o formato do e-mail informado.
 
-**Regras de negócio relacionadas**
-- [ ] **RN12:** O e-mail profissional pertence ao vínculo institucional e não constitui uma nova identidade.
-- [ ] **RN13:** Alterar o e-mail profissional de um vínculo não deve alterar o e-mail principal da conta.
-- [ ] **RN14:** Um usuário pode possuir e-mails profissionais diferentes em vínculos institucionais distintos.
+**RN09 — E-mail por vínculo:** O e-mail profissional pertence ao vínculo institucional e não substitui automaticamente o identificador principal da conta. O mesmo usuário pode ter e-mails profissionais diferentes em instituições distintas.
 
 ### RF07 O sistema deve permitir que usuários alterem e recuperem suas senhas
-- [ ] O usuário autenticado deve poder alterar sua senha após comprovar a identidade.
+- [ ] O usuário autenticado deve poder alterar a senha após comprovar sua identidade.
 - [ ] O usuário deve poder solicitar a recuperação de acesso por um canal verificado.
-- [ ] Após a redefinição, o sistema deve informar que a operação foi concluída.
+- [ ] O sistema deve informar a conclusão da redefinição.
 
-**Regras de negócio relacionadas**
-- [ ] **RN15:** O link ou token de recuperação deve ter validade limitada e não pode ser reutilizado.
-- [ ] **RN16:** Após a redefinição, o token de recuperação utilizado deve ser invalidado.
+**RN10 — Recuperação segura:** O mecanismo de recuperação deve ter validade limitada e uso único; após a redefinição, o token utilizado deve ser invalidado.
 
-### RF08 O sistema deve permitir a gestão do estado das contas
-- [ ] O administrador autorizado deve poder suspender ou reativar uma conta conforme as permissões administrativas definidas.
-- [ ] O sistema deve informar o resultado da alteração de estado.
-- [ ] O sistema deve permitir o encerramento da conta conforme a política de dados aprovada pelo projeto.
+### RF08 O sistema deve permitir a suspensão, reativação e solicitação de encerramento de contas
+- [ ] Um administrador autorizado deve poder suspender e reativar contas conforme suas permissões.
+- [ ] O usuário deve poder solicitar o encerramento da própria conta.
+- [ ] Antes da confirmação do encerramento, o sistema deve informar suas consequências.
+- [ ] O sistema deve informar o resultado das operações.
 
-**Regras de negócio relacionadas**
-- [ ] **RN06:** Uma conta suspensa não pode autenticar-se enquanto a suspensão estiver vigente.
-- [ ] **RN17:** O estado da conta é independente do estado de cada vínculo institucional.
-- [ ] **RN18:** O encerramento da conta deve respeitar a política de retenção, exportação, exclusão ou anonimização de dados.
+**RN11 — Estados da conta:** Os estados iniciais propostos são Ativa, Suspensa e Encerrada. A equipe deve confirmar se cada estado corresponde a um comportamento distinto.
+
+**RN12 — Encerramento e dados:** O encerramento deve respeitar a política aprovada de retenção, exportação, exclusão e anonimização de dados, sem remover indevidamente registros institucionais que precisem ser mantidos.
 
 ### RF09 O sistema deve permitir a gestão dos vínculos institucionais dos usuários
-- [ ] O administrador autorizado deve poder consultar os vínculos institucionais de usuários sob sua responsabilidade.
-- [ ] O sistema deve permitir a criação, alteração de perfil, encerramento e consulta de vínculos conforme as permissões concedidas.
-- [ ] O sistema deve apresentar a instituição e o perfil associados a cada vínculo.
+- [ ] Usuários autorizados devem poder consultar os vínculos institucionais sob sua responsabilidade.
+- [ ] Usuários autorizados devem poder criar vínculos, alterar o perfil institucional e encerrar vínculos.
+- [ ] O sistema deve apresentar a instituição, o perfil e o estado de cada vínculo.
 
-**Regras de negócio relacionadas**
-- [ ] **RN17:** O estado da conta é independente do estado de cada vínculo institucional.
-- [ ] **RN19:** Encerrar um vínculo deve retirar as permissões daquela instituição sem encerrar automaticamente a conta individual.
-- [ ] **RN20:** Encerrar um vínculo não deve retirar o acesso a outros vínculos ativos.
-- [ ] **RN21:** O acesso institucional depende de vínculo ativo e de permissões adequadas.
+**RN13 — Estados do vínculo:** Os estados iniciais propostos são Pendente, Ativo e Encerrado. A equipe deve confirmar se são suficientes e se cada um representa um comportamento distinto.
 
-### RF10 O sistema deve controlar o acesso aos recursos conforme o perfil e o contexto selecionado
-- [ ] O sistema deve permitir somente operações autorizadas ao perfil e ao contexto ativos.
-- [ ] O sistema deve negar operações para as quais o usuário não possua autorização.
-- [ ] O sistema deve disponibilizar os recursos conforme o perfil institucional e as permissões do espaço individual.
+**RN14 — Independência dos vínculos:** O encerramento de um vínculo retira as permissões daquela instituição, mas não encerra automaticamente a conta nem afeta outros vínculos ativos.
 
-**Regras de negócio relacionadas**
-- [ ] **RN07:** O acesso a cada recurso depende do perfil, do vínculo e do contexto aplicáveis.
-- [ ] **RN22:** As permissões institucionais e as permissões do espaço individual devem ser independentes.
-- [ ] **RN23:** O plano individual pago não concede automaticamente permissões institucionais de Administrador ou Coordenador.
-- [ ] **RN24:** O usuário não pode acessar dados de instituições às quais não tenha vínculo e autorização.
+### RF10 O sistema deve controlar o acesso aos recursos conforme as permissões do usuário
+- [ ] O sistema deve permitir apenas as operações autorizadas ao perfil e ao contexto em uso.
+- [ ] O sistema deve negar operações não autorizadas.
+- [ ] O usuário deve acessar dados institucionais somente quando possuir vínculo e permissão para isso.
 
-### RF11 O sistema deve permitir que o usuário selecione o contexto de utilização
-- [ ] O usuário com espaço individual e um ou mais vínculos institucionais deve poder selecionar um dos contextos disponíveis.
-- [ ] O sistema deve identificar visualmente o contexto ativo.
-- [ ] A troca de contexto deve atualizar os recursos apresentados conforme as permissões correspondentes.
-- [ ] O sistema deve impedir a seleção de um contexto cujo acesso tenha sido encerrado ou revogado.
+**RN15 — Escopo de acesso:** As permissões institucionais e as permissões do espaço individual são independentes. O plano individual pago não concede automaticamente perfil institucional de Administrador ou Coordenador.
 
-**Regras de negócio relacionadas**
-- [ ] **RN22:** As permissões institucionais e as permissões do espaço individual devem ser independentes.
-- [ ] **RN25:** A troca de contexto não transfere automaticamente materiais ou planejamentos entre espaços.
-- [ ] **RN26:** O contexto selecionado não substitui a validação de autorização para cada operação protegida.
+### RF11 O sistema deve permitir que o usuário selecione seu contexto de trabalho
+- [ ] Usuários com espaço individual e/ou vínculos institucionais devem poder selecionar um contexto disponível.
+- [ ] O sistema deve indicar o contexto ativo.
+- [ ] A troca de contexto deve atualizar os recursos apresentados.
+- [ ] O sistema deve impedir o acesso a contextos cujo vínculo tenha sido encerrado ou cuja permissão tenha sido revogada.
 
-### RF12 O sistema deve permitir que administradores visualizem planejamentos institucionais já aprovados e comentem sobre eles
-- [ ] O administrador pode visualizar os planejamentos já aprovados pelo coordenador e aos quais tenha acesso autorizado.
+**RN16 — Separação de contextos:** A troca de contexto não transfere automaticamente materiais ou planejamentos entre o espaço individual e o institucional, nem entre instituições diferentes.
+
+### RF12 O sistema deve permitir que administradores visualizem planejamentos institucionais aprovados e comentem sobre eles
+- [ ] O administrador pode visualizar planejamentos já aprovados pelo coordenador aos quais tenha acesso autorizado.
 - [ ] O administrador pode registrar comentários ou observações destinados ao coordenador.
-- [ ] O sistema deve preservar a autoria e a data dos comentários.
+- [ ] Os comentários do administrador devem ser visíveis somente ao próprio administrador e ao coordenador.
+- [ ] O sistema deve registrar a autoria e a data dos comentários.
 
-**Regras de negócio relacionadas**
-- [ ] **RN27:** O administrador não pode editar planejamentos.
-- [ ] **RN28:** O administrador não pode aprovar nem reprovar planejamentos.
-- [ ] **RN29:** A aprovação ou reprovação de planejamentos é responsabilidade do coordenador.
-- [ ] **RN30:** A permissão de visualização do administrador limita-se aos planejamentos já aprovados e autorizados.
+**RN17 — Limites e visibilidade dos comentários do administrador:** O administrador não pode editar, aprovar ou reprovar planejamentos. A aprovação e a reprovação são responsabilidades do Coordenador. Os comentários registrados pelo administrador são visíveis apenas ao administrador autor e ao coordenador, não ao professor responsável pelo planejamento.
 
-### RF13 O sistema deve permitir que usuários utilizem o espaço individual sem vínculo institucional
-- [ ] O usuário deve poder acessar seu espaço individual sem estar associado a uma instituição.
-- [ ] O usuário deve poder consultar e gerenciar os dados individuais disponibilizados pelo plano contratado.
-- [ ] O sistema deve distinguir os recursos individuais dos recursos institucionais.
+### RF13 O sistema deve disponibilizar funcionalidades conforme o plano individual do usuário
+- [ ] No MVP, o sistema deve disponibilizar o plano gratuito e aplicar seus limites definidos.
+- [ ] A estrutura do sistema deve permitir a inclusão futura de um plano pago, sem exigir cobrança ou processamento de pagamentos no MVP.
+- [ ] O sistema deve informar quando uma operação não puder ser realizada por exceder um limite do plano vigente.
+- [ ] A cobrança, a assinatura paga e a integração com meios de pagamento ficam fora do MVP.
 
-**Regras de negócio relacionadas**
-- [ ] **RN04:** O usuário pode manter um espaço individual sem possuir vínculo institucional ativo.
-- [ ] **RN22:** As permissões institucionais e as permissões do espaço individual devem ser independentes.
-- [ ] **RN31:** Os dados individuais não são disponibilizados automaticamente às instituições das quais o usuário participa.
+**RN18 — Planos individuais no MVP:** O plano gratuito será disponibilizado no MVP. A estrutura de planos deve ser preparada para permitir a inclusão futura de um plano pago, que poderá oferecer maior armazenamento, gerenciamento de modelos e materiais, configuração do contexto da IA e geração de planejamentos e avaliações, conforme escopo comercial a definir. A cobrança não faz parte do MVP.
 
-### RF14 O sistema deve permitir a aplicação dos limites do plano individual gratuito e do plano individual pago
-- [ ] O sistema deve apresentar o plano individual ativo e seus limites.
-- [ ] O sistema deve permitir o acesso às funcionalidades previstas para o plano contratado.
-- [ ] O sistema deve informar quando uma operação não puder ser realizada por exceder um limite do plano.
-- [ ] O sistema deve permitir a atualização do plano após a confirmação válida da alteração da assinatura.
-
-**Regras de negócio relacionadas**
-- [ ] **RN05:** A conta individual deve iniciar no plano gratuito, conforme as condições definidas para o MVP.
-- [ ] **RN32:** O plano gratuito possui limites de armazenamento e funcionalidades definidos pela equipe.
-- [ ] **RN33:** O plano pago pode oferecer maior armazenamento, gerenciamento de modelos e materiais, configuração do contexto da IA e geração de planejamentos e avaliações, conforme o escopo comercial aprovado.
-- [ ] **RN34:** A mudança de plano não altera os perfis ou as permissões institucionais.
-- [ ] **RN35:** A redução de plano não deve apagar automaticamente dados existentes acima do novo limite; o tratamento desses dados deve ser definido pela equipe.
-
-### RF15 O sistema deve permitir que usuários solicitem o encerramento da conta
-- [ ] O sistema deve informar ao usuário as consequências do encerramento antes da confirmação.
-- [ ] O sistema deve registrar a solicitação e o resultado do processo.
-- [ ] O sistema deve aplicar o procedimento de encerramento aprovado pelo projeto.
-
-**Regras de negócio relacionadas**
-- [ ] **RN18:** O encerramento da conta deve respeitar a política de retenção, exportação, exclusão ou anonimização de dados.
-- [ ] **RN36:** O encerramento do espaço individual não deve excluir ou modificar indevidamente registros institucionais que precisem ser mantidos.
+**RN19 — Mudança futura de plano:** A inclusão futura de planos pagos não deve alterar os perfis institucionais. Quando houver mudança ou redução de plano, o sistema não deve apagar automaticamente dados que excedam o novo limite; o tratamento desses dados deverá ser definido antes da implantação dessa funcionalidade.
 
 ## INSTITUIÇÕES E SISTEMA DE ENSINO
-### RF06 O sistema deve permitir o cadastro de instituições de ensino
-- [ ] A instituição deve possuir nome e dados obrigatórios.
-- [ ] Não devem existir instituições com o mesmo cadastro.
-- [ ] Os dados informados devem ser validados.
 
-### RF07 O sistema deve permitir a edição de instituições de ensino
-- [ ] Apenas usuários autorizados podem editar instituições.
-- [ ] Os dados alterados devem ser validados.
+### RF14 O sistema deve permitir o cadastro de instituições de ensino
+- [ ] O cadastro deve conter nome e demais dados obrigatórios definidos pelo SIPE.
+- [ ] O sistema deve validar os dados informados.
+- [ ] O sistema deve impedir cadastros duplicados conforme os atributos definidos para identificar uma instituição.
+
+**RN21 — Regra de negócio do RF14:** A instituição deve possuir um identificador próprio no SIPE. Os critérios exatos para detectar duplicidade devem ser definidos antes da implementação.
+### RF15 O sistema deve permitir a edição dos dados de uma instituição
+- [ ] Somente usuários autorizados podem editar os dados institucionais.
 - [ ] A instituição deve estar previamente cadastrada.
-- [ ] As alterações devem ser salvas no sistema.
+- [ ] Os dados alterados devem ser validados e salvos.
 
-### RF08 O sistema deve permitir a associação de instituições a um sistema educacional
-- [ ] Uma instituição pode ser associada a um sistema educacional.
-- [ ] A instituição deve estar previamente cadastrada.
-- [ ] O sistema educacional deve estar previamente cadastrado.
-- [ ] A associação deve ser registrada no sistema.
+**RN22 — Regra de negócio do RF15:** Somente usuários com permissão administrativa na instituição podem alterar seus dados cadastrais. Alterações não devem modificar planejamentos ou vínculos associados à instituição.
+### RF16 O sistema deve permitir a associação de uma instituição a um sistema educacional
+- [ ] A instituição e o sistema educacional devem estar previamente cadastrados.
+- [ ] O sistema deve registrar a associação.
+- [ ] O sistema deve impedir associações com registros inexistentes.
 
-### RF09 O sistema deve permitir o cadastro de diretrizes pedagógicas
-- [ ] A diretriz deve possuir nome e descrição.
-- [ ] Não devem existir diretrizes duplicadas.
+**RN23 — Regra de negócio do RF16:** Uma associação só pode ser criada quando a instituição e o sistema educacional estiverem ativos e disponíveis para associação. A remoção ou desativação da associação não deve excluir os registros de nenhuma das partes.
+### RF17 O sistema deve permitir o cadastro de diretrizes pedagógicas
+- [ ] Cada diretriz deve possuir nome e descrição.
+- [ ] O sistema deve impedir diretrizes duplicadas conforme os critérios de identificação definidos.
 
-### RF10 O sistema deve permitir a comunicação e troca de dados com sistemas educacionais externos compatíveis
-- [ ] A integração deve utilizar protocolos padrão de comunicação, como APIs REST.
-- [ ] Falhas ou indisponibilidades na comunicação com sistemas externos devem ser registradas em log.
-- [ ] Falhas de comunicação com sistemas externos não devem travar a execução local do SIPE.
-- [ ] Falhas na integração devem ser registradas.
+**RN24 — Regra de negócio do RF17:** Cada diretriz pedagógica deve ser identificável dentro do escopo em que será utilizada. A diretriz só pode ser aplicada a instituições ou contextos aos quais esteja vinculada.
+### RF18 O sistema deve permitir a troca de dados com sistemas educacionais externos compatíveis
+- [ ] O sistema deve permitir a troca de dados prevista para cada integração configurada.
+- [ ] O usuário deve ser informado quando uma operação de integração não puder ser concluída.
 
+**RN25 — Regra de negócio do RF18:** A troca de dados deve se limitar aos sistemas, dados e operações previamente configurados e autorizados. Uma falha externa não deve ser interpretada como confirmação de que a operação foi concluída.
 ## ESTRUTURA ACADÊMICA
-### RF11 O sistema deve permitir o cadastro de turmas
-- [ ] A turma deve possuir identificação e dados obrigatórios.
-- [ ] A turma deve estar vinculada a uma série.
-- [ ] Não devem existir turmas duplicadas.
 
-### RF12 O sistema deve permitir o cadastro de disciplinas
+### RF19 O sistema deve permitir o cadastro de turmas
+- [ ] A turma deve possuir identificação e os dados obrigatórios definidos pela instituição.
+- [ ] A turma deve estar vinculada a uma série ou etapa acadêmica.
+- [ ] O sistema deve impedir duplicidade de turma dentro do escopo institucional e do período letivo aplicável.
+
+**RN26 — Regra de negócio do RF19:** A turma deve pertencer a uma única instituição e a um período letivo definido. A identificação de turma deve ser única dentro do escopo institucional e do período correspondente.
+### RF20 O sistema deve permitir o cadastro de disciplinas
 - [ ] A disciplina deve possuir nome e identificação.
-- [ ] Não devem existir disciplinas duplicadas.
-- [ ] A disciplina deve estar vinculada a uma série ou etapa.
+- [ ] O sistema deve impedir duplicidade conforme os critérios definidos pela instituição.
+- [ ] A disciplina deve estar associada a uma série ou etapa quando aplicável.
 
-### RF13 O sistema deve permitir o cadastro de séries
-- [ ] A série deve possuir nome ou identificação.
-- [ ] A série deve indicar seu nível de ensino.
-- [ ] A série deve possuir uma ordem dentro da etapa educacional.
-- [ ] A mesma série não pode ser cadastrada duas vezes na instituição.
+**RN27 — Regra de negócio do RF20:** A disciplina deve pertencer à instituição em que será utilizada. A identificação deve evitar duplicidades conforme os critérios adotados pela instituição.
+### RF21 O sistema deve permitir o cadastro de séries ou etapas acadêmicas
+- [ ] A série ou etapa deve possuir nome ou identificação e nível de ensino.
+- [ ] A série ou etapa deve possuir uma ordem quando a organização acadêmica exigir.
+- [ ] O sistema deve impedir duplicidade dentro da instituição.
 
-### RF14 O sistema deve permitir a associação de professores às turmas
-- [ ] O professor deve estar vinculado à instituição.
-- [ ] A turma deve pertencer à mesma instituição do professor.
-- [ ] Um professor pode atuar em várias turmas.
-- [ ] A associação deve indicar o período letivo.
+**RN28 — Regra de negócio do RF21:** A série ou etapa acadêmica deve pertencer à instituição que a utiliza. Quando houver ordenação acadêmica, a ordem deve ser consistente dentro do nível de ensino correspondente.
+### RF22 O sistema deve permitir a associação de professores às turmas
+- [ ] O professor deve possuir vínculo institucional ativo.
+- [ ] A turma deve pertencer à mesma instituição do vínculo do professor.
+- [ ] Um professor pode estar associado a várias turmas.
+- [ ] A associação deve indicar o período letivo correspondente.
 
-### RF15 O sistema deve permitir a associação de professores às disciplinas
-- [ ] O professor deve estar cadastrado.
+**RN29 — Regra de negócio do RF22:** Uma associação entre professor e turma só é válida enquanto o professor possuir vínculo institucional ativo e a turma pertencer à mesma instituição. O encerramento da associação impede novas atribuições por meio desse vínculo, sem excluir o histórico.
+### RF23 O sistema deve permitir a associação de professores às disciplinas
+- [ ] O professor deve possuir vínculo institucional ativo.
 - [ ] A disciplina deve estar disponível na instituição.
-- [ ] A associação pode ser encerrada sem excluir o professor.
 - [ ] Um professor pode lecionar várias disciplinas.
+- [ ] A associação pode ser encerrada sem excluir a conta do professor.
 
+**RN30 — Regra de negócio do RF23:** Uma associação entre professor e disciplina só é válida enquanto o professor possuir vínculo institucional ativo e a disciplina estiver disponível na instituição. O encerramento da associação não deve excluir planejamentos históricos.
 ## PLANEJAMENTO DE AULAS
-### RF16 O sistema deve permitir a criação de planos de aula
-- [ ] O plano deve possuir título.
-- [ ] O plano deve indicar a duração da aula.
-- [ ] O plano deve estar relacionado a uma disciplina.
-- [ ] Um novo plano deve iniciar como rascunho.
 
-### RF17 O sistema deve permitir a edição de planos de aula
-- [ ] O professor pode alterar o conteúdo do plano.
-- [ ] O professor pode modificar a duração da aula.
-- [ ] O professor pode incluir novos objetivos.
-- [ ] A edição não deve criar um novo plano.
+### RF24 O sistema deve permitir a criação de planos de aula
+- [ ] O plano deve possuir título e duração prevista.
+- [ ] O plano deve estar relacionado a uma disciplina e, quando aplicável, a uma turma.
+- [ ] Um novo plano deve iniciar com o estado Rascunho.
+- [ ] O plano deve permanecer associado ao contexto em que foi criado.
 
-### RF18 O sistema deve permitir a exclusão de planos de aula
+**RN31 — Regra de negócio do RF24:** Todo plano deve pertencer a um único contexto de criação e ter um responsável identificável. Os campos obrigatórios devem ser preenchidos antes que o plano possa ser enviado para análise.
+### RF25 O sistema deve permitir a edição de planos de aula
+- [ ] O usuário autorizado deve poder editar o conteúdo do plano.
+- [ ] O usuário deve poder alterar a duração prevista e os objetivos.
+- [ ] A edição de um plano existente não deve criar outro plano, exceto quando o usuário escolher explicitamente duplicá-lo.
+
+**RN32 — Regra de negócio do RF25:** Somente o proprietário do plano ou um usuário autorizado no contexto correspondente pode editá-lo. Um plano enviado para análise deve seguir as permissões e o fluxo de revisão vigentes.
+### RF26 O sistema deve permitir a exclusão de planos de aula
 - [ ] O sistema deve solicitar confirmação antes da exclusão.
-- [ ] Planos vinculados a registros importantes podem ter a exclusão impedida.
-- [ ] A exclusão deve remover o plano da listagem principal.
-- [ ] Um plano excluído não deve aparecer nas sugestões futuras.
+- [ ] O sistema deve impedir a exclusão quando houver dependências ou registros que precisem ser preservados.
+- [ ] Após a exclusão, o plano não deve aparecer nas listagens ativas nem nas sugestões futuras.
 
-### RF19 O sistema deve permitir a duplicação de planos de aula
-- [ ] A duplicação deve copiar as informações do plano original.
-- [ ] O plano duplicado pode receber uma nova turma.
-- [ ] O novo plano deve possuir identificação própria.
-- [ ] O plano original não pode ser modificado durante a duplicação.
+**RN33 — Regra de negócio do RF26:** A exclusão não pode eliminar informações que precisem ser mantidas por histórico, auditoria ou dependência de outros registros. Quando a exclusão definitiva não for permitida, o sistema deve aplicar o tratamento de inativação definido para o SIPE.
+### RF27 O sistema deve permitir a duplicação de planos de aula
+- [ ] A duplicação deve copiar o conteúdo selecionado do plano original.
+- [ ] O usuário deve poder definir uma nova turma ou outros dados aplicáveis ao plano duplicado.
+- [ ] O plano duplicado deve possuir identificação própria.
+- [ ] A duplicação não deve alterar o plano original.
 
-### RF20 O sistema deve permitir a associação de conteúdos ao plano de aula
-- [ ] Um plano pode possuir mais de um conteúdo.
-- [ ] Os conteúdos devem estar relacionados à disciplina.
-- [ ] O professor pode remover conteúdos associados.
-- [ ] A ordem dos conteúdos pode ser definida pelo professor.
+**RN34 — Regra de negócio do RF27:** A cópia deve receber uma identificação própria e não pode herdar automaticamente o estado de aprovação do plano original. A duplicação não altera o conteúdo nem o histórico do original.
+### RF28 O sistema deve permitir a associação e organização de conteúdos e objetivos no plano de aula
+- [ ] Um plano pode conter vários conteúdos e objetivos.
+- [ ] Os conteúdos devem ser compatíveis com a disciplina selecionada.
+- [ ] O usuário deve poder adicionar, remover e reordenar conteúdos e objetivos.
+- [ ] A remoção de um conteúdo ou objetivo não deve excluir o plano.
 
-### RF21 O sistema deve permitir a associação de objetivos ao plano de aula
-- [ ] Um plano pode possuir diversos objetivos.
-- [ ] Os objetivos devem estar relacionados à aula.
-- [ ] O professor pode alterar a ordem dos objetivos.
-- [ ] Objetivos podem ser removidos sem excluir o plano.
+**RN35 — Regra de negócio do RF28:** Conteúdos e objetivos devem manter relação com a disciplina do plano. A ordem apresentada deve corresponder à ordem definida pelo usuário e ser preservada ao salvar o plano.
+### RF29 O sistema deve permitir anexar e gerenciar materiais em um plano de aula
+- [ ] O usuário deve poder anexar mais de um material.
+- [ ] Cada material deve possuir nome identificável.
+- [ ] O usuário deve poder substituir ou remover um material, conforme suas permissões.
+- [ ] O material deve permanecer associado ao plano correto.
 
-### RF22 O sistema deve permitir o anexo de materiais ao plano de aula
-- [ ] O professor pode anexar mais de um material.
-- [ ] O material deve permanecer disponível junto ao plano.
-- [ ] Cada arquivo deve possuir um nome identificável.
-- [ ] O professor pode substituir um material anexado.
+**RN36 — Regra de negócio do RF29:** Um material só pode ser acessado por usuários autorizados no contexto ao qual pertence. A remoção de um anexo de um plano não deve excluir o material original da biblioteca, quando houver um registro original separado.
+### RF30 O sistema deve permitir consultar e localizar planos de aula
+- [ ] O sistema deve listar os planos acessíveis ao usuário no contexto atual.
+- [ ] O usuário deve poder filtrar os planos por status e buscar por identificação.
+- [ ] O usuário deve poder abrir um plano para consultar seus detalhes.
 
+**RN37 — Regra de negócio do RF30:** As listagens e os resultados de busca devem incluir somente planos acessíveis ao usuário no contexto ativo. Os filtros não podem permitir a descoberta de registros aos quais o usuário não tenha permissão.
+### RF31 O sistema deve permitir que um professor vinculado a uma instituição envie um planejamento institucional para análise da Coordenação
+- [ ] No contexto institucional, o professor deve poder enviar um planejamento em estado Rascunho.
+- [ ] O sistema deve registrar automaticamente a data e o horário do envio.
+- [ ] A data e o horário de envio não podem ser alterados pelo professor.
+- [ ] Cada reenvio deve registrar uma nova data e horário.
+- [ ] O sistema deve identificar a disciplina e a turma associadas ao planejamento.
+
+**RN38 — Regra de negócio do RF31:** Somente o professor autorizado e vinculado à turma e à disciplina correspondentes pode enviar o planejamento institucional. O envio deve registrar a versão submetida e o momento da operação.
+### RF32 O sistema deve controlar e exibir o estado do planejamento
+- [ ] Todo planejamento deve possuir um estado atual.
+- [ ] O estado inicial deve ser Rascunho.
+- [ ] O envio para análise deve alterar o estado para Enviado.
+- [ ] A Coordenação deve poder alterar o estado para Ajuste Necessário ou Aprovado, conforme sua decisão.
+- [ ] O professor deve poder consultar o estado atual do planejamento.
+
+**RN20 — Fluxo de planejamento:** Os estados e transições devem seguir o fluxo Rascunho → Enviado → Aprovado ou Ajuste Necessário. Um planejamento em Ajuste Necessário pode ser editado e reenviado para nova análise.
+
+### RF33 O sistema deve permitir que a Coordenação registre comentários em planejamentos enviados
+- [ ] A Coordenação deve poder comentar planejamentos com estado Enviado.
+- [ ] Um planejamento pode possuir vários comentários.
+- [ ] Cada comentário deve estar associado ao autor, à data e à versão analisada.
+- [ ] O comentário deve indicar os ajustes necessários quando a Coordenação solicitar alterações.
+
+**RN39 — Regra de negócio do RF33:** Os comentários da Coordenação devem ser associados à versão efetivamente analisada e permanecer disponíveis aos usuários autorizados. Um comentário registrado não deve ser alterado silenciosamente por outro usuário.
+### RF34 O sistema deve notificar o professor quando um planejamento exigir ajustes
+- [ ] A notificação deve ser gerada quando o estado mudar para Ajuste Necessário.
+- [ ] A notificação deve indicar que há ajustes pendentes.
+- [ ] O professor deve poder acessar o planejamento correspondente pela notificação.
+
+**RN40 — Regra de negócio do RF34:** A notificação de ajuste deve ser gerada após a mudança válida para Ajuste Necessário e direcionada ao professor responsável pelo planejamento. A notificação não substitui a atualização do estado do planejamento.
+### RF35 O sistema deve permitir o reenvio de um planejamento após os ajustes
+- [ ] O professor deve poder editar e reenviar um planejamento com estado Ajuste Necessário.
+- [ ] O reenvio deve criar uma nova versão do planejamento.
+- [ ] As versões anteriores devem permanecer consultáveis conforme as permissões do usuário.
+- [ ] Os comentários da Coordenação devem permanecer associados à versão em que foram registrados.
+
+**RN41 — Regra de negócio do RF35:** Cada reenvio deve criar uma nova versão identificável, preservando as versões anteriores e seus comentários. A nova versão retorna ao fluxo de análise e não deve ser considerada aprovada até nova decisão da Coordenação.
+### RF36 O sistema deve permitir que a IA faça perguntas de apoio durante a elaboração de um planejamento
+- [ ] Durante a edição, a IA pode apresentar perguntas relacionadas a dificuldades de aprendizagem ou dispersão informadas pelo professor.
+- [ ] O professor deve poder responder ou ignorar cada pergunta.
+- [ ] As respostas podem ser utilizadas para sugerir ajustes ao planejamento.
+- [ ] As perguntas não devem alterar o planejamento sem ação ou confirmação do professor.
+
+**RN42 — Regra de negócio do RF36:** As perguntas da IA são sugestões de apoio e não substituem a decisão pedagógica do professor. Respostas e sugestões só podem modificar o plano quando o professor realizar ou confirmar a alteração.
+## MATERIAIS, MODELOS E CONTEXTO DA IA
+
+### RF37 O sistema deve permitir que o usuário gerencie seus modelos de planejamento
+- [ ] O usuário deve poder criar, consultar, editar e excluir modelos próprios conforme suas permissões.
+- [ ] O usuário deve poder reutilizar um modelo em diferentes planejamentos.
+- [ ] A alteração de um modelo não deve modificar automaticamente planejamentos já criados a partir dele.
+
+**RN18 — Planos individuais no MVP:** Os recursos disponibilizados no espaço individual dependem do plano vigente. No MVP, aplica-se o plano gratuito; funcionalidades previstas para o futuro plano pago só serão liberadas após sua definição e implantação.
+
+**RN69 — Propriedade dos modelos:** Os modelos criados no espaço individual pertencem ao usuário que os criou e não ficam automaticamente disponíveis em instituições ou para outros usuários. A disponibilidade de recursos de gerenciamento deve respeitar o plano vigente.
+### RF38 O sistema deve permitir que o usuário gerencie sua biblioteca de materiais
+- [ ] O usuário deve poder cadastrar, consultar, atualizar e excluir materiais próprios conforme suas permissões.
+- [ ] O usuário deve poder associar materiais da biblioteca a um planejamento.
+- [ ] O material deve permanecer associado ao proprietário e ao contexto em que foi cadastrado.
+- [ ] A remoção de um material da biblioteca não deve remover automaticamente cópias ou referências já utilizadas em planejamentos, salvo se essa consequência for informada e confirmada.
+
+**RN18 — Planos individuais no MVP:** Os recursos disponibilizados no espaço individual dependem do plano vigente. No MVP, aplica-se o plano gratuito; funcionalidades previstas para o futuro plano pago só serão liberadas após sua definição e implantação.
+
+**RN70 — Propriedade dos materiais:** Os materiais cadastrados na biblioteca individual pertencem ao usuário e não ficam automaticamente disponíveis em outros contextos. A reutilização em um planejamento deve respeitar as permissões e os limites do plano vigente.
+### RF39 O sistema deve permitir que o usuário configure o contexto utilizado pela IA em seu espaço individual
+- [ ] O usuário deve poder consultar e editar as informações de contexto disponibilizadas para personalizar as respostas da IA.
+- [ ] O sistema deve aplicar o contexto configurado às funcionalidades de IA do espaço individual.
+- [ ] O contexto individual não deve ser aplicado automaticamente aos espaços institucionais.
+- [ ] O usuário deve poder revisar ou redefinir o contexto configurado.
+
+**RN16 — Separação de contextos:** O contexto individual não deve ser aplicado automaticamente aos espaços institucionais. **RN18 — Planos individuais no MVP:** No MVP, aplica-se o plano gratuito; funcionalidades reservadas ao plano pago dependem de definição e implantação futuras.
+
+**RN71 — Contexto individual da IA:** As informações configuradas para personalizar a IA no espaço individual devem ser aplicadas somente nesse espaço, salvo se o usuário configurar separadamente um contexto institucional autorizado.
 ## INTELIGÊNCIA ARTIFICIAL
-### RF23 O sistema deve sugerir conteúdos automaticamente
-- [ ] As sugestões devem considerar a disciplina selecionada.
-- [ ] O sistema pode considerar conteúdos ainda não utilizados.
-- [ ] Os conteúdos podem ser apresentados por ordem de relevância.
-- [ ] O professor deve visualizar a justificativa da sugestão quando disponível.
 
-### RF24 O sistema deve sugerir estratégias de aula automaticamente
+### RF40 O sistema deve sugerir conteúdos para o planejamento
+- [ ] As sugestões devem considerar a disciplina e o conteúdo informado ou selecionado.
+- [ ] O sistema pode considerar conteúdos ainda não utilizados no planejamento.
+- [ ] As sugestões devem ser apresentadas de forma que o professor possa avaliá-las.
+
+**RN43 — Regra de negócio do RF40:** As sugestões devem estar relacionadas à disciplina e ao conteúdo informados e devem ser apresentadas como propostas, não como conteúdo automaticamente aprovado ou inserido.
+### RF41 O sistema deve sugerir estratégias de aula
 - [ ] As estratégias devem considerar o conteúdo planejado.
-- [ ] O sistema pode considerar características da turma.
-- [ ] Mais de uma estratégia pode ser sugerida.
-- [ ] As sugestões devem apresentar uma breve descrição.
+- [ ] Quando houver dados disponíveis e pertinentes, o sistema pode considerar características da turma.
+- [ ] Cada sugestão deve apresentar uma breve descrição.
 
-### RF25 O sistema deve permitir a aceitação de sugestões pelo usuário
-- [ ] O usuário pode aceitar uma sugestão individualmente.
-- [ ] O usuário pode aceitar várias sugestões.
-- [ ] A sugestão aceita deve aparecer no planejamento correspondente.
-- [ ] O usuário pode editar a sugestão após aceitá-la.
+**RN44 — Regra de negócio do RF41:** As estratégias sugeridas devem ter relação com os objetivos ou conteúdos do planejamento. Características da turma só podem ser consideradas quando estiverem disponíveis no contexto e o usuário tiver permissão para utilizá-las.
+### RF42 O sistema deve permitir que o usuário aceite sugestões da IA
+- [ ] O usuário deve poder aceitar uma sugestão individualmente ou selecionar várias sugestões.
+- [ ] As sugestões aceitas devem ser inseridas no planejamento correspondente.
+- [ ] O usuário deve poder editar o conteúdo sugerido após aceitá-lo.
 
-### RF26 O sistema deve permitir a rejeição de sugestões pelo usuário
-- [ ] O usuário pode rejeitar uma sugestão individualmente.
-- [ ] Uma sugestão rejeitada não deve entrar no planejamento.
-- [ ] O usuário pode rejeitar várias sugestões.
-- [ ] Sugestões rejeitadas podem ser substituídas por novas opções.
+**RN45 — Regra de negócio do RF42:** Somente sugestões explicitamente aceitas pelo usuário podem ser incorporadas ao planejamento. A aceitação deve preservar a possibilidade de edição posterior e não pode alterar outros planos.
+### RF43 O sistema deve permitir que o usuário rejeite sugestões da IA
+- [ ] O usuário deve poder rejeitar uma sugestão individualmente ou selecionar várias sugestões.
+- [ ] As sugestões rejeitadas não devem ser inseridas no planejamento.
+- [ ] O usuário deve poder solicitar ou consultar alternativas quando disponíveis.
 
-### RF27 O sistema deve adaptar sugestões com base no histórico de uso
-- [ ] O sistema deve considerar escolhas anteriores do usuário.
-- [ ] Sugestões frequentemente aceitas podem receber maior prioridade.
-- [ ] Sugestões frequentemente rejeitadas podem receber menor prioridade.
-- [ ] O histórico deve ser associado ao perfil do usuário.
+**RN46 — Regra de negócio do RF43:** Sugestões rejeitadas não podem ser incorporadas ao planejamento como se tivessem sido aceitas. A rejeição de uma sugestão não deve apagar conteúdos que já tenham sido inseridos manualmente.
+### RF44 O sistema deve adaptar sugestões com base no histórico de uso do usuário
+- [ ] O sistema pode considerar sugestões anteriormente aceitas ou rejeitadas pelo usuário.
+- [ ] O histórico deve ser associado ao usuário e utilizado conforme as permissões e configurações aplicáveis.
+- [ ] O usuário deve manter a decisão final sobre o uso das sugestões.
 
+**RN47 — Regra de negócio do RF44:** O histórico de aceitação e rejeição deve ser usado apenas para personalizar sugestões dentro dos limites de acesso e do contexto correspondente. A adaptação da IA não pode retirar do usuário a decisão final sobre o conteúdo.
 ## ESTRATÉGIAS PEDAGÓGICAS
-### RF28 O sistema deve permitir o cadastro de estratégias de ensino
-- [ ] A estratégia deve possuir nome.
-- [ ] A estratégia pode indicar o público recomendado.
-- [ ] A estratégia deve possuir descrição.
-- [ ] A estratégia pode possuir uma categoria pedagógica.
 
-### RF29 O sistema deve permitir a associação de estratégias ao plano de aula
+### RF45 O sistema deve permitir o cadastro de estratégias de ensino
+- [ ] Cada estratégia deve possuir nome e descrição.
+- [ ] A estratégia pode possuir categoria pedagógica e indicação de público recomendado.
+- [ ] O sistema deve permitir consultar as estratégias cadastradas.
+
+**RN48 — Regra de negócio do RF45:** Cada estratégia deve possuir identificação própria no contexto em que estiver disponível. Estratégias compartilhadas institucionalmente só podem ser alteradas por usuários autorizados; estratégias individuais permanecem no espaço de seu proprietário.
+### RF46 O sistema deve permitir associar estratégias a planos de aula
 - [ ] Um plano pode utilizar várias estratégias.
-- [ ] O professor pode definir a ordem das estratégias.
-- [ ] A estratégia deve estar cadastrada previamente.
-- [ ] Uma estratégia pode ser utilizada em diferentes planos.
+- [ ] O usuário deve poder definir a ordem das estratégias no plano.
+- [ ] A estratégia deve estar cadastrada ou disponível para uso no contexto correspondente.
+- [ ] Uma mesma estratégia pode ser utilizada em diferentes planos.
 
+**RN49 — Regra de negócio do RF46:** Somente estratégias disponíveis no contexto do plano podem ser associadas a ele. A remoção de uma estratégia do plano não deve excluir o cadastro da estratégia nem removê-la de outros planos.
 ## AVALIAÇÕES
-### RF30 O sistema deve permitir a criação de avaliações
-- [ ] A avaliação deve possuir título.
-- [ ] A avaliação deve indicar a disciplina.
-- [ ] A avaliação deve possuir uma data prevista.
+
+### RF47 O sistema deve permitir a criação de avaliações
+- [ ] A avaliação deve possuir título, disciplina e data prevista.
+- [ ] A avaliação deve estar associada à turma correspondente quando aplicável.
 - [ ] A avaliação pode conter diferentes tipos de questões.
 
-### RF31 O sistema deve permitir a edição de avaliações
-- [ ] O título da avaliação pode ser alterado.
-- [ ] As questões podem ser modificadas.
-- [ ] A data prevista pode ser atualizada.
-- [ ] Alterações não devem apagar questões não modificadas.
+**RN50 — Regra de negócio do RF47:** Toda avaliação deve possuir um responsável e pertencer ao contexto em que foi criada. As questões e os campos obrigatórios devem ser validados antes de a avaliação ser disponibilizada.
+### RF48 O sistema deve permitir a edição de avaliações
+- [ ] O usuário autorizado deve poder alterar o título, as questões e a data prevista.
+- [ ] A edição deve preservar as questões que não foram alteradas.
+- [ ] Alterações relevantes em avaliações já realizadas devem respeitar as permissões e o histórico aplicável.
 
-### RF32 O sistema deve permitir a exclusão de avaliações
-- [ ] O sistema deve solicitar confirmação da exclusão.
-- [ ] Avaliações já realizadas devem ter sua exclusão restringida.
-- [ ] A avaliação excluída não deve aparecer no cronograma.
-- [ ] Questões vinculadas exclusivamente à avaliação devem deixar de ser utilizadas nela.
+**RN51 — Regra de negócio do RF48:** Somente o proprietário ou usuário autorizado pode editar uma avaliação. Alterações em avaliações já realizadas devem preservar o histórico necessário para distinguir o conteúdo original das alterações posteriores.
+### RF49 O sistema deve permitir a exclusão de avaliações
+- [ ] O sistema deve solicitar confirmação antes da exclusão.
+- [ ] A exclusão de avaliações já realizadas deve ser impedida ou restrita conforme a política definida.
+- [ ] A avaliação excluída não deve aparecer no cronograma ativo.
+- [ ] A exclusão da avaliação não deve remover questões reutilizadas em outras avaliações.
 
-### RF33 O sistema deve sugerir questões automaticamente
-- [ ] As questões devem considerar o conteúdo selecionado.
-- [ ] O sistema pode variar o nível de dificuldade.
-- [ ] O professor pode escolher entre diferentes questões.
-- [ ] Questões sugeridas devem possuir indicação do conteúdo relacionado.
+**RN52 — Regra de negócio do RF49:** Uma avaliação que possua resultados ou registros vinculados não deve ser excluída de forma a comprometer o histórico acadêmico. A política aplicável deve definir quando será permitida a exclusão ou exigida a inativação.
+### RF50 O sistema deve sugerir questões para avaliações
+- [ ] As questões sugeridas devem considerar o conteúdo selecionado.
+- [ ] O sistema pode oferecer diferentes níveis de dificuldade.
+- [ ] O professor deve poder escolher entre as questões sugeridas.
+- [ ] Cada questão sugerida deve indicar o conteúdo relacionado quando essa informação estiver disponível.
 
-### RF34 O sistema deve permitir a associação de avaliações ao cronograma
-- [ ] A avaliação deve possuir uma data definida.
-- [ ] A avaliação deve ser vinculada à turma correspondente.
-- [ ] O cronograma deve exibir a avaliação na data escolhida.
+**RN53 — Regra de negócio do RF50:** Questões sugeridas são propostas para revisão do professor e não são adicionadas automaticamente à avaliação. O professor é responsável por selecionar e validar as questões utilizadas.
+### RF51 O sistema deve associar avaliações ao cronograma
+- [ ] A avaliação deve possuir uma data prevista.
+- [ ] A avaliação deve estar vinculada à turma correspondente.
+- [ ] O cronograma deve exibir a avaliação na data definida.
 - [ ] Alterações na data devem atualizar o cronograma.
 
+**RN54 — Regra de negócio do RF51:** A data exibida no cronograma deve corresponder à data vigente da avaliação. Uma alteração válida na data deve atualizar as visualizações relacionadas sem criar uma avaliação duplicada.
 ## CRONOGRAMA
-### RF35 O sistema deve permitir o cadastro de cronogramas
-- [ ] O cronograma deve possuir período letivo.
-- [ ] O cronograma deve estar vinculado a uma turma.
-- [ ] Deve ser possível definir uma data inicial e final.
-- [ ] Um cronograma pode conter várias atividades.
 
-### RF36 O sistema deve permitir a associação de conteúdos ao cronograma
+### RF52 O sistema deve permitir a criação de cronogramas
+- [ ] O cronograma deve indicar o período letivo e a turma.
+- [ ] O usuário deve poder definir as datas inicial e final.
+- [ ] O cronograma deve permitir a inclusão de várias atividades.
+
+**RN55 — Regra de negócio do RF52:** Cada cronograma deve estar associado a uma turma e a um período letivo do contexto correspondente. As datas inicial e final devem formar um intervalo válido.
+### RF53 O sistema deve permitir a associação de conteúdos ao cronograma
 - [ ] Cada conteúdo deve possuir uma data planejada.
-- [ ] Um conteúdo pode ocupar mais de uma aula.
-- [ ] O conteúdo deve estar relacionado à disciplina.
-- [ ] O professor pode alterar sua posição no cronograma.
+- [ ] Um conteúdo pode ser distribuído por mais de uma aula.
+- [ ] O conteúdo deve estar relacionado à disciplina correspondente.
+- [ ] O usuário deve poder reorganizar a ordem dos conteúdos.
 
-### RF37 O sistema deve permitir a visualização do cronograma por turma
-- [ ] As atividades devem aparecer em ordem cronológica.
-- [ ] O usuário pode selecionar uma turma para consulta.
-- [ ] O usuário pode selecionar um período para visualização.
-- [ ] O cronograma deve mostrar as disciplinas envolvidas.
+**RN56 — Regra de negócio do RF53:** Cada conteúdo planejado deve possuir uma data dentro do período aplicável ao cronograma, salvo exceção explicitamente permitida. A reorganização deve atualizar a ordem exibida sem duplicar o conteúdo.
+### RF54 O sistema deve permitir a visualização do cronograma por turma
+- [ ] As atividades devem ser apresentadas em ordem cronológica.
+- [ ] O usuário deve poder selecionar a turma e o período de consulta.
+- [ ] O cronograma deve apresentar as disciplinas envolvidas.
 
-### RF38 O sistema deve permitir a visualização do cronograma por disciplina
-- [ ] O usuário pode selecionar uma disciplina.
-- [ ] Os conteúdos devem aparecer nas respectivas datas.
-- [ ] Devem ser exibidas as turmas relacionadas à disciplina.
-- [ ] O usuário pode consultar diferentes períodos letivos.
+**RN57 — Regra de negócio do RF54:** A consulta por turma deve apresentar somente atividades do cronograma às quais o usuário tenha acesso, ordenadas pela data planejada. A seleção de período deve limitar os resultados ao intervalo solicitado.
+### RF55 O sistema deve permitir a visualização do cronograma por disciplina
+- [ ] O usuário deve poder selecionar uma disciplina e um período letivo.
+- [ ] O sistema deve apresentar os conteúdos nas datas planejadas.
+- [ ] O sistema deve identificar as turmas relacionadas à disciplina.
 
-~~## REPOSIÇÃO DE AULAS~~
-### RF39 O sistema deve permitir o registro de faltas de professores
-- [ ] A falta deve indicar o professor ausente.
-- [ ] A data da falta deve ser informada.
-- [ ] A turma afetada deve ser identificada.
-- [ ] O motivo da falta pode ser registrado.
-
-### RF40 O sistema deve permitir o registro de atrasos de professores
-- [ ] O atraso deve indicar o professor.
-- [ ] O horário de chegada deve ser informado.
-- [ ] A turma afetada deve ser identificada.
-- [ ] A duração do atraso pode ser registrada.
-
-### RF41 O sistema deve permitir o registro de eventos excepcionais
-- [ ] O evento deve possuir uma descrição.
-- [ ] A data do evento deve ser informada.
-- [ ] A turma afetada deve ser identificada.
-- [ ] O evento pode possuir uma justificativa.
-
-### RF42 O sistema deve sugerir datas para reposição de aulas
-- [ ] O sistema deve verificar horários disponíveis.
-- [ ] Datas com outras atividades devem ser evitadas.
-- [ ] O sistema deve considerar o calendário escolar.
-- [ ] As opções devem ser apresentadas para escolha do usuário.
-
-### RF43 O sistema deve atualizar o planejamento após reposição
-- [ ] A nova data deve substituir a data planejada da aula.
-- [ ] O cronograma deve refletir a reposição.
-- [ ] O conteúdo pendente deve permanecer vinculado à aula.
-- [ ] A reposição deve alterar o status da aula correspondente.
-
+**RN58 — Regra de negócio do RF55:** A consulta por disciplina deve apresentar somente conteúdos e atividades associados à disciplina e às turmas acessíveis ao usuário no período selecionado.
 ## CHATBOT
-### RF44 O sistema deve disponibilizar um chatbot integrado
-- [ ] O chatbot deve estar disponível dentro do sistema.
-- [ ] O usuário deve iniciar uma conversa pelo campo de mensagens.
-- [ ] O chatbot deve manter o contexto da conversa.
-- [ ] A conversa deve poder ser encerrada pelo usuário.
 
-### RF45 O sistema deve responder dúvidas sobre uso do sistema
-- [ ] O chatbot deve explicar funcionalidades disponíveis.
-- [ ] O chatbot deve orientar sobre procedimentos de uso.
-- [ ] As respostas devem considerar o perfil do usuário.
-- [ ] O chatbot deve indicar quando uma solicitação não for suportada.
+### RF56 O sistema deve disponibilizar um chatbot integrado
+- [ ] O usuário deve poder iniciar e encerrar uma conversa dentro do SIPE.
+- [ ] O chatbot deve manter o contexto necessário durante a conversa ativa.
+- [ ] O usuário deve poder enviar mensagens e consultar as respostas.
 
-### RF46 O sistema deve auxiliar na criação de planejamentos
-- [ ] O professor pode informar o tema da aula.
-- [ ] O chatbot pode sugerir objetivos.
-- [ ] O chatbot pode sugerir conteúdos relacionados.
-- [ ] O professor deve decidir quais sugestões serão utilizadas.
+**RN59 — Regra de negócio do RF56:** Cada conversa deve estar associada ao usuário autenticado e respeitar o contexto de trabalho ativo. Encerrar uma conversa deve impedir que novas mensagens sejam adicionadas àquela sessão encerrada.
+### RF57 O sistema deve responder dúvidas sobre o uso do SIPE
+- [ ] O chatbot deve explicar funcionalidades disponíveis e orientar sobre procedimentos de uso.
+- [ ] As respostas devem considerar o contexto e as permissões do usuário.
+- [ ] O chatbot deve informar quando não puder atender a uma solicitação.
 
-### RF47 O sistema deve sugerir atividades pedagógicas
-- [ ] As atividades devem estar relacionadas ao conteúdo.
+**RN60 — Regra de negócio do RF57:** O chatbot deve orientar sobre funcionalidades existentes e respeitar as permissões do usuário. Não deve afirmar que executou uma operação quando ela não foi realizada pelo sistema.
+### RF58 O sistema deve auxiliar o professor na criação de planejamentos por meio do chatbot
+- [ ] O professor deve poder informar o tema ou a necessidade pedagógica.
+- [ ] O chatbot pode sugerir objetivos e conteúdos relacionados.
+- [ ] O professor deve decidir quais sugestões serão incorporadas ao planejamento.
+
+**RN61 — Regra de negócio do RF58:** As sugestões de planejamento apresentadas pelo chatbot só devem ser incorporadas após escolha explícita do professor. O chatbot não pode contornar as validações e permissões aplicáveis à criação ou edição de planos.
+### RF59 O sistema deve sugerir atividades pedagógicas por meio do chatbot
+- [ ] As atividades devem estar relacionadas ao conteúdo informado.
 - [ ] O sistema pode sugerir atividades individuais ou coletivas.
 - [ ] Cada atividade deve possuir uma breve descrição.
-- [ ] O professor pode adaptar a atividade sugerida.
+- [ ] O professor deve poder adaptar a atividade sugerida.
 
+**RN62 — Regra de negócio do RF59:** As atividades sugeridas devem estar relacionadas ao tema ou conteúdo informado. A sugestão não equivale a uma atividade cadastrada ou aplicada até que o professor decida utilizá-la.
 ## RELATÓRIOS
-### RF48 O sistema deve gerar relatórios de planejamento
-- [ ] O relatório deve apresentar os planos selecionados.
-- [ ] Deve ser possível filtrar por professor.
-- [ ] Deve ser possível filtrar por período.
-- [ ] O relatório deve apresentar o status dos planos.
 
-### RF49 O sistema deve gerar relatórios de progresso de conteúdo
-- [ ] O relatório deve indicar conteúdos concluídos.
-- [ ] Deve destacar conteúdos pendentes.
-- [ ] Deve permitir comparação entre períodos.
-- [ ] Deve apresentar o percentual de progresso.
+### RF60 O sistema deve gerar relatórios de planejamento
+- [ ] O relatório deve apresentar os planejamentos incluídos nos filtros selecionados.
+- [ ] O usuário deve poder filtrar por professor e período, conforme suas permissões.
+- [ ] O relatório deve apresentar o estado dos planejamentos.
 
-### RF50 O sistema deve gerar indicadores de desempenho
-- [ ] Os indicadores devem apresentar valores mensuráveis.
-- [ ] Deve ser possível consultar o desempenho por turma.
-- [ ] Deve ser possível consultar o desempenho por disciplina.
-- [ ] Os resultados podem ser apresentados por gráficos.
+**RN63 — Regra de negócio do RF60:** Os relatórios devem incluir somente dados do contexto e do período selecionados aos quais o usuário tenha acesso. Os filtros disponíveis devem respeitar as permissões do perfil.
+### RF61 O sistema deve gerar relatórios de progresso dos conteúdos
+- [ ] O relatório deve indicar conteúdos concluídos e pendentes.
+- [ ] O usuário deve poder consultar e comparar períodos.
+- [ ] O relatório deve apresentar o percentual de progresso quando houver dados suficientes para calculá-lo.
 
+**RN64 — Regra de negócio do RF61:** O progresso só pode ser calculado quando houver dados suficientes e critérios definidos para identificar conteúdos concluídos e pendentes. O relatório deve distinguir ausência de dados de progresso igual a zero.
+### RF62 O sistema deve apresentar indicadores de desempenho
+- [ ] Os indicadores devem ser baseados em dados disponíveis e critérios definidos.
+- [ ] O usuário autorizado deve poder consultar indicadores por turma e disciplina.
+- [ ] Os resultados podem ser apresentados em gráficos.
+
+**RN65 — Regra de negócio do RF62:** Cada indicador deve possuir definição e critério de cálculo documentados antes de ser utilizado para comparação. O sistema não deve apresentar como resultado calculado um indicador sem os dados necessários.
 ## NOTIFICAÇÕES
-### RF51 O sistema deve enviar notificações de prazos
-- [ ] O sistema deve identificar tarefas próximas do vencimento.
-- [ ] A notificação deve apresentar a data limite.
-- [ ] O usuário deve poder visualizar a tarefa relacionada.
-- [ ] O sistema pode enviar lembretes antecipados.
 
-### RF52 O sistema deve enviar notificações das avaliações
-- [ ] A notificação deve informar a disciplina.
-- [ ] A notificação deve informar a data da avaliação.
+### RF63 O sistema deve notificar usuários sobre prazos próximos
+- [ ] A notificação deve identificar a atividade e sua data limite.
+- [ ] O usuário deve poder acessar a atividade relacionada.
+- [ ] O sistema pode enviar lembretes antecipados conforme as configurações definidas.
+
+**RN66 — Regra de negócio do RF63:** Os lembretes devem ser enviados apenas a usuários relacionados à atividade e autorizados a consultá-la. A antecedência e a frequência dos lembretes dependem das configurações definidas para o SIPE.
+### RF64 O sistema deve notificar usuários sobre avaliações
+- [ ] A notificação deve informar a disciplina e a data prevista da avaliação.
 - [ ] O usuário deve poder acessar a avaliação relacionada.
 - [ ] O sistema pode enviar lembretes antes da avaliação.
 
-### RF53 O sistema deve enviar notificações de reposição de aula/falta
-- [ ] A notificação deve identificar a aula afetada.
-- [ ] A data da reposição deve ser apresentada quando definida.
-- [ ] O professor envolvido deve receber a informação.
-- [ ] Alterações na reposição devem gerar nova notificação.
-
+**RN67 — Regra de negócio do RF64:** A notificação deve ser destinada aos usuários autorizados relacionados à avaliação e deve refletir a data vigente cadastrada. Alterações ou cancelamentos devem ser considerados nas notificações futuras.
 ## ACESSO
-### RF54 O sistema deve permitir acesso via navegador web
-- [ ] O sistema deve funcionar em navegadores compatíveis.
-- [ ] A interface deve se adaptar ao tamanho da tela.
-- [ ]  sistema deve encerrar sessões expiradas.
 
-~~RF55 O sistema deve permitir acesso via aplicativo móvel~~
-- [ ] O aplicativo deve sincronizar dados com o sistema.
-- [ ] As funcionalidades disponíveis devem respeitar o perfil.
-- [ ] O aplicativo deve permitir o recebimento de notificações.
+### RF65 O sistema deve permitir o acesso por navegador web
+- [ ] O usuário deve poder acessar as funcionalidades autorizadas por meio de um navegador compatível.
 
-## REGISTRO DE PLANEJAMENTOS
-### RF56 O sistema deve permitir o registro de planejamentos em uma aba específica
-- [ ] A aba deve reunir os planejamentos do professor.
-- [ ] Deve ser possível iniciar um novo planejamento pela aba.
-- [ ] Os planejamentos devem aparecer em ordem definida.
-- [ ] A aba deve apresentar o status de cada planejamento.
+**RN68 — Regra de negócio do RF65:** O acesso pelo navegador deve exigir autenticação para funcionalidades e dados restritos. O usuário só pode utilizar as funcionalidades permitidas por seu perfil, vínculo, contexto e plano vigente.
+## ITENS FORA DO ESCOPO DO MVP OU PENDENTES DE DEFINIÇÃO
 
-### RF57 O sistema deve permitir o registro da data de entrega do planejamento
-- [ ] A data deve corresponder ao momento efetivo do envio.
-- [ ] O professor não deve alterar a data após o envio.
-- [ ] A data deve ser apresentada no planejamento.
-- [ ] Reenvios devem possuir sua própria data.
+Os itens abaixo foram confirmados como fora do MVP ou permanecem dependentes de definição. Não são requisitos funcionais ativos nesta versão.
 
-### RF58 O sistema deve permitir o registro do horário de entrega do planejamento
-- [ ] O horário deve ser apresentado junto à data.
-- [ ] O horário deve corresponder ao momento do envio.
-- [ ] O professor não deve alterar o horário registrado.
-- [ ] Reenvios devem possuir seu próprio horário
-
-### RF59 O sistema deve permitir o registro da disciplina no planejamento
-- [ ] A disciplina deve ser escolhida durante o cadastro.
-- [ ] A disciplina deve estar disponível para o professor.
-- [ ] A disciplina selecionada deve aparecer no planejamento.
-- [ ] A alteração da disciplina pode exigir novo envio.
-
-### RF60 O sistema deve permitir o registro da turma no planejamento
-- [ ] A turma deve ser escolhida durante o cadastro.
-- [ ] Um planejamento deve possuir uma turma principal.
-- [ ] A turma deve estar vinculada ao professor.
-- [ ] A turma selecionada deve aparecer no planejamento.
-
-### RF61 O sistema deve permitir a visualização dos planejamentos cadastrados
-- [ ] Os planejamentos devem ser exibidos em uma lista.
-- [ ] O usuário pode filtrar os planejamentos por status.
-- [ ] A lista deve permitir busca por identificação.
-- [ ] O usuário pode abrir um planejamento para consultar seus detalhes.
-
-### RF62 O sistema deve atribuir e exibir o status atual de cada plano de aula(ex: Rascunho, Enviado, Ajuste Necessário, Aprovado)
-- [ ] Todo plano deve possuir um status atual.
-- [ ] O status inicial deve ser "Rascunho".
-- [ ] O envio deve alterar o status para "Enviado".
-- [ ] A Coordenação pode alterar o status para "Ajuste Necessário" ou "Aprovado".
-
-### RF63 O sistema deve permitir que o perfil de Coordenação insira comentários e apontamentos técnicos em planejamentos com status "Enviado"
-- [ ] Os comentários devem estar vinculados ao planejamento analisado.
-- [ ] A Coordenação pode indicar pontos que precisam de alteração.
-- [ ] Um planejamento pode possuir vários apontamentos.
-- [ ] A Coordenação pode indicar pontos que precisam de alteração.
-
-### RF 64 O sistema deve notificar o professor automaticamente quando um planejamento receber o status "Ajuste Necessário" da coordenação
-- [ ] A notificação deve ser gerada após a alteração do status.
-- [ ] A mensagem deve indicar que existem ajustes pendentes.
-- [ ] O professor deve receber o aviso em seu canal cadastrado.
-- [ ] O professor deve poder acessar o planejamento pela notificação.
-
-### RF65 O sistema deve permitir que a IA realize perguntas estratégicas ao professor para identificar causas de baixo desempenho ou dispersão da turma durante a edição de um plano
-- [ ] A IA deve analisar o conteúdo do planejamento.
-- [ ] As perguntas devem abordar possíveis dificuldades da turma.
-- [ ] O professor deve poder responder ou ignorar uma pergunta.
-- [ ] As respostas podem gerar recomendações para o planejamento.
-
-### RF66 O sistema deve permitir que o professor reenvie um plano editado, mantendo o histórico de versões e feedbacks anteriores
-- [ ] O professor deve poder editar um plano marcado para ajuste.
-- [ ] O reenvio deve gerar uma nova versão.
-- [ ] As versões anteriores devem permanecer disponíveis.
-- [ ] Os feedbacks da Coordenação devem permanecer vinculados às versões anteriores.
+- **Reposição de aulas — fora do MVP:** registro de faltas, atrasos e eventos excepcionais, sugestão de datas, atualização do cronograma e notificações de reposição.
+- **Aplicativo móvel — fora do MVP:** o acesso será realizado por navegador web; eventual aplicativo móvel poderá ser avaliado em uma etapa futura.
+- **Cobrança do plano pago — fora do MVP:** a estrutura para planos deve ser preparada, mas assinatura paga, processamento de cobrança e integração com meios de pagamento serão tratados posteriormente.
+- [ ] **Planos individuais:** definir os limites concretos de armazenamento e as funcionalidades do plano gratuito e do futuro plano pago.
+- [ ] **Encerramento de conta:** definir o comportamento de exportação, retenção, exclusão e anonimização dos dados.
+- [ ] **Estados de conta e vínculo:** validar os estados propostos e as transições permitidas.
+- [ ] **Integrações externas:** definir quais sistemas educacionais serão integrados e quais dados serão trocados.
+- [ ] **Escopo dos relatórios:** definir quais indicadores de desempenho serão calculados e quais dados são necessários.
+- [ ] **Regras de aprovação:** confirmar se o fluxo Rascunho → Enviado → Aprovado/Ajuste Necessário atende a todos os cenários institucionais.
