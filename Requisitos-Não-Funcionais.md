@@ -1,46 +1,48 @@
 ## ARQUITETURA
-### RNF01 O sistema deve responder em até 3 segundos
-- [ ] Redis - Consultas que excedam 2,5 segundos de processamento devem acionar um mecanismo de cache para requisições subsequentes.
-- [ ] Object Storage - Imagens/arquivos enviados pelos usuários devem passar por compressão automática antes de serem exibidos na interface.
-- [ ] CQRS - Leituras do banco de dados para relatórios pesados devem ser executadas em réplicas de leitura para não desacelerar as operações operacionais.
-- [ ] Resilience4j - O sistema deve interromper a requisição (timeout) e notificar o usuário caso o processamento ultrapasse 3 segundos sem retorno.
-- [ ] O sistema deve ser servido via rede de distribuição de conteúdo (CDN) com compactação ativada.
+### RNF01 O sistema deve responder às operações comuns em até 3 segundos, sob condições normais de uso
+- [ ] Redis - Utilizar cache para consultas frequentes somente quando houver benefício medido e estratégia de invalidação definida; o cache não deve ser a fonte oficial de dados ou permissões.
+- [ ] Object Storage - Armazenar arquivos enviados pelos usuários com controle de acesso; comprimir ou converter apenas formatos compatíveis, preservando o original quando necessário.
+- [ ] CQRS - Avaliar réplicas de leitura para relatórios somente se a carga medida justificar essa complexidade.
+- [ ] Resilience4j - Definir timeouts apropriados para chamadas externas e operações sujeitas a falhas; não encerrar indiscriminadamente operações válidas apenas por ultrapassarem 3 segundos.
+- [ ] CDN/Compressão HTTP - Servir recursos estáticos por CDN quando justificável e habilitar compressão de respostas compatíveis.
 
 ### RNF02 O sistema deve suportar múltiplos usuários simultâneos
-- [ ] JWT - Cada sessão de usuário ativo deve expirar após 15 minutos de inatividade para liberar recursos do servidor.
-- [ ] JPA - Requisições simultâneas ao mesmo registro devem aplicar bloqueio otimista (optimistic locking) para evitar sobrescrita de dados.
-- [ ] Message Broker - O envio de requisições em massa (como importações) deve ser enfileirado para processamento em segundo plano.
+- [ ] Sessões/Tokens - Definir expiração e política de inatividade conforme a arquitetura de autenticação; JWT não equivale, por si só, a uma sessão com expiração por inatividade.
+- [ ] JPA - Aplicar controle de concorrência nas atualizações simultâneas quando necessário, evitando sobrescrita silenciosa de dados.
+- [ ] Message Broker - Processar tarefas em lote em segundo plano quando o volume ou o tempo de execução justificar uma fila; a tecnologia deve ser confirmada no desenho técnico.
 
-### RNF03 O sistema deve estar disponível 24 horas por dia, 7 dias por semana
-- [ ] Avisos sobre manutenções preventivas devem ser exibidos na tela do usuário com no mínimo 48 horas de antecedência.
-- [ ] Kubernetes - O sistema deve contar com estrutura de failover automático para redirecionar o tráfego a um servidor secundário em até 60 segundos em caso de queda.
+### RNF03 O sistema deve manter disponibilidade compatível com a meta operacional definida
+- [ ] Manutenção - Avisar previamente sobre manutenções planejadas conforme política operacional definida.
+- [ ] Kubernetes/Failover - Definir estratégia e tempo de recuperação após confirmar a infraestrutura de produção e os objetivos de recuperação; Kubernetes é condicional à sua adoção.
 
 ### RNF04 O sistema deve suportar o crescimento de usuários
-- [ ] A arquitetura do banco de dados deve utilizar particionamento anual para tabelas que ultrapassarem 1 milhão de registros.
-- [ ] Kubernetes - O provisionamento de instâncias de servidores adicionais deve ser ativado automaticamente quando o uso de CPU ultrapassar 75% por 5 minutos.
+- [ ] Banco de dados - Avaliar particionamento conforme volume, padrão de consulta e medições; não aplicar particionamento anual apenas por atingir um número fixo de registros.
+- [ ] Kubernetes - Configurar escalabilidade automática somente se Kubernetes for adotado, com limites definidos a partir de testes de carga.
 
-### RNF05 O sistema deve registrar logs de uso - **Spring Security + JPA**
-- [ ] Todas as tentativas de login malsucedidas devem registrar o IP, data, hora e usuário informado.
-- [ ] Operações de alteração ou exclusão de notas e frequências devem salvar no log o valor anterior, o valor novo e o ID do autor.
-- [ ] Os registros de log do sistema não podem ser editados ou apagados por nenhum usuário, nem mesmo perfis administradores.
-- [ ] Registros de logs com mais de 12 meses devem ser arquivados em armazenamento frio (cold storage) para auditoria futura.
+### RNF05 O sistema deve registrar eventos relevantes de segurança e administração - **Spring Security + JPA**
+- [ ] Registrar falhas de autenticação relevantes com data/hora e dados técnicos necessários; registrar IP e identificador informado somente conforme necessidade, política de privacidade e retenção.
+- [ ] Registrar autor, data/hora, ação e recurso afetado em alterações administrativas relevantes; registrar valores anteriores/novos apenas quando necessário e autorizado. Dados de notas e frequências dependem da confirmação de que pertencem ao escopo do SIPE.
+- [ ] Restringir a leitura, alteração e exclusão dos logs de auditoria e proteger os registros contra adulteração; a imutabilidade absoluta deve ser definida conforme a necessidade de auditoria.
+- [ ] Definir prazo de retenção e arquivamento dos logs conforme as necessidades de segurança e a legislação aplicável.
 
-### RNF07 O sistema deve permitir monitoramento em tempo real de sua performance - **OpenTelemetry + Prometheus + Grafana**
-- [ ] O painel de infraestrutura deve coletar métricas de uso de memória, CPU e consumo de banda a cada 10 segundos.
-- [ ] Alertas de consumo de recursos devem ser disparados via canal corporativo caso o uso de memória atinja 85% do limite.
-- [ ] O sistema deve mapear e registrar a latência média das rotas de API mais utilizadas no dashboard administrativo.
-- [ ] Requisições ao banco de dados que levem mais de 1 segundo para responder devem ser marcadas como slow queries no painel de performance.
+### RNF06 O sistema deve permitir monitoramento de desempenho - **OpenTelemetry + Prometheus + Grafana**
+- [ ] Coletar métricas relevantes de memória, CPU, tráfego, erros e latência em intervalos definidos para monitoramento.
+- [ ] Definir limites e destinatários para alertas de consumo de recursos e indisponibilidade conforme a infraestrutura.
+- [ ] Monitorar a latência das rotas de API mais utilizadas em painel técnico restrito aos usuários autorizados.
+- [ ] Identificar consultas ao banco que excedam um limite de lentidão definido e validado por medições.
 
-### RNF08 O sistema deve possuir integração com serviços de envio de e-mails
+### RNF07 O sistema deve possuir integração com serviços de envio de e-mails
 - [ ] E-mails de recuperação de senha devem ser enviados em até 2 minutos após a solicitação do usuário.
-- [ ] O sistema deve utilizar um provedor de envio de e-mails transacionais (SMTP/API) homologado e com suporte a protocolo autenticado (DKIM/SPF).
-- [ ] Caso o envio de um e-mail falhe, o sistema deve realizar até 5 tentativas de reenvio em fila antes de marcar o destinatário como inválido.
+- [ ] Utilizar provedor autenticado de e-mails transacionais e configurar SPF, DKIM e, quando possível, DMARC para o domínio remetente.
+- [ ] Em caso de falha, realizar tentativas limitadas de reenvio em fila; distinguir falhas temporárias de rejeições permanentes e não marcar o destinatário como inválido apenas por falha temporária.
 - [ ] As mensagens enviadas não devem conter dados sensíveis diretamente no corpo do e-mail, utilizando links autenticados para acesso seguro.
 
-## AUTENTICAÇÃO E GESTÃO DE ACESSOS
-## REQUISITOS NÃO FUNCIONAIS
+## API
+- [ ] Listagens extensas devem usar paginação; o tamanho padrão e o máximo devem ser definidos e validados por testes de carga.
+- [ ] Cada endpoint deve documentar se aceita atualização parcial ou o recurso completo; o formato deve ser consistente e validado pelo backend.
+- [ ] Erros classificados como bloqueantes devem gerar alerta ao canal de sustentação definido, sem expor credenciais ou dados sensíveis.
 
-### RNF01 O sistema deve responder às operações comuns em até 3 segundos, sob condições normais de uso
+### RNF08 O sistema deve responder às operações comuns em até 3 segundos, sob condições normais de uso
 - [ ] Observabilidade - Registrar a duração das requisições e identificar operações que excedam o limite estabelecido, sem registrar credenciais ou dados pessoais desnecessários.
 - [ ] Redis - Utilizar cache para consultas frequentes quando houver benefício medido e estratégia de invalidação definida; o cache não deve ser a fonte oficial de permissões ou dados transacionais.
 - [ ] CDN - Servir arquivos estáticos e recursos públicos por uma rede de distribuição de conteúdo quando a infraestrutura e o volume justificarem seu uso.
@@ -48,7 +50,7 @@
 - [ ] Timeout - Definir limites de tempo para chamadas a serviços externos e informar o usuário quando uma operação não puder ser concluída no tempo esperado.
 - [ ] Testes de desempenho - Validar o tempo de resposta com cenários representativos de carga.
 
-### RNF02 O sistema deve proteger as credenciais e os mecanismos de autenticação
+### RNF09 O sistema deve proteger as credenciais e os mecanismos de autenticação
 - [ ] Argon2id - Armazenar senhas somente como hashes adaptativos com salt individual.
 - [ ] TLS/HTTPS - Criptografar o tráfego entre cliente, aplicação e serviços externos.
 - [ ] Cookies de sessão - Quando utilizados, configurar os atributos Secure, HttpOnly e SameSite de acordo com o fluxo de autenticação.
@@ -56,49 +58,49 @@
 - [ ] Gerenciador de segredos - Armazenar chaves e credenciais fora do repositório e dos arquivos públicos de configuração.
 - [ ] MFA - Avaliar autenticação multifator para contas administrativas conforme o escopo aprovado.
 
-### RNF03 O sistema deve garantir isolamento e autorização dos dados
+### RNF10 O sistema deve garantir isolamento e autorização dos dados
 - [ ] Backend - Validar autenticação, perfil, vínculo, contexto e propriedade do recurso em cada operação protegida.
 - [ ] PostgreSQL - Aplicar chaves estrangeiras, restrições de integridade e índices adequados aos relacionamentos entre contas, vínculos e instituições.
 - [ ] Testes automatizados - Cobrir tentativas de acesso cruzado entre usuários, instituições e espaços individuais.
 - [ ] API - Retornar resposta de acesso negado sem expor conteúdo protegido ou detalhes internos desnecessários.
 - [ ] Logs - Não registrar senhas, tokens de sessão, links de recuperação completos ou conteúdo pedagógico sensível sem necessidade justificada.
 
-### RNF04 O sistema deve proteger os dados pessoais tratados pela plataforma
+### RNF11 O sistema deve proteger os dados pessoais tratados pela plataforma
 - [ ] LGPD - Implementar medidas técnicas e organizacionais compatíveis com a legislação de proteção de dados aplicável.
 - [ ] Minimização de dados - Coletar somente os dados necessários para os recursos disponibilizados.
 - [ ] Criptografia - Utilizar TLS/HTTPS em trânsito e avaliar criptografia em repouso nos serviços de banco de dados e armazenamento.
 - [ ] Retenção - Definir prazos e procedimentos para retenção, exportação, exclusão e anonimização de dados.
 - [ ] Controle de acesso - Restringir o acesso administrativo a dados pessoais ao necessário para a função exercida.
 
-### RNF05 O sistema deve registrar eventos relevantes de segurança e administração
+### RNF12 O sistema deve registrar eventos relevantes de segurança e administração
 - [ ] Logs estruturados - Registrar autenticações relevantes, falhas repetidas, alterações de e-mail, redefinições de senha, mudanças de estado, alterações de perfil e gestão de convites.
 - [ ] Auditoria - Registrar autor, data, ação e recurso afetado nos eventos administrativos relevantes.
 - [ ] Proteção dos logs - Restringir leitura e alteração dos registros de auditoria.
 - [ ] Retenção de logs - Definir prazo de retenção compatível com as necessidades de segurança e a legislação aplicável.
 - [ ] Observabilidade - Utilizar ferramentas de monitoramento e alertas compatíveis com a infraestrutura escolhida, sem incluir credenciais ou dados sensíveis.
 
-### RNF06 O sistema deve manter a integridade dos dados durante alterações de conta e vínculo
+### RNF13 O sistema deve manter a integridade dos dados durante alterações de conta e vínculo
 - [ ] PostgreSQL - Utilizar transações para alterações que envolvam múltiplos registros relacionados.
 - [ ] E-mail principal - Concluir a alteração somente após a verificação do novo endereço e a validação de unicidade.
 - [ ] Identidade - Alterar o e-mail principal sem substituir o identificador interno da conta nem romper referências existentes.
 - [ ] Vínculos - Garantir que alterar ou encerrar um vínculo afete somente as permissões e os dados associados àquele vínculo.
 - [ ] Testes - Criar testes para garantir que planejamentos, materiais, avaliações e histórico permaneçam associados ao usuário correto.
 
-### RNF07 O sistema deve manter disponibilidade e recuperação compatíveis com o uso esperado
+### RNF14 O sistema deve manter disponibilidade e recuperação compatíveis com o uso esperado
 - [ ] Backup - Realizar cópias de segurança periódicas do banco de dados e dos arquivos, com política de retenção definida.
 - [ ] Restauração - Testar periodicamente a restauração dos backups.
 - [ ] Object Storage - Armazenar materiais e anexos em serviço de armazenamento de objetos com controle de acesso.
 - [ ] Monitoramento - Monitorar disponibilidade, erros e capacidade dos serviços essenciais.
 - [ ] Recuperação - Definir objetivos de recuperação e perda de dados aceitável antes de estabelecer a infraestrutura de produção.
 
-### RNF08 O sistema deve permitir evolução e manutenção segura
+### RNF15 O sistema deve permitir evolução e manutenção segura
 - [ ] Arquitetura de aplicação - Separar autenticação, autorização, gestão de contas, vínculos institucionais e planos em componentes com responsabilidades claras.
 - [ ] API - Documentar contratos, códigos de erro e regras de autorização dos endpoints.
 - [ ] Testes automatizados - Manter testes unitários e de integração para autenticação, convites, alteração de e-mail, permissões e limites de plano.
 - [ ] Gestão de dependências - Manter bibliotecas atualizadas e corrigir vulnerabilidades relevantes.
 - [ ] Migrações de banco - Versionar alterações do esquema do banco de dados e validar sua aplicação nos ambientes de desenvolvimento e implantação.
 
-### RNF09 O sistema deve permitir o envio e a disponibilização segura de arquivos
+### RNF16 O sistema deve permitir o envio e a disponibilização segura de arquivos
 - [ ] Object Storage - Armazenar materiais e anexos em serviço de armazenamento de objetos, em vez de depender exclusivamente do disco local da aplicação.
 - [ ] Validação de arquivos - Validar tamanho, extensão e tipo real do conteúdo antes de aceitar um arquivo.
 - [ ] Controle de acesso - Proteger arquivos privados e validar a autorização antes de permitir seu download.
@@ -106,101 +108,95 @@
 - [ ] Processamento de arquivos - Aplicar verificações de segurança e, quando necessário, análise antimalware antes de disponibilizar arquivos enviados por usuários.
 - [ ] Compressão e conversão - Aplicar compressão ou conversão somente aos formatos compatíveis, preservando os arquivos originais quando necessário.
 
-## API
-- [ ] A criação de novos perfis de acesso só pode ser realizada por usuários com o perfil "Administrador do Sistema".
-- [ ] O carregamento de listas longas de dados deve utilizar paginação obrigatória com no máximo 20 itens por página.
-- [ ] As requisições de atualização de dados devem enviar ao servidor apenas os campos alterados (payload reduzido), em vez do formulário completo.
-- [ ] Chamados classificados como "Bloqueantes" devem gerar alerta imediato para a equipe de sustentação do sistema.
-
 ## FRONT END / UX/UI
-### RNF9 O sistema deve possuir controle de acesso por perfil
-- [ ] Usuários com o perfil "Professor" não podem visualizar relatórios consolidados de turmas nas quais não estejam vinculados.
-- [ ] As ações de exclusão definitiva de registros no sistema requerem autorização de um perfil com permissão de nível "Gestor".
-- [ ] Usuários com o perfil "Aluno" possuem permissão apenas de leitura sobre seus próprios históricos e feedbacks recebidos.
+### RNF17 O sistema deve possuir controle de acesso por perfil
+- [ ] Professores só podem visualizar relatórios de turmas e planejamentos aos quais tenham vínculo e permissão.
+- [ ] A exclusão definitiva deve ser restrita a usuários explicitamente autorizados, conforme as permissões definidas para os perfis do SIPE.
+- [ ] Não definir permissões para o perfil Aluno até que esse perfil e os respectivos dados sejam confirmados no escopo do SIPE.
 
-### RNF10 O sistema deve permitir uso em redes com baixa velocidade de internet
+### RNF18 O sistema deve permitir uso em redes com baixa velocidade de internet
 - [ ] O sistema deve utilizar técnicas de lazy loading para carregar imagens e componentes gráficos apenas quando entrarem na área de visualização.
 
-### RNF11 O sistema deve sincronizar dados automaticamente após reconexão
-- [ ] Quando a conexão for perdida, as ações realizadas pelo usuário devem ser armazenadas localmente no navegador.
-- [ ] Ao restabelecer a conexão com a internet, o sistema deve disparar a sincronização dos dados retidos automaticamente em segundo plano. Em caso de conflito de dados na sincronização, a versão com timestamp de alteração mais recente deve prevalecer, notificando o usuário sobre o ajuste.
-- [ ] O sistema deve manter uma fila de prioridade na sincronização, enviando lançamentos de notas antes das preferências de interface.
-- [ ] Se a sessão do usuário for interrompida por falha no servidor, os dados inseridos em formulários em preenchimento devem ser preservados na tela localmente.
+### RNF19 O sistema deve sincronizar dados automaticamente após reconexão, caso o suporte offline seja aprovado
+- [ ] Se o suporte offline for aprovado, definir quais dados podem ser armazenados localmente e protegê-los contra acesso não autorizado.
+- [ ] Se o suporte offline for aprovado, sincronizar dados após reconexão e definir tratamento explícito de conflitos; não adotar automaticamente a regra de que a última alteração vence.
+- [ ] Se houver sincronização offline, definir prioridades conforme as operações reais do SIPE; não pressupor lançamentos de notas, que não estão confirmados no escopo.
+- [ ] Preservar temporariamente o conteúdo de formulários durante falhas transitórias quando isso puder ser feito com segurança, sem armazenar segredos no navegador.
 
-### RNF12 O sistema deve possuir interface intuitiva
+### RNF20 O sistema deve possuir interface intuitiva
 - [ ] Todos os formulários de cadastro devem exibir mensagens de validação diretamente abaixo do campo com erro antes do envio.
-- [ ] Menus de navegação primários não devem conter mais do que 7 opções visíveis por nível hierárquico.
+- [ ] Organizar menus de acordo com as tarefas principais e validar sua clareza em testes de usabilidade; evitar limite fixo de opções sem validação.
 - [ ] Termos técnicos do sistema devem ser substituídos por linguagem simples e alinhada ao contexto educacional.
 - [ ] Ações destrutivas (como remover um registro) devem exigir obrigatoriamente uma etapa de confirmação prévia com o usuário.
 
-### RNF13 O sistema deve ser responsivo
-- [ ] Em telas com largura inferior a 768 pixels(tablet), as tabelas de dados devem converter a exibição para formato de cartões (cards).
+### RNF21 O sistema deve ser responsivo
+- [ ] Em telas menores, adaptar tabelas e navegação para manter a leitura e as ações utilizáveis; validar os pontos de quebra nos dispositivos suportados.
 - [ ] Os elementos clicáveis na versão mobile devem possuir uma área de toque mínima de 44x44 pixels.
 - [ ] O menu de navegação lateral deve se recolher automaticamente em formato "hambúrguer" em dispositivos móveis.
 - [ ] Gráficos e painéis do sistema devem redimensionar dinamicamente ao alterar a orientação do dispositivo (retrato/paisagem).
 
-### RNF14 O sistema deve oferecer suporte técnico ao usuário
-- [ ] O canal de suporte do sistema deve disponibilizar um formulário interno de abertura de chamados categorizado por prioridade.
-- [ ] A central de ajuda deve conter uma base de conhecimento (FAQ) com campo de busca por palavra-chave acessível a todos os usuários.
-- [ ] Ao abrir um chamado, o sistema deve anexar automaticamente informações do ambiente do usuário (navegador, sistema operacional e versão da aplicação).
+### RNF22 O sistema deve oferecer suporte técnico ao usuário
+- [ ] Se o suporte interno fizer parte do escopo, disponibilizar formulário de chamados com prioridade; caso contrário, definir canal externo de suporte.
+- [ ] Se a central de ajuda fizer parte do escopo, disponibilizar FAQ pesquisável; sua inclusão no MVP deve ser confirmada.
+- [ ] Coletar informações técnicas do ambiente somente quando necessárias ao diagnóstico e informar o usuário sobre essa coleta.
 
-### RNF15 O sistema deve apresentar feedback visual para ações do usuário
-- [ ] Qualquer ação que demore mais de 500 milissegundos deve exibir um indicador visual de carregamento (spinner ou barra de progresso).
-- [ ] Operações concluídas com sucesso devem apresentar uma notificação temporária no canto superior da tela (toast message) por 4 segundos.
-- [ ] Campos com erros de preenchimento devem destacar suas bordas em cor de alerta (ex: vermelho) e exibir ícone indicativo.
-- [ ] Botões de envio de formulários devem ser desabilitados visualmente logo após o primeiro clique para evitar múltiplos envios acidentais.
+### RNF23 O sistema deve apresentar feedback visual para ações do usuário
+- [ ] Exibir indicador de carregamento em operações demoradas, com limiar validado pela experiência de uso.
+- [ ] Informar sucesso ou falha de forma clara; a duração e posição das notificações devem ser consistentes e acessíveis.
+- [ ] Identificar erros de campo por texto e indicador visual; não depender apenas da cor.
+- [ ] Prevenir envios duplicados enquanto uma operação estiver em andamento, permitindo nova tentativa após falha.
 
-### RNF16 O sistema deve permitir configuração de temas (modo claro/escuro)
+### RNF24 O sistema deve permitir configuração de temas (modo claro/escuro), caso a funcionalidade seja aprovada
 - [ ] O sistema deve detectar automaticamente a preferência de tema do sistema operacional do usuário no primeiro acesso.
-- [ ] A escolha do tema (Claro/Escuro) feita pelo usuário deve ser salva em seu perfil e replicada em qualquer dispositivo conectado.
+- [ ] Se houver autenticação e suporte entre dispositivos, salvar a preferência na conta; caso contrário, mantê-la localmente.
 - [ ] O contraste de cores das fontes nos modos claro e escuro deve seguir o nível mínimo AA das diretrizes de acessibilidade (WCAG).
 - [ ] A alternância entre o modo claro e escuro deve ser executada instantaneamente sem necessidade de recarregar a página.
 
-### RNF17 O sistema deve apresentar indicadores visuais de status.
-- [ ] Cada status do sistema deve possuir uma cor padronizada única (ex: Verde para Concluído, Amarelo para Pendente, Vermelho para Cancelado).
+### RNF25 O sistema deve apresentar indicadores visuais de status.
+- [ ] Definir cores consistentes por estado e manter o mesmo significado em toda a interface; não depender apenas da cor para comunicar o status.
 - [ ] Os indicadores de status devem conter texturas ou ícones associados para garantir acessibilidade a usuários com daltonismo.
 - [ ] O status atual de um processo deve ser exibido destacado no topo do cabeçalho do registro correspondente.
 - [ ] A alteração de status deve atualizar a cor do indicador visual em tempo real sem a necessidade de recarregar manualmente a página.
 
 ## BANCO DE DADOS
-### RNF18 O sistema deve manter a integridade dos dados.
-- [ ] Não é permitida a exclusão física de um registro de aluno que possua histórico de frequência ou avaliações vinculadas.
+### RNF26 O sistema deve manter a integridade dos dados.
+- [ ] Preservar registros históricos quando houver dependências ou obrigação de retenção; dados de alunos, frequência e avaliações dependem da confirmação de que pertencem ao escopo do SIPE.
 - [ ] Toda operação de transferência de dados entre tabelas relacionadas deve ser executada dentro de uma transação (ACID transaction).
 - [ ] Campos obrigatórios de formulários não podem receber dados vazios, preenchidos apenas com espaços em branco.
-- [ ] O sistema deve validar a unicidade do número de documento (CPF/matrícula) no momento da inclusão de um novo usuário.
+- [ ] Aplicar restrições de unicidade aos identificadores realmente utilizados pelo SIPE; CPF e matrícula não devem ser exigidos sem decisão de escopo.
 
-### RNF19 O sistema deve estar disponível 24 horas por dia, 7 dias por semana.
-- [ ] Os backups diferenciais de dados devem ser executados automaticamente a cada 6 horas.
-- [ ] Um backup completo (full backup) do banco de dados deve ser gerado diariamente às 02:00.
-- [ ] A retenção de arquivos de backup em nuvem deve ser mantida pelo período mínimo de 90 dias.
-- [ ] O processo de restauração do banco de dados deve ser testado automaticamente em ambiente isolado no primeiro dia de cada mês.
+### RNF27 O sistema deve manter disponibilidade e backups conforme a meta operacional definida.
+- [ ] Definir frequência de backups com base nos objetivos de recuperação e na perda de dados aceitável.
+- [ ] Definir periodicidade e horário dos backups completos de acordo com a infraestrutura e a política de operação.
+- [ ] Definir o prazo de retenção dos backups conforme necessidades operacionais, legais e de privacidade.
+- [ ] Testar periodicamente a restauração dos backups em ambiente isolado e registrar o resultado.
 
-### RNF20 O sistema deve garantir que os registros de feedback e desempenho de turmas estejam em conformidade com a Lei Geral de Proteção de Dados.
-- [ ] O sistema deve solicitar o aceite formal do Termo de Consentimento e Política de Privacidade no primeiro acesso de qualquer usuário.
-- [ ] Dados pessoais de turmas e alunos devem possuir opção de anonimização no banco de dados mediante solicitação formal via canal de privacidade.
+### RNF28 O sistema deve proteger dados pessoais e atender às obrigações aplicáveis da LGPD.
+- [ ] Apresentar aviso de privacidade e registrar consentimento quando essa for a base legal aplicável; não exigir consentimento genérico para todo tratamento.
+- [ ] Definir procedimentos para atender solicitações legítimas de anonimização, correção ou exclusão conforme a finalidade, a base legal e as obrigações de retenção.
 - [ ] Os registros de feedback não podem conter informações de identificação pessoal em relatórios exportados para fins estatísticos públicos.
-- [ ] O sistema deve disponibilizar um relatório exportável contendo todos os dados pessoais armazenados de um determinado titular quando solicitado.
+- [ ] Disponibilizar mecanismo para atender solicitações legítimas de acesso e exportação dos dados pessoais do titular, conforme a legislação aplicável.
 
-### RNF21 O sistema deve registrar de forma imutável a data e hora de cada alteração de status.**
+### RNF29 O sistema deve registrar data e hora das alterações de estado relevantes.
 - [ ] A data e hora de alteração de status de um registro devem ser gravadas utilizando o horário oficial UTC no servidor.
-- [ ] Registros da tabela de histórico de status não podem aceitar comandos do tipo UPDATE ou DELETE no banco de dados.
-- [ ] O registro de mudança de status deve incluir obrigatoriamente a justificativa e o identificador do usuário responsável pela alteração.
-- [ ] O sistema deve utilizar uma chave de validação de integridade (hash) encadeada entre os registros históricos para garantir que não houve adulteração.
+- [ ] Restringir alterações e exclusões do histórico de estados conforme a política de auditoria; imutabilidade em nível de banco deve ser adotada apenas se justificada.
+- [ ] Registrar autor e data/hora nas mudanças relevantes; exigir justificativa quando a regra de negócio ou o tipo de mudança exigir.
+- [ ] Avaliar hash encadeado somente se houver necessidade formal de comprovação de integridade de auditoria.
 
 ## SEGURANÇA
-### RNF22 O sistema deve criptografar dados sensíveis.
-- [ ] As senhas de acesso dos usuários devem ser salvas utilizando algoritmo de hash com sal (salted hash) de uso exclusivo do sistema.
-- [ ] Dados identificáveis de alunos e turmas armazenados no banco devem ser criptografados em repouso (at rest).
+### RNF30 O sistema deve proteger criptograficamente dados sensíveis.
+- [ ] Armazenar senhas com algoritmo adaptativo de hash e salt individual, como Argon2id; nunca armazenar senhas em texto puro.
+- [ ] Avaliar e configurar criptografia em repouso para banco de dados, backups e armazenamento conforme os serviços escolhidos e a classificação dos dados.
 - [ ] Qualquer comunicação entre o cliente e o servidor deve exigir tráfego exclusivo sob protocolo HTTPS com certificado TLS atualizado.
 - [ ] Chaves de criptografia e credenciais de acesso a serviços externos devem ser armazenadas em cofre de segredos (secret manager) e rotacionadas periodicamente.
 
-### RNF23 O sistema deve garantir recuperação rápida após pequenas falhas.
-- [ ] Em caso de falha de comunicação com a API principal, o sistema deve tentar a reconexão automática até 3 vezes com intervalos progressivos.
-- [ ] O sistema deve possuir um mecanismo de Circuit Breaker para isolar módulos que apresentem erros contínuos, mantendo o restante da aplicação operacional.
-- [ ] Se a sessão do usuário for interrompida por falha no servidor, os dados inseridos em formulários em preenchimento devem ser preservados na tela localmente.
-- [ ] A aplicação deve ser capaz de reiniciar seus serviços de aplicação de forma autônoma (auto-healing) caso detecte parada não planejada.
+### RNF31 O sistema deve permitir recuperação após falhas.
+- [ ] Realizar tentativas limitadas de reconexão com intervalos progressivos para falhas transitórias, evitando repetição ilimitada.
+- [ ] Utilizar Circuit Breaker quando aplicável às chamadas externas ou dependências sujeitas a falhas.
+- [ ] Preservar temporariamente os dados de formulários durante falhas transitórias quando isso puder ser feito com segurança.
+- [ ] Configurar reinício automático/auto-healing conforme os recursos da infraestrutura de implantação escolhida.
 
-### RNF24 O sistema deve garantir baixa taxa de erros durante a operação - Resilience4j
-- [ ] Erros internos não tratados (erros 500) devem exibir uma tela amigável ao usuário e enviar o rastreio da falha (stacktrace) automaticamente para o monitoramento técnico.
-- [ ] Qualquer input de formulário deve passar por sanitização antes de ser persistido para evitar falhas de injeção de código (XSS/SQLi).
-- [ ] O sistema deve validar a integridade de dependências externas via testes de saúde (health checks) a cada 5 minutos.
+### RNF32 O sistema deve reduzir falhas e tratar erros de forma segura - Resilience4j
+- [ ] Erros internos devem apresentar mensagem segura e compreensível ao usuário; detalhes técnicos completos devem ficar restritos aos logs de acesso autorizado.
+- [ ] Validar e tratar entradas conforme o contexto de uso; prevenir XSS por codificação de saída e prevenir SQL injection por consultas parametrizadas, sem depender apenas de sanitização.
+- [ ] Monitorar a saúde de dependências externas em intervalos configurados conforme criticidade, evitando impor frequência fixa sem necessidade.
