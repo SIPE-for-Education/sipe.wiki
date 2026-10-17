@@ -1,60 +1,75 @@
-## AUTENTICAÇÃO E GESTÃO DE ACESSOS
-RN01 — Identidade única do usuário
-Uma pessoa deve possuir uma única identidade na plataforma para os contextos de utilização vinculados a ela. A criação de vínculo institucional para usuário já cadastrado não deve gerar nova identidade.
+## REGRAS DE NEGÓCIO
 
-RN02 — Identificador principal de autenticação
-O identificador principal utilizado para autenticação deve seguir as regras de unicidade da plataforma. Sua alteração deve ser validada e confirmada antes de entrar em vigor.
+### RN01 Cada pessoa deve possuir uma única identidade principal no SIPE
+- [ ] O sistema não deve criar uma segunda conta quando um usuário existente aceitar convite institucional.
+- [ ] Os vínculos institucionais e o espaço individual devem estar associados à mesma identidade principal.
+- [ ] A alteração do e-mail principal não deve criar uma nova identidade.
 
-RN03 — Alteração do e-mail principal
-A alteração do e-mail principal não deve criar uma nova conta nem provocar perda de dados. Planejamentos, materiais, uploads, modelos, históricos e vínculos devem continuar associados à mesma identidade.
+### RN02 O identificador principal de autenticação deve ser único
+- [ ] O sistema deve impedir que duas contas utilizem o mesmo identificador principal.
+- [ ] A verificação de unicidade deve ocorrer no backend e ser garantida no banco de dados.
 
-RN04 — E-mail profissional por instituição
-O sistema pode manter um e-mail profissional associado a um vínculo institucional, distinto do e-mail principal da conta. A instituição pode utilizar esse endereço para comunicações institucionais conforme as regras aprovadas, sem que isso implique substituir automaticamente o identificador principal.
+### RN03 O e-mail profissional deve pertencer ao vínculo institucional correspondente
+- [ ] Um usuário pode possuir e-mails profissionais diferentes em vínculos distintos.
+- [ ] O e-mail profissional não deve ser usado para criar automaticamente outra conta.
+- [ ] A alteração do e-mail profissional de um vínculo não deve alterar o e-mail principal da conta.
 
-RN05 — Confirmação de e-mail
-O novo e-mail principal só deve ser utilizado para autenticação após a confirmação exigida pelo fluxo de segurança. Conflitos de unicidade não devem provocar fusão automática de contas.
+### RN04 A mudança do e-mail principal deve preservar os dados do usuário
+- [ ] Planejamentos, avaliações, materiais, modelos, histórico e demais registros devem permanecer associados à mesma identidade interna.
+- [ ] O novo e-mail deve ser verificado e não pode estar associado a outra conta.
+- [ ] O sistema deve comunicar a alteração conforme a política de segurança definida.
 
-RN06 — Vínculos institucionais independentes
-Uma identidade pode possuir vínculos com várias instituições. Cada vínculo deve manter seu próprio papel, estado e escopo de permissões.
+### RN05 A conta e o vínculo institucional devem possuir estados independentes
+- [ ] A conta pode estar ativa mesmo que não possua vínculos institucionais ativos.
+- [ ] O encerramento de um vínculo não deve suspender automaticamente a conta.
+- [ ] A suspensão da conta deve impedir o acesso conforme a política geral, sem apagar automaticamente os vínculos ou os dados.
+- [ ] Utilizar inicialmente os estados de conta Ativa, Suspensa e Encerrada e os estados de vínculo Pendente, Ativo e Encerrado, sujeitos à validação da equipe.
+- [ ] Não criar novos estados sem que representem comportamentos ou transições diferentes.
 
-RN07 — Convite para usuário existente
-Quando um usuário que já possui conta individual receber convite institucional, deve poder autenticar-se com a identidade existente e aceitar o vínculo. O processo não deve criar identidade duplicada nem transferir automaticamente seus dados individuais para a instituição.
+### RN06 O acesso institucional deve depender de um vínculo válido
+- [ ] O usuário só pode acessar recursos institucionais quando possuir vínculo ativo e permissão adequada.
+- [ ] O encerramento do vínculo deve retirar o acesso à instituição correspondente.
+- [ ] Outros vínculos ativos e o espaço individual devem continuar disponíveis, desde que a conta esteja autorizada a acessar o SIPE.
 
-RN08 — Separação dos contextos
-O espaço individual e cada instituição devem constituir contextos distintos de autorização e propriedade dos recursos. A autenticação bem-sucedida não concede acesso automático a todos os contextos.
+### RN07 As permissões devem respeitar o perfil e o contexto
+- [ ] Administrador, Coordenador e Professor devem exercer somente as ações permitidas ao respectivo perfil.
+- [ ] O plano individual pago não deve conceder automaticamente permissões institucionais de Administrador ou Coordenador.
+- [ ] O acesso aos dados de uma instituição não deve conceder acesso aos dados de outra instituição.
 
-RN09 — Limite da administração institucional
-O Administrador deve gerenciar somente usuários, vínculos, configurações e dados dentro do escopo institucional autorizado. A administração de uma instituição não concede privilégios sobre outras instituições ou sobre a plataforma inteira.
+### RN08 O administrador não pode aprovar, reprovar ou editar planejamentos
+- [ ] O administrador pode visualizar planejamentos institucionais já aprovados pelo coordenador, quando autorizado.
+- [ ] O administrador pode comentar e encaminhar observações ao coordenador.
+- [ ] A edição e a decisão de aprovação ou reprovação permanecem indisponíveis ao administrador.
+- [ ] O sistema deve manter o registro de autoria e data dos comentários.
 
-RN10 — Acesso da Coordenação
-A Coordenação pode consultar e avaliar planejamentos somente quando estiverem dentro de sua responsabilidade e de suas permissões institucionais.
+### RN09 O plano individual não altera o vínculo institucional
+- [ ] O usuário pode utilizar o espaço individual sem vínculo institucional.
+- [ ] A assinatura individual e o vínculo institucional devem ser tratados separadamente.
+- [ ] O cancelamento ou a alteração do plano individual não deve modificar o perfil institucional do usuário.
 
-RN11 — Acesso administrativo a planejamentos
-O Administrador pode consultar planejamentos institucionais quando essa operação estiver prevista em suas permissões e responsabilidades. Isso não implica acesso automático a espaços individuais ou dados de outras instituições.
+### RN10 Os limites dos planos devem ser aplicados no servidor
+- [ ] O plano gratuito e o plano pago devem possuir limites e funcionalidades definidos pela equipe.
+- [ ] O backend deve verificar a permissão e a cota antes de executar operações limitadas por plano.
+- [ ] O sistema não deve depender apenas de bloqueios visuais na interface para aplicar limites.
+- [ ] A redução de plano não deve apagar dados automaticamente; o comportamento para dados acima do novo limite deve ser definido antes da implementação.
 
-RN12 — Permissões do Professor
-O perfil Professor permite executar operações pedagógicas autorizadas no contexto correspondente. Não concede acesso automático a dados de outros professores nem privilégios administrativos globais.
+### RN11 Os convites institucionais devem ser seguros e controlados
+- [ ] Cada convite deve estar associado a uma instituição e a um perfil proposto.
+- [ ] O convite deve expirar e não pode ser reutilizado após o aceite.
+- [ ] Convites revogados ou expirados não devem permitir a criação de vínculo.
+- [ ] O sistema deve registrar os eventos relevantes relacionados ao convite.
 
-RN13 — Gestão do espaço individual
-O usuário individual pode gerenciar somente os recursos pertencentes ao próprio espaço, respeitadas as funcionalidades disponibilizadas na modalidade.
+### RN12 O encerramento de conta deve respeitar a política de dados do SIPE
+- [ ] Antes da implementação, a equipe deve definir como tratar dados pessoais, conteúdos individuais e registros institucionais após o encerramento.
+- [ ] Dados que precisem ser mantidos por obrigação legal ou por integridade institucional não devem ser removidos indevidamente.
+- [ ] A exclusão ou anonimização deve seguir procedimento controlado e auditável.
 
-RN14 — Encerramento de vínculo
-O encerramento de um vínculo institucional revoga o acesso ao contexto daquela instituição, sem desativar automaticamente a identidade, outros vínculos válidos ou o espaço individual.
+## PENDÊNCIAS PARA VALIDAÇÃO DA EQUIPE
 
-RN15 — Desativação da conta
-A desativação ou suspensão da conta deve impedir o acesso conforme o estado definido e acionar os mecanismos de revogação de sessões. Não deve apagar automaticamente os dados históricos associados à identidade.
-
-RN16 — Preservação do histórico
-A desativação de uma conta, a alteração do e-mail ou o encerramento de um vínculo não devem excluir automaticamente planejamentos, versões, materiais, avaliações ou feedbacks. A retenção, exclusão ou anonimização deve seguir as regras legais e a política de dados aplicável.
-
-RN17 — Autorização no servidor
-Toda operação protegida deve ser autorizada no servidor, considerando usuário autenticado, contexto ativo, estado do vínculo, papel, permissões e recurso solicitado.
-
-RN18 — Convites seguros
-Convites institucionais devem ser vinculados ao destinatário e à instituição, possuir validade limitada e não permitir reutilização após o consumo.
-
-RN19 — Administração do espaço individual
-A capacidade de administrar o próprio espaço individual não constitui perfil de administrador institucional nem concede privilégios sobre outros usuários, instituições ou configurações globais.
-
-RN20 — Encerramento da conta individual
-O encerramento de uma conta individual deve seguir um fluxo de confirmação e informar o tratamento previsto para os dados. A operação deve distinguir dados do espaço individual dos registros que precisem ser preservados por obrigação legal ou outra finalidade legítima.
+- [ ] Confirmar o escopo do MVP, incluindo quais funcionalidades individuais gratuitas, pagas e institucionais serão entregues na primeira versão.
+- [ ] Definir os limites do plano gratuito e do plano pago, incluindo armazenamento e funcionalidades.
+- [ ] Definir se a cobrança e a integração com provedor de pagamento farão parte do MVP ou de uma etapa posterior.
+- [ ] Validar os estados propostos para conta e vínculo institucional.
+- [ ] Definir a política de retenção, exportação, exclusão e anonimização dos dados.
+- [ ] Confirmar a stack tecnológica do projeto antes de fixar bibliotecas específicas. As tecnologias citadas nos requisitos são propostas técnicas e devem ser compatibilizadas com o backend, frontend e infraestrutura efetivamente escolhidos.
+- [ ] Definir os limites de desempenho, disponibilidade, backup e recuperação adequados ao ambiente de implantação.
