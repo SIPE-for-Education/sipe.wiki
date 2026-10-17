@@ -38,21 +38,23 @@
 - [ ] As mensagens enviadas não devem conter dados sensíveis diretamente no corpo do e-mail, utilizando links autenticados para acesso seguro.
 
 ## AUTENTICAÇÃO E GESTÃO DE ACESSOS
+## REQUISITOS NÃO FUNCIONAIS
+
 ### RNF01 O sistema deve responder às operações comuns em até 3 segundos, sob condições normais de uso
-- [ ] Observabilidade - Registrar duração das requisições e identificar operações que excedam o limite estabelecido, sem registrar senhas, tokens ou dados pessoais desnecessários.
-- [ ] Redis - Utilizar cache para consultas frequentes e dados que possam ser armazenados temporariamente, após medir o benefício e definir invalidação; não usar cache como fonte oficial de permissões ou dados transacionais.
+- [ ] Observabilidade - Registrar a duração das requisições e identificar operações que excedam o limite estabelecido, sem registrar credenciais ou dados pessoais desnecessários.
+- [ ] Redis - Utilizar cache para consultas frequentes quando houver benefício medido e estratégia de invalidação definida; o cache não deve ser a fonte oficial de permissões ou dados transacionais.
 - [ ] CDN - Servir arquivos estáticos e recursos públicos por uma rede de distribuição de conteúdo quando a infraestrutura e o volume justificarem seu uso.
 - [ ] Compressão HTTP - Habilitar compressão de respostas compatíveis no servidor ou proxy reverso.
-- [ ] Timeout - Definir limites de tempo para chamadas a serviços externos; a interface deve informar quando uma operação não puder ser concluída no tempo esperado.
-- [ ] Testes de desempenho - Validar o tempo de resposta com cenários representativos de carga; consultas pesadas devem ser otimizadas antes de introduzir réplicas de leitura ou CQRS.
+- [ ] Timeout - Definir limites de tempo para chamadas a serviços externos e informar o usuário quando uma operação não puder ser concluída no tempo esperado.
+- [ ] Testes de desempenho - Validar o tempo de resposta com cenários representativos de carga.
 
 ### RNF02 O sistema deve proteger as credenciais e os mecanismos de autenticação
 - [ ] Argon2id - Armazenar senhas somente como hashes adaptativos com salt individual.
 - [ ] TLS/HTTPS - Criptografar o tráfego entre cliente, aplicação e serviços externos.
-- [ ] Cookies de sessão - Se forem utilizados, configurar os atributos Secure, HttpOnly e SameSite de acordo com o fluxo de autenticação.
-- [ ] Tokens - Se forem utilizados tokens, definir expiração, validação de assinatura, escopo e estratégia de revogação; não armazenar segredos no código-fonte.
+- [ ] Cookies de sessão - Quando utilizados, configurar os atributos Secure, HttpOnly e SameSite de acordo com o fluxo de autenticação.
+- [ ] Tokens - Quando utilizados, definir expiração, validação de assinatura, escopo e estratégia de revogação; não armazenar segredos no código-fonte.
 - [ ] Gerenciador de segredos - Armazenar chaves e credenciais fora do repositório e dos arquivos públicos de configuração.
-- [ ] MFA - Considerar autenticação multifator para contas administrativas, conforme a viabilidade e o escopo aprovado.
+- [ ] MFA - Avaliar autenticação multifator para contas administrativas conforme o escopo aprovado.
 
 ### RNF03 O sistema deve garantir isolamento e autorização dos dados
 - [ ] Backend - Validar autenticação, perfil, vínculo, contexto e propriedade do recurso em cada operação protegida.
@@ -62,9 +64,9 @@
 - [ ] Logs - Não registrar senhas, tokens de sessão, links de recuperação completos ou conteúdo pedagógico sensível sem necessidade justificada.
 
 ### RNF04 O sistema deve proteger os dados pessoais tratados pela plataforma
-- [ ] LGPD - Implementar medidas técnicas e organizacionais compatíveis com a Lei Geral de Proteção de Dados e com a finalidade do tratamento.
+- [ ] LGPD - Implementar medidas técnicas e organizacionais compatíveis com a legislação de proteção de dados aplicável.
 - [ ] Minimização de dados - Coletar somente os dados necessários para os recursos disponibilizados.
-- [ ] Criptografia - Utilizar TLS/HTTPS em trânsito; avaliar criptografia em repouso nos serviços de banco de dados e armazenamento.
+- [ ] Criptografia - Utilizar TLS/HTTPS em trânsito e avaliar criptografia em repouso nos serviços de banco de dados e armazenamento.
 - [ ] Retenção - Definir prazos e procedimentos para retenção, exportação, exclusão e anonimização de dados.
 - [ ] Controle de acesso - Restringir o acesso administrativo a dados pessoais ao necessário para a função exercida.
 
@@ -77,15 +79,15 @@
 
 ### RNF06 O sistema deve manter a integridade dos dados durante alterações de conta e vínculo
 - [ ] PostgreSQL - Utilizar transações para alterações que envolvam múltiplos registros relacionados.
-- [ ] E-mail principal - A alteração só deve ser concluída depois da verificação do novo endereço e da validação de unicidade.
-- [ ] Identidade - Alterar o e-mail principal não deve substituir o identificador interno da conta nem romper referências existentes.
-- [ ] Vínculos - Alterar ou encerrar um vínculo deve afetar somente as permissões e os dados associados àquele vínculo.
+- [ ] E-mail principal - Concluir a alteração somente após a verificação do novo endereço e a validação de unicidade.
+- [ ] Identidade - Alterar o e-mail principal sem substituir o identificador interno da conta nem romper referências existentes.
+- [ ] Vínculos - Garantir que alterar ou encerrar um vínculo afete somente as permissões e os dados associados àquele vínculo.
 - [ ] Testes - Criar testes para garantir que planejamentos, materiais, avaliações e histórico permaneçam associados ao usuário correto.
 
 ### RNF07 O sistema deve manter disponibilidade e recuperação compatíveis com o uso esperado
 - [ ] Backup - Realizar cópias de segurança periódicas do banco de dados e dos arquivos, com política de retenção definida.
 - [ ] Restauração - Testar periodicamente a restauração dos backups.
-- [ ] Armazenamento de arquivos - Utilizar armazenamento de objetos compatível com a infraestrutura escolhida para materiais e anexos, com controle de acesso e URLs temporárias quando necessário.
+- [ ] Object Storage - Armazenar materiais e anexos em serviço de armazenamento de objetos com controle de acesso.
 - [ ] Monitoramento - Monitorar disponibilidade, erros e capacidade dos serviços essenciais.
 - [ ] Recuperação - Definir objetivos de recuperação e perda de dados aceitável antes de estabelecer a infraestrutura de produção.
 
