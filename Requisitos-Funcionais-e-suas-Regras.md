@@ -1,33 +1,172 @@
-## AUTENTIFICAÇÃO E GESTÃO DE ACESSOS
-### RF01 O sistema deve permitir que administradores criem contas de acesso para professores e outros usuários
+## AUTENTICAÇÃO E GESTÃO DE ACESSOS
+### RF01 — Gerenciar contas de acesso
 
-- [ ] A conta deve estar vinculada a um usuário/professor previamente cadastrado.
-- [ ] O e-mail/login informado deve ser único e válido na plataforma.
-- [ ] O perfil de acesso deve ser definido no momento da criação.
-- [ ] O sistema deve informar se o cadastro foi realizado com sucesso ou se ocorreu algum erro.
+O sistema deve permitir que administradores autorizados criem e gerenciem contas de acesso para usuários vinculados à instituição sob sua responsabilidade.
 
-### RF02 O sistema deve permitir a autenticação de usuários por meio de login e senha
-- [ ] O acesso só será liberado mediante combinação correta de login e senha válidos.
-- [ ] O sistema deve controlar as permissões e funcionalidades visíveis de acordo com o perfil do usuário logado.
-- [ ] A senha deve corresponder ao usuário informado.
-- [ ] O sistema deve permitir o acesso somente a usuários previamente cadastrados.
+**Regras ou critérios de aceitação:**
+- A criação deve registrar a identidade do usuário e o vínculo institucional correspondente.
+- O sistema deve validar os campos obrigatórios e a unicidade do identificador principal de autenticação.
+- O administrador só pode gerenciar usuários dentro do escopo institucional autorizado.
+- O sistema deve informar o resultado da operação sem expor dados pessoais desnecessários.
+- Criar um vínculo para uma pessoa que já possui conta não deve gerar uma segunda identidade.
 
-### RF03 O sistema deve gerenciar credenciais temporárias para novos usuários
-- [ ] A senha inicial criada pelo administrador deve atender aos critérios de segurança e ser marcada como temporária.
-- [ ] O sistema deve enviar as credenciais de acesso ao e-mail cadastrado do usuário.
-- [ ] O sistema deve exigir obrigatoriamente a troca de senha no primeiro acesso antes de liberar as demais funcionalidades. 
-- [ ] Alterações de dados devem ser aplicadas somente após confirmação.
+### RF02 — Permitir cadastro individual
 
-### RF04 O sistema deve permitir a atualização de dados cadastrais e redefinição de senha
-- [ ] O usuário pode alterar seus dados pessoais e redefinir sua senha.
-- [ ] A nova senha deve ser diferente da anterior e confirmada pelo usuário.
-- [ ] Alterações de e-mail devem garantir que o novo endereço permaneça único.
+O sistema deve permitir que professores criem uma conta para utilizar a modalidade individual sem depender de vínculo prévio com uma instituição.
 
-### RF05 O sistema deve permitir que o administrador altere o status de acesso de uma conta
-- [ ] Contas desativadas ficam impedidas de realizar novos logins, e sessões ativas podem ser encerradas.
-- [ ] A desativação não remove os dados históricos do usuário no banco de dados.
-- [ ] Contas desativadas podem ser reativadas posteriormente por um administrador.
+**Regras ou critérios de aceitação:**
+- O cadastro deve validar os campos obrigatórios e a unicidade do identificador principal de autenticação.
+- O processo deve incluir a confirmação do e-mail conforme a política de ativação definida.
+- O usuário deve definir sua própria senha.
+- A conta individual não deve conceder permissões administrativas sobre instituições ou outros usuários.
+- A conta deve poder receber vínculos institucionais posteriormente, sem duplicação da identidade.
 
+### RF03 — Autenticar usuários
+
+O sistema deve permitir que usuários elegíveis iniciem uma sessão mediante apresentação de credenciais válidas.
+
+**Regras ou critérios de aceitação:**
+- A autenticação deve validar as credenciais e o estado da conta.
+- Contas pendentes de ativação, suspensas ou desativadas não devem acessar funcionalidades protegidas.
+- Mensagens de erro não devem revelar desnecessariamente se uma conta existe.
+- Após a autenticação, o sistema deve disponibilizar somente os contextos aos quais o usuário tem acesso.
+- A autenticação identifica o usuário, mas não concede acesso automático a todas as instituições ou dados associados à plataforma.
+
+### RF04 — Ativar contas por convite
+
+O sistema deve permitir que contas institucionais sejam ativadas por meio de convite seguro enviado ao endereço de e-mail indicado para o usuário.
+
+**Regras ou critérios de aceitação:**
+- O convite deve estar associado ao destinatário e à instituição correspondente.
+- O convite deve possuir validade limitada e ser utilizável uma única vez.
+- O usuário deve definir sua própria senha durante a ativação, quando esse for o método adotado.
+- Convites expirados ou já utilizados devem ser recusados.
+- Um administrador autorizado deve poder solicitar um novo convite.
+- O sistema não deve enviar senhas em texto puro por e-mail.
+- Se o destinatário já possuir conta, deve poder autenticar-se com a identidade existente e aceitar o vínculo institucional.
+
+### RF05 — Atualizar dados cadastrais
+
+O sistema deve permitir que o usuário consulte e atualize os dados cadastrais que estiver autorizado a modificar.
+
+**Regras ou critérios de aceitação:**
+- O sistema deve validar os campos obrigatórios e os formatos informados.
+- A alteração do e-mail principal de autenticação deve exigir confirmação do novo endereço antes de sua efetivação.
+- O novo endereço deve atender às regras de unicidade aplicáveis ao identificador principal.
+- A atualização não deve criar outra identidade nem desvincular planejamentos, materiais, uploads, modelos, históricos ou vínculos existentes.
+- Operações sensíveis podem exigir nova autenticação.
+- O sistema deve comunicar a alteração ao endereço anterior quando tecnicamente possível e conforme a política de segurança.
+- O sistema pode manter um e-mail profissional associado a um vínculo institucional, sem exigir que ele substitua o e-mail principal da conta.
+
+### RF06 — Alterar senha
+
+O sistema deve permitir que o usuário autenticado altere sua senha mediante validação dos requisitos de segurança definidos para a plataforma.
+
+**Regras ou critérios de aceitação:**
+- A operação deve exigir verificação da identidade conforme a política de segurança.
+- A senha deve ser armazenada de forma segura.
+- Após a alteração, o sistema deve aplicar a política definida para revogação das demais sessões.
+- O sistema deve notificar o usuário por um canal apropriado, quando aplicável.
+
+### RF07 — Recuperar acesso
+
+O sistema deve permitir que o usuário recupere o acesso à conta por meio de um fluxo seguro de redefinição de senha.
+
+**Regras ou critérios de aceitação:**
+- O processo deve utilizar um token temporário, de uso único e validade limitada.
+- O token deve ser invalidado após o uso ou a expiração.
+- O processo não deve revelar desnecessariamente se o endereço informado está cadastrado.
+- Após a redefinição, o sistema deve aplicar a política de invalidação das sessões existentes.
+- A recuperação não deve criar uma nova identidade nem alterar os vínculos ou dados associados à conta.
+
+### RF08 — Gerenciar o estado das contas
+
+O sistema deve permitir que administradores autorizados alterem o estado de acesso das contas sob sua responsabilidade, conforme as permissões definidas.
+
+**Regras ou critérios de aceitação:**
+- O sistema deve distinguir, no mínimo, conta pendente de ativação, conta ativa e conta sem acesso.
+- A suspensão ou desativação deve impedir novas autenticações e acionar os mecanismos previstos para revogação de sessões.
+- A alteração deve ser registrada para auditoria.
+- A reativação deve depender de autorização adequada.
+- A desativação não deve excluir automaticamente planejamentos, materiais, uploads, modelos, avaliações, feedbacks ou outros registros históricos.
+
+### RF09 — Gerenciar vínculos institucionais
+
+O sistema deve permitir que administradores autorizados criem, consultem, alterem e encerrem vínculos entre usuários e a instituição sob sua responsabilidade.
+
+**Regras ou critérios de aceitação:**
+- O vínculo deve registrar instituição, usuário, papel, estado e escopo de atuação.
+- O encerramento deve impedir novas operações no contexto institucional encerrado.
+- O encerramento não deve desativar automaticamente a identidade, outros vínculos válidos ou o espaço individual.
+- As alterações relevantes devem preservar histórico para auditoria.
+- O vínculo pode conter um e-mail profissional próprio da instituição, distinto do e-mail principal.
+- O vínculo institucional não deve transferir automaticamente à instituição a propriedade de materiais e planejamentos pessoais do usuário.
+
+### RF10 — Aplicar permissões de acesso
+
+O sistema deve verificar as permissões do usuário antes de executar operações protegidas.
+
+**Regras ou critérios de aceitação:**
+- A autorização deve considerar papel, contexto, estado do vínculo e escopo do recurso.
+- O sistema deve impedir operações não autorizadas mesmo quando solicitadas diretamente ao servidor.
+- A autorização deve ser aplicada a consultas, alterações, exclusões, exportações e downloads.
+- A interface deve apresentar funcionalidades compatíveis com as permissões do contexto ativo.
+- O perfil Professor não concede acesso automático a dados de outros usuários ou instituições.
+- A permissão administrativa deve se limitar à instituição ou ao espaço expressamente autorizado.
+
+### RF11 — Gerenciar sessões de acesso
+
+O sistema deve permitir que usuários encerrem suas sessões e deve revogar ou restringir sessões quando eventos de segurança ou mudanças de autorização assim exigirem.
+
+**Regras ou critérios de aceitação:**
+- O usuário deve poder encerrar sua própria sessão.
+- A suspensão da conta deve impedir a continuidade do acesso conforme a política de segurança.
+- O encerramento de um vínculo deve impedir o uso da sessão para acessar o contexto institucional encerrado.
+- Sessões ou tokens revogados não devem continuar autorizando operações protegidas.
+- A política deve considerar alterações de senha, alterações relevantes de e-mail e outras operações sensíveis.
+
+### RF12 — Registrar eventos de segurança e administração
+
+O sistema deve registrar eventos relevantes de autenticação, alteração de credenciais, mudanças de estado de contas e gestão de vínculos institucionais.
+
+**Regras ou critérios de aceitação:**
+- Os registros devem conter informações necessárias à rastreabilidade, incluindo data e hora, resultado e responsável quando aplicável.
+- O acesso aos registros deve ser restrito.
+- Senhas, tokens completos e segredos de autenticação não devem ser registrados.
+- Os registros devem permitir analisar alterações administrativas relevantes.
+
+### RF13 — Gerenciar o espaço individual
+
+O sistema deve permitir que o usuário gerencie os dados, planejamentos, materiais, uploads e modelos associados ao próprio espaço individual.
+
+**Regras ou critérios de aceitação:**
+- Os recursos devem estar associados ao espaço individual correspondente.
+- O usuário não deve acessar recursos pertencentes a outros espaços individuais.
+- As permissões individuais não devem ser interpretadas como permissões administrativas institucionais.
+- A troca do e-mail principal não deve quebrar a associação dos recursos à identidade do usuário.
+- Eventuais limites de uso ou armazenamento só devem ser aplicados após definição e aprovação das regras da modalidade.
+
+### RF14 — Selecionar contexto de utilização
+
+O sistema deve permitir que usuários com mais de um contexto autorizado selecionem o contexto em que desejam atuar.
+
+**Regras ou critérios de aceitação:**
+- A seleção deve apresentar somente o espaço individual e os vínculos institucionais aos quais o usuário possui acesso.
+- A troca de contexto não deve ampliar as permissões concedidas.
+- Consultas e operações devem ser limitadas ao contexto ativo.
+- A mudança de contexto deve ser validada pelo servidor.
+- O usuário deve poder alternar entre contextos autorizados sem criar contas duplicadas.
+
+### RF15 — Encerrar conta individual
+
+O sistema deve permitir que o usuário solicite o encerramento de sua conta individual conforme as condições de confirmação, retenção e exclusão de dados definidas para a plataforma.
+
+**Regras ou critérios de aceitação:**
+- A operação deve exigir confirmação de identidade adequada.
+- O sistema deve informar as consequências do encerramento.
+- A exclusão, anonimização e retenção devem respeitar a política aplicável e os requisitos legais.
+- Vínculos institucionais devem ser tratados separadamente, sem encerramento automático indevido.
+- O sistema deve esclarecer o tratamento dos materiais e planejamentos individuais antes da confirmação final.
 ## INSTITUIÇÕES E SISTEMA DE ENSINO
 ### RF06 O sistema deve permitir o cadastro de instituições de ensino
 - [ ] A instituição deve possuir nome e dados obrigatórios.
