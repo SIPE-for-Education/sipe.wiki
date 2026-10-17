@@ -37,6 +37,63 @@
 - [ ] Caso o envio de um e-mail falhe, o sistema deve realizar até 5 tentativas de reenvio em fila antes de marcar o destinatário como inválido.
 - [ ] As mensagens enviadas não devem conter dados sensíveis diretamente no corpo do e-mail, utilizando links autenticados para acesso seguro.
 
+## AUTENTICAÇÃO E GESTÃO DE ACESSOS
+## RNF01 — Armazenamento seguro de credenciais
+O sistema deve armazenar senhas utilizando mecanismo de hash apropriado para senhas, com salt individual e parâmetros de custo adequados, sem armazená-las em texto puro.
+Critérios de verificação:
+- Inspecionar o armazenamento e confirmar que a senha original não pode ser recuperada diretamente.
+- Verificar o uso de implementação reconhecida e configuração adequada.
+
+## RNF02 — Proteção das comunicações
+O sistema deve proteger comunicações que transportem credenciais, tokens de acesso, dados pessoais e materiais privados por meio de HTTPS com configuração TLS adequada ao ambiente.
+Critérios de verificação:
+- Confirmar que fluxos protegidos não transmitem credenciais por HTTP sem proteção.
+- Verificar a configuração do ambiente implantado.
+
+## RNF03 — Isolamento de dados e autorização
+O sistema deve impedir o acesso a recursos fora do escopo autorizado ao usuário, independentemente dos dados enviados pela interface.
+Critérios de verificação:
+- Executar testes com usuários de instituições diferentes e espaços individuais distintos.
+- Tentar acessar recursos alterando identificadores de instituição, usuário, planejamento e material.
+- Confirmar que operações não autorizadas são negadas no servidor.
+
+## RNF04 — Proteção contra abuso de autenticação
+O sistema deve aplicar controles proporcionais ao risco contra tentativas automatizadas e repetidas de autenticação e recuperação de senha.
+Critérios de verificação:
+- Testar a limitação de tentativas de login e recuperação.
+- Verificar respostas que não revelem desnecessariamente a existência de contas.
+- Definir e validar limites adequados antes da implantação.
+
+## RNF05 — Auditoria e proteção de registros
+O sistema deve registrar operações relevantes de segurança e administração, restringindo o acesso aos registros e evitando a exposição de credenciais.
+Critérios de verificação:
+- Verificar registros gerados por operações administrativas e de segurança.
+- Confirmar que os registros não exponham senhas, tokens completos ou outros segredos.
+- Verificar que usuários sem autorização não possam alterar os registros.
+
+## RNF06 — Proteção de dados pessoais
+O sistema deve tratar dados pessoais conforme as finalidades estabelecidas, as permissões aplicáveis e os requisitos legais pertinentes, incluindo a Lei Geral de Proteção de Dados (LGPD).
+Critérios de verificação:
+- Identificar os dados pessoais coletados e suas finalidades.
+- Verificar regras de acesso, retenção, correção e exclusão aplicáveis.
+- Documentar procedimentos para atender solicitações dos titulares, conforme o caso.
+
+## RNF07 — Integridade das operações de acesso
+O sistema deve preservar a consistência dos estados de contas, vínculos e permissões durante operações concorrentes ou falhas de processamento.
+Critérios de verificação:
+- Testar alterações concorrentes de estados e vínculos.
+- Verificar que falhas não deixem permissões ou vínculos em situação inconsistente.
+
+## RNF08 — Rastreabilidade das alterações de acesso
+O sistema deve manter registros cronológicos das alterações relevantes de estado de contas, vínculos e permissões, com informações suficientes para auditoria.
+Critérios de verificação:
+- Conferir os registros gerados pelas operações.
+- Verificar se é possível identificar responsável, data e hora e resultado da alteração, quando aplicável.
+- Verificar a proteção dos registros contra acesso ou alteração indevidos.
+
+## RNF09 — Integridade dos dados associados à identidade
+O sistema deve preservar a associação entre a identidade do usuário e seus dados durante a alteração do e-mail principal ou de outros dados cadastrais.
+
 ## API
 - [ ] A criação de novos perfis de acesso só pode ser realizada por usuários com o perfil "Administrador do Sistema".
 - [ ] O carregamento de listas longas de dados deve utilizar paginação obrigatória com no máximo 20 itens por página.
