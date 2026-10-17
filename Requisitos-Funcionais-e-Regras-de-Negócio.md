@@ -473,7 +473,7 @@
 - [ ] O usuário deve poder acessar as funcionalidades autorizadas por meio de um navegador compatível.
 
 **RN68 — Regra de negócio do RF65:** O acesso pelo navegador deve exigir autenticação para funcionalidades e dados restritos. O usuário só pode utilizar as funcionalidades permitidas por seu perfil, vínculo, contexto e plano vigente.
-## ITENS FORA DO ESCOPO DO MVP OU PENDENTES DE DEFINIÇÃO
+## _ITENS FORA DO ESCOPO DO MVP OU PENDENTES DE DEFINIÇÃO_
 
 > Os itens abaixo foram confirmados como fora do MVP ou permanecem dependentes de definição. Não são requisitos funcionais ativos nesta versão.
 
