@@ -45,7 +45,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | | **PATCH** | `/users/{id}/status` | Alterar status de acesso | Sim | Diretor |
 | | **DELETE** | `/users/{id}` | Excluir ou anonimizar o registro do usuário | Sim | Diretor |
 
-## 3.2 Instituição
+## 3.3 Instituição
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | **POST** | `/institutions` | Criar nova instituição matriz ou filial (enviando `parent_id`) | Sim | Diretor |
@@ -57,7 +57,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | | **PATCH** | `/institutions/{id}/status` | Ativar ou inativar uma matriz/filial operacionalmente | Sim | Diretor |
 | | **DELETE** | `/institutions/{id}` | Remover instituição | Sim | Diretor |
 
-## 3.3 Sistema de ensino
+## 3.4 Sistema de ensino
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | **POST** | `/institutions/{id}/integrations` | Associar novo sistema e salvar credenciais/API Keys | Sim | Diretor |
@@ -68,14 +68,17 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | | **POST** | `/institutions/{id}/integrations/{int_id}/sync` | Forçar sincronização manual de alunos/notas com o sistema externo | Sim | Diretor, Coordenador |
 | | **DELETE** | `/institutions/{id}/integrations/{int_id}` | Desconectar e remover a integração definitivamente | Sim | Diretor |
 
-## 3.3 Estrutura acadêmica
-| RF | Recurso | Ação | Escopo | Diretor | Coordenador | Professor |
-|---|---|---|---|---|---|---|
-| RF11 | Turma | Criar | Institucional | A DEFINIR | A DEFINIR | — |
-| RF12 | Disciplina | Criar | Institucional | A DEFINIR | A DEFINIR | — |
-| RF13 | Série | Criar | Institucional | A DEFINIR | A DEFINIR | — |
-| RF14 | Professor ↔ Turma | Associar | Institucional | A DEFINIR | A DEFINIR | — |
-| RF15 | Professor ↔ Disciplina | Associar | Institucional | A DEFINIR | A DEFINIR | — |
+## 3.5 Estrutura acadêmica
+| RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| | **POST** | `/grades` | Criar nova Série | Sim | Diretor, Coordenador |
+| | **GET** | `/grades` | Listar todas as séries cadastradas | Sim | Diretor, Coordenador, Professor |
+| | **PUT** | `/grades/{id}` | Editar informações gerais da Série | Sim | Diretor, Coordenador |
+| | **DELETE** | `/grades/{id}` | Inativar Série | Sim | Diretor |
+| | **POST** | `/subjects` | Criar nova Disciplina | Sim | Diretor, Coordenador |
+| | **GET** | `/subjects` | Listar catálogo de disciplinas da instituição | Sim | Diretor, Coordenador, Professor |
+| | **PUT** | `/subjects/{id}` | Editar detalhes da disciplina | Sim | Diretor, Coordenador |
+| | **DELETE** | `/subjects/{id}` | Inativar Disciplina | Sim | Diretor |
 
 ## 3.4 Planejamento de aulas
 | RF | Recurso | Ação | Escopo | Diretor | Coordenador | Professor |
