@@ -37,22 +37,36 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 ## 3.2 Usuários
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | **POST** | `/users` | Criar nova conta no escopo Institucional | Sim | Apenas **Diretor** |
-| | **GET** | `/users` | Listar usuários da instituição (com paginação e filtros) | Sim | Diretor, Coordenador |
+| | **POST** | `/users` | Criar nova conta no escopo Institucional | Sim | Diretor |
+| | **GET** | `/users` | Listar usuários da instituição | Sim | Diretor, Coordenador |
 | | **GET** | `/users/{id}` | Visualizar dados cadastrais de um usuário específico | Sim | Próprio, Diretor |
-| | **PUT** | `/users/{id}` | Atualizar dados cadastrais completos (substituição total do payload) | Sim | Próprio, Diretor |
-| | **PATCH** | `/users/{id}` | Atualizar dados cadastrais parcialmente (ex: mudar apenas telefone) | Sim | Próprio, Diretor |
-| | **PATCH** | `/users/{id}/status` | Alterar status de acesso (ex: Ativar/Inativar/Bloquear) | Sim | Diretor |
-| | **DELETE** | `/users/{id}` | Excluir ou anonimizar o registro do usuário (Soft Delete/Hard Delete) | Sim | Diretor |
+| | **PUT** | `/users/{id}` | Atualizar dados cadastrais completos | Sim | Próprio, Diretor |
+| | **PATCH** | `/users/{id}` | Atualizar dados cadastrais parcialmente | Sim | Próprio, Diretor |
+| | **PATCH** | `/users/{id}/status` | Alterar status de acesso | Sim | Diretor |
+| | **DELETE** | `/users/{id}` | Excluir ou anonimizar o registro do usuário | Sim | Diretor |
 
-## 3.2 Instituição e sistema de ensino
-| RF | Recurso | Ação | Escopo | Diretor | Coordenador | Professor |
-|---|---|---|---|---|---|---|
-| RF06 | Instituição | Criar | Institucional | ✓ | — | — |
-| RF07 | Instituição | Editar | Institucional | ✓ | — | — |
-| RF08 | Instituição ↔ Sistema educacional | Associar | Institucional | ✓ | — | — |
-| RF09 | Diretriz pedagógica | Criar | Institucional | A DEFINIR | A DEFINIR | — |
-| RF10 | Sistema educacional externo | Integrar | Institucional | ✓ | A DEFINIR | — |
+## 3.2 Instituição
+| RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| | **POST** | `/institutions` | Criar nova instituição matriz ou filial (enviando `parent_id`) | Sim | Diretor |
+| | **GET** | `/institutions` | Listar instituições e filiais | Sim | Diretor, Coordenador |
+| | **GET** | `/institutions/{id}` | Visualizar detalhes de uma instituição ou filial específica | Sim | Diretor, Coordenador, Professor |
+| | **GET** | `/institutions/{id}/branches` | Listar apenas as filiais vinculadas a uma matriz específica | Sim | Diretor, Coordenador |
+| | **PUT** | `/institutions/{id}` | Atualizar dados completos da instituição | Sim | Diretor |
+| | **PATCH** | `/institutions/{id}` | Atualizar dados parcialmente | Sim | Diretor |
+| | **PATCH** | `/institutions/{id}/status` | Ativar ou inativar uma matriz/filial operacionalmente | Sim | Diretor |
+| | **DELETE** | `/institutions/{id}` | Remover instituição | Sim | Diretor |
+
+## 3.3 Sistema de ensino
+| RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| | **POST** | `/institutions/{id}/integrations` | Associar novo sistema e salvar credenciais/API Keys | Sim | Diretor |
+| | **GET** | `/institutions/{id}/integrations` | Listar integrações ativas e seus respectivos status de conexão | Sim | Diretor, Coordenador |
+| | **GET** | `/institutions/{id}/integrations/{int_id}` | Detalhes técnicos da integração | Sim | Diretor, Coordenador |
+| | **PUT** | `/institutions/{id}/integrations/{int_id}` | Atualizar credenciais de acesso ou URLs de Webhook do parceiro | Sim | Diretor |
+| | **PATCH** | `/institutions/{id}/integrations/{int_id}/status` | Pausar ou retomar a integração com o sistema externo | Sim | Diretor, Coordenador |
+| | **POST** | `/institutions/{id}/integrations/{int_id}/sync` | Forçar sincronização manual de alunos/notas com o sistema externo | Sim | Diretor, Coordenador |
+| | **DELETE** | `/institutions/{id}/integrations/{int_id}` | Desconectar e remover a integração definitivamente | Sim | Diretor |
 
 ## 3.3 Estrutura acadêmica
 | RF | Recurso | Ação | Escopo | Diretor | Coordenador | Professor |
