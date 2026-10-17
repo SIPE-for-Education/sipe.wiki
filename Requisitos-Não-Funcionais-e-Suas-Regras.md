@@ -38,61 +38,71 @@
 - [ ] As mensagens enviadas não devem conter dados sensíveis diretamente no corpo do e-mail, utilizando links autenticados para acesso seguro.
 
 ## AUTENTICAÇÃO E GESTÃO DE ACESSOS
-## RNF01 — Armazenamento seguro de credenciais
-O sistema deve armazenar senhas utilizando mecanismo de hash apropriado para senhas, com salt individual e parâmetros de custo adequados, sem armazená-las em texto puro.
-Critérios de verificação:
-- Inspecionar o armazenamento e confirmar que a senha original não pode ser recuperada diretamente.
-- Verificar o uso de implementação reconhecida e configuração adequada.
+### RNF01 O sistema deve responder às operações comuns em até 3 segundos, sob condições normais de uso
+- [ ] Observabilidade - Registrar duração das requisições e identificar operações que excedam o limite estabelecido, sem registrar senhas, tokens ou dados pessoais desnecessários.
+- [ ] Redis - Utilizar cache para consultas frequentes e dados que possam ser armazenados temporariamente, após medir o benefício e definir invalidação; não usar cache como fonte oficial de permissões ou dados transacionais.
+- [ ] CDN - Servir arquivos estáticos e recursos públicos por uma rede de distribuição de conteúdo quando a infraestrutura e o volume justificarem seu uso.
+- [ ] Compressão HTTP - Habilitar compressão de respostas compatíveis no servidor ou proxy reverso.
+- [ ] Timeout - Definir limites de tempo para chamadas a serviços externos; a interface deve informar quando uma operação não puder ser concluída no tempo esperado.
+- [ ] Testes de desempenho - Validar o tempo de resposta com cenários representativos de carga; consultas pesadas devem ser otimizadas antes de introduzir réplicas de leitura ou CQRS.
 
-## RNF02 — Proteção das comunicações
-O sistema deve proteger comunicações que transportem credenciais, tokens de acesso, dados pessoais e materiais privados por meio de HTTPS com configuração TLS adequada ao ambiente.
-Critérios de verificação:
-- Confirmar que fluxos protegidos não transmitem credenciais por HTTP sem proteção.
-- Verificar a configuração do ambiente implantado.
+### RNF02 O sistema deve proteger as credenciais e os mecanismos de autenticação
+- [ ] Argon2id - Armazenar senhas somente como hashes adaptativos com salt individual.
+- [ ] TLS/HTTPS - Criptografar o tráfego entre cliente, aplicação e serviços externos.
+- [ ] Cookies de sessão - Se forem utilizados, configurar os atributos Secure, HttpOnly e SameSite de acordo com o fluxo de autenticação.
+- [ ] Tokens - Se forem utilizados tokens, definir expiração, validação de assinatura, escopo e estratégia de revogação; não armazenar segredos no código-fonte.
+- [ ] Gerenciador de segredos - Armazenar chaves e credenciais fora do repositório e dos arquivos públicos de configuração.
+- [ ] MFA - Considerar autenticação multifator para contas administrativas, conforme a viabilidade e o escopo aprovado.
 
-## RNF03 — Isolamento de dados e autorização
-O sistema deve impedir o acesso a recursos fora do escopo autorizado ao usuário, independentemente dos dados enviados pela interface.
-Critérios de verificação:
-- Executar testes com usuários de instituições diferentes e espaços individuais distintos.
-- Tentar acessar recursos alterando identificadores de instituição, usuário, planejamento e material.
-- Confirmar que operações não autorizadas são negadas no servidor.
+### RNF03 O sistema deve garantir isolamento e autorização dos dados
+- [ ] Backend - Validar autenticação, perfil, vínculo, contexto e propriedade do recurso em cada operação protegida.
+- [ ] PostgreSQL - Aplicar chaves estrangeiras, restrições de integridade e índices adequados aos relacionamentos entre contas, vínculos e instituições.
+- [ ] Testes automatizados - Cobrir tentativas de acesso cruzado entre usuários, instituições e espaços individuais.
+- [ ] API - Retornar resposta de acesso negado sem expor conteúdo protegido ou detalhes internos desnecessários.
+- [ ] Logs - Não registrar senhas, tokens de sessão, links de recuperação completos ou conteúdo pedagógico sensível sem necessidade justificada.
 
-## RNF04 — Proteção contra abuso de autenticação
-O sistema deve aplicar controles proporcionais ao risco contra tentativas automatizadas e repetidas de autenticação e recuperação de senha.
-Critérios de verificação:
-- Testar a limitação de tentativas de login e recuperação.
-- Verificar respostas que não revelem desnecessariamente a existência de contas.
-- Definir e validar limites adequados antes da implantação.
+### RNF04 O sistema deve proteger os dados pessoais tratados pela plataforma
+- [ ] LGPD - Implementar medidas técnicas e organizacionais compatíveis com a Lei Geral de Proteção de Dados e com a finalidade do tratamento.
+- [ ] Minimização de dados - Coletar somente os dados necessários para os recursos disponibilizados.
+- [ ] Criptografia - Utilizar TLS/HTTPS em trânsito; avaliar criptografia em repouso nos serviços de banco de dados e armazenamento.
+- [ ] Retenção - Definir prazos e procedimentos para retenção, exportação, exclusão e anonimização de dados.
+- [ ] Controle de acesso - Restringir o acesso administrativo a dados pessoais ao necessário para a função exercida.
 
-## RNF05 — Auditoria e proteção de registros
-O sistema deve registrar operações relevantes de segurança e administração, restringindo o acesso aos registros e evitando a exposição de credenciais.
-Critérios de verificação:
-- Verificar registros gerados por operações administrativas e de segurança.
-- Confirmar que os registros não exponham senhas, tokens completos ou outros segredos.
-- Verificar que usuários sem autorização não possam alterar os registros.
+### RNF05 O sistema deve registrar eventos relevantes de segurança e administração
+- [ ] Logs estruturados - Registrar autenticações relevantes, falhas repetidas, alterações de e-mail, redefinições de senha, mudanças de estado, alterações de perfil e gestão de convites.
+- [ ] Auditoria - Registrar autor, data, ação e recurso afetado nos eventos administrativos relevantes.
+- [ ] Proteção dos logs - Restringir leitura e alteração dos registros de auditoria.
+- [ ] Retenção de logs - Definir prazo de retenção compatível com as necessidades de segurança e a legislação aplicável.
+- [ ] Observabilidade - Utilizar ferramentas de monitoramento e alertas compatíveis com a infraestrutura escolhida, sem incluir credenciais ou dados sensíveis.
 
-## RNF06 — Proteção de dados pessoais
-O sistema deve tratar dados pessoais conforme as finalidades estabelecidas, as permissões aplicáveis e os requisitos legais pertinentes, incluindo a Lei Geral de Proteção de Dados (LGPD).
-Critérios de verificação:
-- Identificar os dados pessoais coletados e suas finalidades.
-- Verificar regras de acesso, retenção, correção e exclusão aplicáveis.
-- Documentar procedimentos para atender solicitações dos titulares, conforme o caso.
+### RNF06 O sistema deve manter a integridade dos dados durante alterações de conta e vínculo
+- [ ] PostgreSQL - Utilizar transações para alterações que envolvam múltiplos registros relacionados.
+- [ ] E-mail principal - A alteração só deve ser concluída depois da verificação do novo endereço e da validação de unicidade.
+- [ ] Identidade - Alterar o e-mail principal não deve substituir o identificador interno da conta nem romper referências existentes.
+- [ ] Vínculos - Alterar ou encerrar um vínculo deve afetar somente as permissões e os dados associados àquele vínculo.
+- [ ] Testes - Criar testes para garantir que planejamentos, materiais, avaliações e histórico permaneçam associados ao usuário correto.
 
-## RNF07 — Integridade das operações de acesso
-O sistema deve preservar a consistência dos estados de contas, vínculos e permissões durante operações concorrentes ou falhas de processamento.
-Critérios de verificação:
-- Testar alterações concorrentes de estados e vínculos.
-- Verificar que falhas não deixem permissões ou vínculos em situação inconsistente.
+### RNF07 O sistema deve manter disponibilidade e recuperação compatíveis com o uso esperado
+- [ ] Backup - Realizar cópias de segurança periódicas do banco de dados e dos arquivos, com política de retenção definida.
+- [ ] Restauração - Testar periodicamente a restauração dos backups.
+- [ ] Armazenamento de arquivos - Utilizar armazenamento de objetos compatível com a infraestrutura escolhida para materiais e anexos, com controle de acesso e URLs temporárias quando necessário.
+- [ ] Monitoramento - Monitorar disponibilidade, erros e capacidade dos serviços essenciais.
+- [ ] Recuperação - Definir objetivos de recuperação e perda de dados aceitável antes de estabelecer a infraestrutura de produção.
 
-## RNF08 — Rastreabilidade das alterações de acesso
-O sistema deve manter registros cronológicos das alterações relevantes de estado de contas, vínculos e permissões, com informações suficientes para auditoria.
-Critérios de verificação:
-- Conferir os registros gerados pelas operações.
-- Verificar se é possível identificar responsável, data e hora e resultado da alteração, quando aplicável.
-- Verificar a proteção dos registros contra acesso ou alteração indevidos.
+### RNF08 O sistema deve permitir evolução e manutenção segura
+- [ ] Arquitetura de aplicação - Separar autenticação, autorização, gestão de contas, vínculos institucionais e planos em componentes com responsabilidades claras.
+- [ ] API - Documentar contratos, códigos de erro e regras de autorização dos endpoints.
+- [ ] Testes automatizados - Manter testes unitários e de integração para autenticação, convites, alteração de e-mail, permissões e limites de plano.
+- [ ] Gestão de dependências - Manter bibliotecas atualizadas e corrigir vulnerabilidades relevantes.
+- [ ] Migrações de banco - Versionar alterações do esquema do banco de dados e validar sua aplicação nos ambientes de desenvolvimento e implantação.
 
-## RNF09 — Integridade dos dados associados à identidade
-O sistema deve preservar a associação entre a identidade do usuário e seus dados durante a alteração do e-mail principal ou de outros dados cadastrais.
+### RNF09 O sistema deve permitir o envio e a disponibilização segura de arquivos
+- [ ] Object Storage - Armazenar materiais e anexos em serviço de armazenamento de objetos, em vez de depender exclusivamente do disco local da aplicação.
+- [ ] Validação de arquivos - Validar tamanho, extensão e tipo real do conteúdo antes de aceitar um arquivo.
+- [ ] Controle de acesso - Proteger arquivos privados e validar a autorização antes de permitir seu download.
+- [ ] URLs temporárias - Quando aplicável, utilizar links assinados com validade limitada para disponibilizar arquivos privados.
+- [ ] Processamento de arquivos - Aplicar verificações de segurança e, quando necessário, análise antimalware antes de disponibilizar arquivos enviados por usuários.
+- [ ] Compressão e conversão - Aplicar compressão ou conversão somente aos formatos compatíveis, preservando os arquivos originais quando necessário.
 
 ## API
 - [ ] A criação de novos perfis de acesso só pode ser realizada por usuários com o perfil "Administrador do Sistema".
