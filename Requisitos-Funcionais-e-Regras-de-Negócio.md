@@ -1,9 +1,3 @@
-# REQUISITOS FUNCIONAIS E REGRAS DE NEGÓCIO — SIPE
-
-> Escopo deste documento: requisitos funcionais (RFs) e regras de negócio (RNs). Requisitos não funcionais não são revisados nesta versão.
->
-> Os identificadores RF são únicos em todo o documento. Reposição de aulas e aplicativo móvel estão fora do MVP. O plano gratuito faz parte do MVP; a estrutura para o plano pago será preparada, mas a cobrança ficará para uma etapa posterior.
-
 ## AUTENTICAÇÃO E GESTÃO DE ACESSOS
 
 ### RF01 O sistema deve permitir que administradores criem contas para usuários vinculados a uma instituição
@@ -481,11 +475,11 @@
 **RN68 — Regra de negócio do RF65:** O acesso pelo navegador deve exigir autenticação para funcionalidades e dados restritos. O usuário só pode utilizar as funcionalidades permitidas por seu perfil, vínculo, contexto e plano vigente.
 ## ITENS FORA DO ESCOPO DO MVP OU PENDENTES DE DEFINIÇÃO
 
-Os itens abaixo foram confirmados como fora do MVP ou permanecem dependentes de definição. Não são requisitos funcionais ativos nesta versão.
+> Os itens abaixo foram confirmados como fora do MVP ou permanecem dependentes de definição. Não são requisitos funcionais ativos nesta versão.
 
-- **Reposição de aulas — fora do MVP:** registro de faltas, atrasos e eventos excepcionais, sugestão de datas, atualização do cronograma e notificações de reposição.
-- **Aplicativo móvel — fora do MVP:** o acesso será realizado por navegador web; eventual aplicativo móvel poderá ser avaliado em uma etapa futura.
-- **Cobrança do plano pago — fora do MVP:** a estrutura para planos deve ser preparada, mas assinatura paga, processamento de cobrança e integração com meios de pagamento serão tratados posteriormente.
+> - **Reposição de aulas — fora do MVP:** registro de faltas, atrasos e eventos excepcionais, sugestão de datas, atualização do cronograma e notificações de reposição.
+> - **Aplicativo móvel — fora do MVP:** o acesso será realizado por navegador web; eventual aplicativo móvel poderá ser avaliado em uma etapa futura.
+> - **Cobrança do plano pago — fora do MVP:** a estrutura para planos deve ser preparada, mas assinatura paga, processamento de cobrança e integração com meios de pagamento serão tratados posteriormente.
 - [ ] **Planos individuais:** definir os limites concretos de armazenamento e as funcionalidades do plano gratuito e do futuro plano pago.
 - [ ] **Encerramento de conta:** definir o comportamento de exportação, retenção, exclusão e anonimização dos dados.
 - [ ] **Estados de conta e vínculo:** validar os estados propostos e as transições permitidas.
