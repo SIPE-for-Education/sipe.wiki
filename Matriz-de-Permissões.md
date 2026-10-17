@@ -24,15 +24,15 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | **Institucional** | Recursos referentes à instituição como um todo |
 
 # 3. Matriz de permissões
-## 3.1 Autenticação e gestão de acessos
-| RF | Recurso | Ação | Escopo | Diretor | Coordenador | Professor |
-|---|---|---|---|---|---|---|
-| RF01 | Usuário | Criar conta | Institucional | ✓ | — | — |
-| RF02 | Usuário | Autenticar | Próprio | ✓ | ✓ | ✓ |
-| RF03 | Credencial | Gerenciar credencial temporária | Próprio | ✓ | A DEFINIR | A DEFINIR |
-| RF04 | Usuário | Atualizar dados cadastrais | Próprio | ✓ | ✓ | ✓ |
-| RF04 | Credencial | Redefinir senha | Próprio | ✓ | ✓ | ✓ |
-| RF05 | Usuário | Alterar status de acesso | Institucional | ✓ | A DEFINIR | — |
+## 3.1 Autentucação
+| RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| | **POST** | `/auth/login` | Autenticar usuário e gerar tokens (Access/Refresh) | Não | Público (valida credenciais no DB) |
+| | **POST** | `/auth/refresh` | Renovar o token de acesso expirado | Sim (Refresh Token) | Diretor, Coordenador, Professor |
+| | **POST** | `/auth/logout` | Invalidar a sessão e revogar os tokens ativos | Sim | Diretor, Coordenador, Professor |
+| | **POST** | `/auth/forgot-password` | Gerar credencial temporária/link de recuperação | Não | Público |
+| | **PATCH** | `/auth/reset-password` | Redefinir senha esquecida utilizando a credencial temporária | Não | Público (exige validação do token temporário) |
+| | **PATCH** | `/auth/change-password` | Redefinir senha de um usuário já logado no sistema | Sim | Diretor, Coordenador, Professor |
 
 ## 3.2 Instituição e sistema de ensino
 | RF | Recurso | Ação | Escopo | Diretor | Coordenador | Professor |
