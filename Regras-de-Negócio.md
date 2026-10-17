@@ -1,4 +1,4 @@
-# AUTENTICAÇÃO E GESTÃO DE ACESSOS
+## AUTENTICAÇÃO E GESTÃO DE ACESSOS
 RN01 — Identidade única do usuário
 Uma pessoa deve possuir uma única identidade na plataforma para os contextos de utilização vinculados a ela. A criação de vínculo institucional para usuário já cadastrado não deve gerar nova identidade.
 
