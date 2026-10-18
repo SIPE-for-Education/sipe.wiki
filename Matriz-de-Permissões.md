@@ -80,16 +80,15 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | | **DELETE** | `/subjects/{id}` | Inativar Disciplina | Sim | Administrador |
 
 ## 3.4 Planejamento de aulas
-| RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
-|---|---|---|---|---|---|---|
-| RF16 | Plano de aula | Criar | Próprio | — | — | ✓ |
-| RF17 | Plano de aula | Editar | Próprio | — | — | ✓ |
-| RF18 | Plano de aula | Excluir | Próprio / Rascunho | — | — | ✓ |
-| RF18 | Plano de aula | Arquivar/Inativar | Sob gestão | ✓ | ✓ | — |
-| RF19 | Plano de aula | Duplicar | Próprio | A DEFINIR | A DEFINIR | A DEFINIR |
-| RF20 | Plano de aula | Associar conteúdo | Próprio | A DEFINIR | A DEFINIR | ✓ |
-| RF21 | Plano de aula | Associar objetivo | Próprio | A DEFINIR | A DEFINIR | ✓ |
-| RF22 | Plano de aula | Anexar material | Próprio | A DEFINIR | A DEFINIR | ✓ |
+| RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| | **POST** | `/lesson-plans` | Criar plano de aula. O payload define a `base_type` (ex: `NONE` para BNCC, Anglo e outros) | Sim | Professor |
+| | **GET** | `/lesson-plans` | Listar planos de aula (Filtros: turma, disciplina, estado, professor) | Sim | Administrador, Coordenador, Professor |
+| | **GET** | `/lesson-plans/{id}` | Visualizar os detalhes completos do plano de aula | Sim | Administrador, Coordenador, Professor |
+| | **PUT** | `/lesson-plans/{id}` | Editar o plano. **Regra:** Bloqueado se o estado for "Aprovado" ou "Arquivado" | Sim | Professor |
+| | **POST** | `/lesson-plans/{id}/duplicate` | Duplicar um plano de aula existente para reaproveitamento noutra turma | Sim | Professor |
+| | **PATCH** | `/lesson-plans/{id}/status` | Alterar o fluxo do plano (Submeter para revisão, Aprovar, Solicitar Ajuste ou Arquivar/Inativar) | Sim | Administrador, Coordenador |
+| | **DELETE** | `/lesson-plans/{id}` | Excluir plano de aula. **Regra:** Apenas permitido se o estado for estritamente "Rascunho" | Sim | Professor |
 
 ### Regras específicas
 - O Professor pode excluir apenas seus próprios planos em estado de **rascunho**.
