@@ -88,13 +88,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | | **PUT** | `/lesson-plans/{id}` | Editar o plano. **Regra:** Bloqueado se o estado for "Aprovado" ou "Arquivado" | Sim | Professor |
 | | **POST** | `/lesson-plans/{id}/duplicate` | Duplicar um plano de aula existente para reaproveitamento noutra turma | Sim | Professor |
 | | **PATCH** | `/lesson-plans/{id}/status` | Alterar o fluxo do plano (Submeter para revisão, Aprovar, Solicitar Ajuste ou Arquivar/Inativar) | Sim | Administrador, Coordenador |
-| | **DELETE** | `/lesson-plans/{id}` | Excluir plano de aula. **Regra:** Apenas permitido se o estado for estritamente "Rascunho" | Sim | Professor |
-
-### Regras específicas
-- O Professor pode excluir apenas seus próprios planos em estado de **rascunho**.
-- Administrador e Coordenador não realizam exclusão definitiva como operação pedagógica; utilizam **arquivamento/inativação**.
-- O Administrador não edita o conteúdo pedagógico dos planejamentos dos professores.
-- Um planejamento aprovado que necessite de alteração deve retornar ao fluxo de ajuste/revisão.
+| | **DELETE** | `/lesson-plans/{id}` | Excluir plano de aula. **Regra:** Apenas permitido se o estado for estritamente "Rascunho". Não há exclusão definitiva, apenas arquivamento/inativação | Sim | Professor |
 
 ## 3.5 Inteligência artificial
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
