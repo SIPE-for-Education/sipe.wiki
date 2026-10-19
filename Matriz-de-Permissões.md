@@ -1,4 +1,4 @@
-## 1. Objetivo
+## Objetivo
 Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os recursos do sistema, considerando também o **escopo de atuação** de cada perfil.
 
 ### Perfis
@@ -8,23 +8,8 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | **Coordenador** | Gestão pedagógica, acompanhamento dos professores, revisão de planejamentos e gestão dos processos sob sua responsabilidade. |
 | **Professor** | Criação e manutenção dos próprios planejamentos, avaliações e atividades pedagógicas vinculadas às suas turmas e disciplinas. |
 
-# 2. Convenções
-| Símbolo | Significado |
-|---|---|
-| ✓ | Permissão concedida |
-| — | Sem permissão |
-| A DEFINIR | Permissão ainda não determinada pelo projeto |
-| SISTEMA | Operação executada automaticamente pelo sistema |
-
-### Escopos
-| Escopo | Significado |
-|---|---|
-| **Próprio** | Recursos criados ou pertencentes ao próprio usuário |
-| **Sob gestão** | Recursos relacionados a professores, turmas ou atividades administradas pelo Coordenador |
-| **Institucional** | Recursos referentes à instituição como um todo |
-
-# 3. Matriz de permissões
-## 3.1 Autenticação
+# Matriz de permissões
+## Autenticação
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF03 | **POST** | `/auth/login` | Autenticar usuário e gerar tokens (Access/Refresh) | Não | Público |
@@ -33,24 +18,25 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF03 | **POST** | `/auth/logout` | Invalidar a sessão e revogar os tokens ativos | Sim | Administrador, Coordenador, Professor |
 | RF07 | **POST** | `/auth/forgot-password` | Gerar credencial temporária/link de recuperação | Não | Público |
 | RF07 | **PATCH** | `/auth/change-password` | Redefinir senha de um usuário já logado no sistema | Sim | Administrador, Coordenador, Professor |
-### 3.1.1 Autorização e Controle de Acesso
+
+### Autorização e Controle de Acesso
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF10 | **Todos aplicáveis** | `Todos os endpoints protegidos` | Validar permissão antes de executar operações sobre recursos protegidos | Sim | Administrador, Coordenador, Professor, conforme a permissão e o contexto |
 
-### 3.1.2 Contextos de Trabalho
+### Contextos de Trabalho
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF11 | **GET** | `/contexts` | Listar os contextos disponíveis para o usuário autenticado | Sim | Administrador, Coordenador, Professor |
 | RF11 | **PATCH** | `/contexts/active` | Selecionar ou alterar o contexto de trabalho ativo | Sim | Administrador, Coordenador, Professor |
 
-## 3.2 Planos Individuais e Controle de Limites
+## Planos Individuais e Controle de Limites
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF13 | **GET** | `/contexts` | Consultar o plano individual vigente | Sim | Administrador, Coordenador, Professor — somente o próprio plano |
 | RF13 | **GET** | `/contexts` | Consultar utilização e limites do plano | Sim | Administrador, Coordenador, Professor — somente o próprio consumo |
 
-## 3.3 Usuários
+## Usuários
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF01, RF06 | **POST** | `/users` | Criar nova conta no escopo Institucional | Sim | Administrador |
@@ -61,7 +47,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF05 | **PATCH** | `/users/{id}/status` | Alterar status de acesso | Sim | Administrador |
 | RF08 | **DELETE** | `/users/{id}` | Excluir ou anonimizar o registro do usuário | Sim | Administrador |
 
-## 3.4 Instituição
+## Instituição
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF14 | **POST** | `/institutions` | Criar nova instituição matriz ou filial (enviando `parent_id`) | Sim | Administrador |
@@ -73,7 +59,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF15 | **PATCH** | `/institutions/{id}/status` | Ativar ou inativar uma matriz/filial operacionalmente | Sim | Administrador |
 | RF15 | **DELETE** | `/institutions/{id}` | Remover instituição | Sim | Administrador |
 
-## 3.5 Sistema de ensino
+## Sistema de ensino
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF16 | **POST** | `/institutions/{id}/integrations` | Associar novo sistema e salvar credenciais/API Keys | Sim | Administrador |
@@ -83,7 +69,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF18 | **PATCH** | `/institutions/{id}/integrations/{int_id}/status` | Pausar ou retomar a integração com o sistema externo | Sim | Administrador, Coordenador |
 | RF18 | **DELETE** | `/institutions/{id}/integrations/{int_id}` | Desconectar e remover a integração definitivamente | Sim | Administrador |
 
-## 3.6 Estrutura acadêmica
+## Estrutura acadêmica
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | **POST** | `/grades` | Criar nova Série | Sim | Administrador, Coordenador |
@@ -95,7 +81,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | | **PUT** | `/subjects/{id}` | Editar detalhes da disciplina | Sim | Administrador, Coordenador |
 | | **DELETE** | `/subjects/{id}` | Inativar Disciplina | Sim | Administrador |
 
-### 3.6.1 Diretrizes Pedagógicas
+### Diretrizes Pedagógicas
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF17 | **POST** | `/pedagogical-guidelines` | Cadastrar nova diretriz pedagógica | Sim | Administrador, Coordenador |
@@ -104,7 +90,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF17 | **PUT** | `/pedagogical-guidelines/{id}` | Editar informações da diretriz pedagógica | Sim | Administrador, Coordenador |
 | RF17 | **DELETE** | `/pedagogical-guidelines/{id}` | Inativar diretriz pedagógica | Sim | Administrador |
 
-## 3.7 Planejamento de aulas
+## Planejamento de aulas
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | **POST** | `/lesson-plans` | Criar plano de aula. O payload define a `base_type` (ex: `NONE` para BNCC, Anglo e outros) | Sim | Professor |
@@ -115,7 +101,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | | **PATCH** | `/lesson-plans/{id}/status` | Alterar o fluxo do plano (Submeter para revisão, Aprovar, Solicitar Ajuste ou Arquivar/Inativar) | Sim | Administrador, Coordenador |
 | | **DELETE** | `/lesson-plans/{id}` | Excluir plano de aula. **Regra:** Apenas permitido se o estado for estritamente "Rascunho". Não há exclusão definitiva, apenas arquivamento/inativação | Sim | Professor |
 
-## 3.8 Inteligência artificial
+## Inteligência artificial
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | | :--- | :--- | :--- | :--- | :--- |
 | | **POST** | `/ai/completions` | Gera o conteúdo. O Payload define o tipo (ex: `strategy` ou `content`) e envia o contexto. Retorna o texto gerado e um `suggestion_id` temporário. | Sim | Administrador, Coordenador, Professor |
@@ -124,13 +110,13 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 ### Regra
 A IA não altera registros automaticamente. A aplicação de qualquer sugestão exige **ação explícita do usuário**.
 
-## 3.6 Estratégias pedagógicas
+## Estratégias pedagógicas
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
 |---|---|---|---|---|---|---|
 | RF28 | Estratégia de ensino | Criar | Institucional | ✓ | A DEFINIR | A DEFINIR |
 | RF29 | Estratégia de ensino | Associar ao plano | Próprio | A DEFINIR | A DEFINIR | A DEFINIR |
 
-## 3.7 Avaliações
+## Avaliações
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
 |---|---|---|---|---|---|---|
 | RF30 | Avaliação | Criar | Próprio | — | A DEFINIR | ✓ |
@@ -144,7 +130,7 @@ A IA não altera registros automaticamente. A aplicação de qualquer sugestão 
 ### Regra de negócio
 A Coordenação é responsável por decidir se uma avaliação criada pelo Professor pode ser disponibilizada.
 
-## 3.8 Cronograma
+## Cronograma
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
 |---|---|---|---|---|---|---|
 | RF35 | Cronograma | Criar | Institucional | ✓ | ✓ | ✓ |
@@ -152,7 +138,7 @@ A Coordenação é responsável por decidir se uma avaliação criada pelo Profe
 | RF37 | Cronograma | Visualizar por turma | Sob gestão | ✓ | ✓ | ✓ |
 | RF38 | Cronograma | Visualizar por disciplina | Sob gestão | ✓ | ✓ | ✓ |
 
-## 3.9 Reposição de aulas
+## Reposição de aulas
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
 |---|---|---|---|---|---|---|
 | RF39 | Frequência docente | Registrar falta | Institucional | ✓ | ✓ | A DEFINIR |
@@ -173,7 +159,7 @@ Coordenador
 Gerencia / aprova
 ```
 
-## 3.10 Chatbot
+## Chatbot
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
 |---|---|---|---|---|---|---|
 | RF44 | Chatbot | Acessar | Próprio | ✓ | ✓ | ✓ |
@@ -181,7 +167,7 @@ Gerencia / aprova
 | RF46 | Chatbot | Auxiliar criação de planejamento | Próprio | — | — | ✓ |
 | RF47 | Chatbot | Sugerir atividade pedagógica | Próprio | ✓ | ✓ | ✓ |
 
-## 3.11 Relatórios
+## Relatórios
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
 |---|---|---|---|---|---|---|
 | RF48 | Relatório de planejamento | Gerar | Institucional | ✓ | ✓ | ✓* |
@@ -197,7 +183,7 @@ Coordenador   → Dados sob sua gestão
 Professor     → Próprios dados
 ```
 
-## 3.12 Registro e acompanhamento de planejamentos
+## Registro e acompanhamento de planejamentos
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
 |---|---|---|---|---|---|---|
 | RF56 | Planejamento | Registrar | Próprio | — | — | ✓ |
@@ -212,8 +198,8 @@ Professor     → Próprios dados
 | RF65 | IA | Realizar diagnóstico durante edição | Próprio | — | — | ✓ |
 | RF66 | Planejamento | Reenviar após ajuste | Próprio | — | — | ✓ |
 
-# 4. Regras gerais de autorização
-## 4.1 Princípio de menor privilégio
+# Regras gerais de autorização
+## Princípio de menor privilégio
 Cada perfil deve possuir somente as permissões necessárias para desempenhar sua função.
 ```text
 Administrador
@@ -233,21 +219,21 @@ Professor
     → próprias avaliações
 ```
 
-## 4.2 Planejamento
+## Planejamento
 O Administrador possui acesso administrativo, mas não edita o conteúdo pedagógico dos planejamentos dos professores.
 O Coordenador atua como responsável pela revisão e acompanhamento.
 O Professor é responsável pela criação, manutenção e correção dos próprios planejamentos.
 
-## 4.3 IA
+## IA
 Os três perfis podem utilizar recursos de IA.
 A IA funciona como mecanismo de **sugestão**, não como mecanismo de alteração automática dos dados.
 
-## 4.4 Avaliações
+## Avaliações
 O Professor pode criar e preparar avaliações.
 A Coordenação é responsável pela decisão de publicação.
 A disponibilização ocorre somente após aprovação.
 
-# 5. Permissões ainda pendentes
+# Permissões ainda pendentes
 Os seguintes pontos permanecem `A DEFINIR`:
 - Permissão do Coordenador para cadastrar e editar turmas, disciplinas e séries.
 - Permissão do Professor e Coordenador para cadastrar estratégias de ensino.
