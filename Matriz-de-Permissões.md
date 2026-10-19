@@ -13,11 +13,11 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF03 | **POST** | `/auth/login` | Autenticar usuário e gerar tokens (Access/Refresh) | Não | Público |
-| RF02 | **POST** | `/auth/sing-up` | criar nova conta individual | Não | Público |
+| RF02, RF03 | **POST** | `/auth/sing-up` | criar nova conta individual | Não | Público |
 | RF03 | **POST** | `/auth/refresh` | Renovar o token de acesso expirado | Sim | Administrador, Coordenador, Professor |
-| RF03 | **POST** | `/auth/logout` | Invalidar a sessão e revogar os tokens ativos | Sim | Administrador, Coordenador, Professor |
-| RF07 | **POST** | `/auth/forgot-password` | Gerar credencial temporária/link de recuperação | Não | Público |
-| RF07 | **PATCH** | `/auth/change-password` | Redefinir senha de um usuário já logado no sistema | Sim | Administrador, Coordenador, Professor |
+|  | **POST** | `/auth/logout` | Invalidar a sessão e revogar os tokens ativos | Sim | Administrador, Coordenador, Professor |
+| RF07, RF03 | **POST** | `/auth/forgot-password` | Gerar credencial temporária/link de recuperação | Não | Público |
+| RF07, RF03 | **PATCH** | `/auth/change-password` | Redefinir senha de um usuário já logado no sistema | Sim | Administrador, Coordenador, Professor |
 
 ## Planos Individuais e Controle de Limites
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
