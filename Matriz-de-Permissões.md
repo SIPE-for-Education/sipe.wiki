@@ -116,13 +116,10 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | | **DELETE** | `/lesson-plans/{id}` | Excluir plano de aula. **Regra:** Apenas permitido se o estado for estritamente "Rascunho". Não há exclusão definitiva, apenas arquivamento/inativação | Sim | Professor |
 
 ## 3.8 Inteligência artificial
-| RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
-|---|---|---|---|---|---|---|
-| RF23 | IA | Sugerir conteúdo | Próprio contexto | ✓ | ✓ | ✓ |
-| RF24 | IA | Sugerir estratégia | Próprio contexto | ✓ | ✓ | ✓ |
-| RF25 | IA | Aceitar sugestão | Próprio contexto | ✓ | ✓ | ✓ |
-| RF26 | IA | Rejeitar sugestão | Próprio contexto | ✓ | ✓ | ✓ |
-| RF27 | IA | Adaptar sugestão pelo histórico | Próprio contexto | ✓ | ✓ | ✓ |
+| RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
+| | :--- | :--- | :--- | :--- | :--- |
+| | **POST** | `/ai/completions` | Gera o conteúdo. O Payload define o tipo (ex: `strategy` ou `content`) e envia o contexto. Retorna o texto gerado e um `suggestion_id` temporário. | Sim | Administrador, Coordenador, Professor |
+| | **GET** | `/ai/history` | Recupera o histórico de planejamentos que foram aceitos pelo professor para análise. | Sim | Administrador, Coordenador, Professor |
 
 ### Regra
 A IA não altera registros automaticamente. A aplicação de qualquer sugestão exige **ação explícita do usuário**.
