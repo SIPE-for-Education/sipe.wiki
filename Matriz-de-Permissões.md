@@ -19,17 +19,6 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF07 | **POST** | `/auth/forgot-password` | Gerar credencial temporária/link de recuperação | Não | Público |
 | RF07 | **PATCH** | `/auth/change-password` | Redefinir senha de um usuário já logado no sistema | Sim | Administrador, Coordenador, Professor |
 
-### Autorização e Controle de Acesso
-| RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| RF10 | **Todos aplicáveis** | `Todos os endpoints protegidos` | Validar permissão antes de executar operações sobre recursos protegidos | Sim | Administrador, Coordenador, Professor, conforme a permissão e o contexto |
-
-### Contextos de Trabalho
-| RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| RF11 | **GET** | `/contexts` | Listar os contextos disponíveis para o usuário autenticado | Sim | Administrador, Coordenador, Professor |
-| RF11 | **PATCH** | `/contexts/active` | Selecionar ou alterar o contexto de trabalho ativo | Sim | Administrador, Coordenador, Professor |
-
 ## Planos Individuais e Controle de Limites
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -53,7 +42,8 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF14 | **POST** | `/institutions` | Criar nova instituição matriz ou filial (enviando `parent_id`) | Sim | Administrador |
 | RF14 | **GET** | `/institutions` | Listar instituições e filiais | Sim | Administrador, Coordenador |
 | RF14 | **GET** | `/institutions/{id}` | Visualizar detalhes de uma instituição ou filial específica | Sim | Administrador, Coordenador, Professor |
-| RF14 | **GET** | `/institutions/{id}/branches` | Listar apenas as filiais vinculadas a uma matriz específica | Sim | Administrador, Coordenador |
+| RF14 | **GET** | `/institutions/{id}/branches` | Listar os contextos disponíveis para o usuário autenticado | Sim | Administrador, Coordenador, Professor |
+|  | **GET** | `/institutions/{id}/branches/int_id` | Selecionar ou alterar o contexto de trabalho ativo | Sim | Administrador, Coordenador, Professor |
 | RF15 | **PUT** | `/institutions/{id}` | Atualizar dados completos da instituição | Sim | Administrador |
 | RF15 | **PATCH** | `/institutions/{id}` | Atualizar dados parcialmente | Sim | Administrador |
 | RF15 | **PATCH** | `/institutions/{id}/status` | Ativar ou inativar uma matriz/filial operacionalmente | Sim | Administrador |
