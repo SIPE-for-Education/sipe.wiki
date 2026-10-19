@@ -27,36 +27,46 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 ## 3.1 Autenticação
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | **POST** | `/auth/login` | Autenticar usuário e gerar tokens (Access/Refresh) | Não | Público |
-| | **POST** | `/auth/refresh` | Renovar o token de acesso expirado | Sim | Administrador, Coordenador, Professor |
-| | **POST** | `/auth/logout` | Invalidar a sessão e revogar os tokens ativos | Sim | Administrador, Coordenador, Professor |
-| | **POST** | `/auth/forgot-password` | Gerar credencial temporária/link de recuperação | Não | Público |
-| | **PATCH** | `/auth/change-password` | Redefinir senha de um usuário já logado no sistema | Sim | Administrador, Coordenador, Professor |
+| RF03 | **POST** | `/auth/login` | Autenticar usuário e gerar tokens (Access/Refresh) | Não | Público |
+| RF02 | **POST** | `/auth/sing-up` | criar nova conta individual | Não | Público |
+| RF03 | **POST** | `/auth/refresh` | Renovar o token de acesso expirado | Sim | Administrador, Coordenador, Professor |
+| RF03 | **POST** | `/auth/logout` | Invalidar a sessão e revogar os tokens ativos | Sim | Administrador, Coordenador, Professor |
+| RF07 | **POST** | `/auth/forgot-password` | Gerar credencial temporária/link de recuperação | Não | Público |
+| RF07 | **PATCH** | `/auth/change-password` | Redefinir senha de um usuário já logado no sistema | Sim | Administrador, Coordenador, Professor |
+### 3.1.1 Autorização e Controle de Acesso
+| RF10 | **Todos aplicáveis** | `Todos os endpoints protegidos` | Validar permissão antes de executar operações sobre recursos protegidos | Sim | Administrador, Coordenador, Professor, conforme a permissão e o contexto |
+### 3.1.2 Contextos de Trabalho
+| RF11 | **GET** | `/contexts` | Listar os contextos disponíveis para o usuário autenticado | Sim | Administrador, Coordenador, Professor |
+| RF11 | **PATCH** | `/contexts/active` | Selecionar ou alterar o contexto de trabalho ativo | Sim | Administrador, Coordenador, Professor |
 
-## 3.2 Usuários
+## 3.2 Planos Individuais e Controle de Limites
+| RF13 | **GET** | `/contexts` | Consultar o plano individual vigente | Sim | Administrador, Coordenador, Professor — somente o próprio plano |
+| RF13 | **GET** | `/contexts` | Consultar utilização e limites do plano | Sim | Administrador, Coordenador, Professor — somente o próprio consumo |
+
+## 3.3 Usuários
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | **POST** | `/users` | Criar nova conta no escopo Institucional | Sim | Administrador |
+| RF01, RF06 | **POST** | `/users` | Criar nova conta no escopo Institucional | Sim | Administrador |
 | | **GET** | `/users` | Listar usuários da instituição | Sim | Administrador, Coordenador |
 | | **GET** | `/users/{id}` | Visualizar dados cadastrais de um usuário específico | Sim | Próprio, Administrador |
-| | **PUT** | `/users/{id}` | Atualizar dados cadastrais completos | Sim | Próprio, Administrador |
-| | **PATCH** | `/users/{id}` | Atualizar dados cadastrais parcialmente | Sim | Próprio, Administrador |
-| | **PATCH** | `/users/{id}/status` | Alterar status de acesso | Sim | Administrador |
-| | **DELETE** | `/users/{id}` | Excluir ou anonimizar o registro do usuário | Sim | Administrador |
+| RF05 | **PUT** | `/users/{id}` | Atualizar dados cadastrais completos | Sim | Próprio, Administrador |
+| RF05 | **PATCH** | `/users/{id}` | Atualizar dados cadastrais parcialmente | Sim | Próprio, Administrador |
+| RF05 | **PATCH** | `/users/{id}/status` | Alterar status de acesso | Sim | Administrador |
+| RF08 | **DELETE** | `/users/{id}` | Excluir ou anonimizar o registro do usuário | Sim | Administrador |
 
-## 3.3 Instituição
+## 3.4 Instituição
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | **POST** | `/institutions` | Criar nova instituição matriz ou filial (enviando `parent_id`) | Sim | Administrador |
-| | **GET** | `/institutions` | Listar instituições e filiais | Sim | Administrador, Coordenador |
-| | **GET** | `/institutions/{id}` | Visualizar detalhes de uma instituição ou filial específica | Sim | Administrador, Coordenador, Professor |
-| | **GET** | `/institutions/{id}/branches` | Listar apenas as filiais vinculadas a uma matriz específica | Sim | Administrador, Coordenador |
-| | **PUT** | `/institutions/{id}` | Atualizar dados completos da instituição | Sim | Administrador |
-| | **PATCH** | `/institutions/{id}` | Atualizar dados parcialmente | Sim | Administrador |
-| | **PATCH** | `/institutions/{id}/status` | Ativar ou inativar uma matriz/filial operacionalmente | Sim | Administrador |
-| | **DELETE** | `/institutions/{id}` | Remover instituição | Sim | Administrador |
+| RF09 | **POST** | `/institutions` | Criar nova instituição matriz ou filial (enviando `parent_id`) | Sim | Administrador |
+| RF09 | **GET** | `/institutions` | Listar instituições e filiais | Sim | Administrador, Coordenador |
+| RF09 | **GET** | `/institutions/{id}` | Visualizar detalhes de uma instituição ou filial específica | Sim | Administrador, Coordenador, Professor |
+| RF09 | **GET** | `/institutions/{id}/branches` | Listar apenas as filiais vinculadas a uma matriz específica | Sim | Administrador, Coordenador |
+| RF09 | **PUT** | `/institutions/{id}` | Atualizar dados completos da instituição | Sim | Administrador |
+| RF09 | **PATCH** | `/institutions/{id}` | Atualizar dados parcialmente | Sim | Administrador |
+| RF09 | **PATCH** | `/institutions/{id}/status` | Ativar ou inativar uma matriz/filial operacionalmente | Sim | Administrador |
+| RF09 | **DELETE** | `/institutions/{id}` | Remover instituição | Sim | Administrador |
 
-## 3.4 Sistema de ensino
+## 3.5 Sistema de ensino
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | **POST** | `/institutions/{id}/integrations` | Associar novo sistema e salvar credenciais/API Keys | Sim | Administrador |
@@ -67,7 +77,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | | **POST** | `/institutions/{id}/integrations/{int_id}/sync` | Forçar sincronização manual de alunos/notas com o sistema externo | Sim | Administrador, Coordenador |
 | | **DELETE** | `/institutions/{id}/integrations/{int_id}` | Desconectar e remover a integração definitivamente | Sim | Administrador |
 
-## 3.5 Estrutura acadêmica
+## 3.6 Estrutura acadêmica
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | **POST** | `/grades` | Criar nova Série | Sim | Administrador, Coordenador |
@@ -79,18 +89,18 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | | **PUT** | `/subjects/{id}` | Editar detalhes da disciplina | Sim | Administrador, Coordenador |
 | | **DELETE** | `/subjects/{id}` | Inativar Disciplina | Sim | Administrador |
 
-## 3.4 Planejamento de aulas
+## 3.7 Planejamento de aulas
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | **POST** | `/lesson-plans` | Criar plano de aula. O payload define a `base_type` (ex: `NONE` para BNCC, Anglo e outros) | Sim | Professor |
 | | **GET** | `/lesson-plans` | Listar planos de aula (Filtros: turma, disciplina, estado, professor) | Sim | Administrador, Coordenador, Professor |
-| | **GET** | `/lesson-plans/{id}` | Visualizar os detalhes completos do plano de aula | Sim | Administrador, Coordenador, Professor |
+| RF12 | **GET** | `/lesson-plans/{id}` | Visualizar os detalhes completos do plano de aula | Sim | Administrador, Coordenador, Professor |
 | | **PUT** | `/lesson-plans/{id}` | Editar o plano. **Regra:** Bloqueado se o estado for "Aprovado" ou "Arquivado" | Sim | Professor |
 | | **POST** | `/lesson-plans/{id}/duplicate` | Duplicar um plano de aula existente para reaproveitamento noutra turma | Sim | Professor |
 | | **PATCH** | `/lesson-plans/{id}/status` | Alterar o fluxo do plano (Submeter para revisão, Aprovar, Solicitar Ajuste ou Arquivar/Inativar) | Sim | Administrador, Coordenador |
 | | **DELETE** | `/lesson-plans/{id}` | Excluir plano de aula. **Regra:** Apenas permitido se o estado for estritamente "Rascunho". Não há exclusão definitiva, apenas arquivamento/inativação | Sim | Professor |
 
-## 3.5 Inteligência artificial
+## 3.8 Inteligência artificial
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
 |---|---|---|---|---|---|---|
 | RF23 | IA | Sugerir conteúdo | Próprio contexto | ✓ | ✓ | ✓ |
