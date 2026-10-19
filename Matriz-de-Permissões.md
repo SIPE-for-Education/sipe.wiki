@@ -84,10 +84,11 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | **POST** | `/lesson-plans` | Criar plano de aula. O payload define a `base_type` (ex: `NONE` para BNCC, Anglo e outros) | Sim | Professor |
-| | **GET** | `/lesson-plans` | Listar planos de aula (Filtros: turma, disciplina, estado, professor) | Sim | Administrador, Coordenador, Professor |
-| RF12 | **GET** | `/lesson-plans/{id}` | Visualizar os detalhes completos do plano de aula | Sim | Administrador, Coordenador, Professor |
+| RF12 | **GET** | `/lesson-plans` | Listar planos de aula (Filtros: turma, disciplina, estado, professor). **Regra:** Administradores e coordenadores podem visualizar apenas planos enviados para aprovação ou aprovados | Sim | Administrador, Coordenador, Professor |
+| RF12 | **GET** | `/lesson-plans/{id}` | Visualizar os detalhes completos do plano de aula. **Regra:** Administradores e coordenadores podem visualizar apenas planos enviados para aprovação ou aprovados | Sim | Administrador, Coordenador, Professor |
 | | **PUT** | `/lesson-plans/{id}` | Editar o plano. **Regra:** Bloqueado se o estado for "Aprovado" ou "Arquivado" | Sim | Professor |
 | | **POST** | `/lesson-plans/{id}/duplicate` | Duplicar um plano de aula existente para reaproveitamento noutra turma | Sim | Professor |
+| RF12 | **POST** | `/lesson-plans/{id}/comment` | Comentar em um plano de aula que foi enviado pelo professor | Sim | Administrador, Coordenador |
 | | **PATCH** | `/lesson-plans/{id}/status` | Alterar o fluxo do plano (Submeter para revisão, Aprovar, Solicitar Ajuste ou Arquivar/Inativar) | Sim | Administrador, Coordenador |
 | | **DELETE** | `/lesson-plans/{id}` | Excluir plano de aula. **Regra:** Apenas permitido se o estado for estritamente "Rascunho". Não há exclusão definitiva, apenas arquivamento/inativação | Sim | Professor |
 
