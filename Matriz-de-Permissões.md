@@ -29,7 +29,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF01, RF06 | **POST** | `/users` | Criar nova conta no escopo Institucional | Sim | Administrador |
 | RF09 | **GET** | `/users` | Gerenciar usuários da instituição | Sim | Administrador, Coordenador |
-| RF01 | **GET** | `/users/{id}` | Visualizar dados cadastrais de um usuário específico | Sim | Próprio, Administrador |
+|  | **GET** | `/users/{id}` | Visualizar dados cadastrais de um usuário específico | Sim | Próprio, Administrador |
 | RF05 | **PUT** | `/users/{id}` | Atualizar dados cadastrais completos | Sim | Próprio, Administrador |
 | RF05 | **PATCH** | `/users/{id}` | Atualizar dados cadastrais parcialmente | Sim | Próprio, Administrador |
 | RF05 | **PATCH** | `/users/{id}/status` | Alterar status de acesso | Sim | Administrador |
