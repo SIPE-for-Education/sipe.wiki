@@ -102,9 +102,9 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 
 ## Inteligência artificial
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
-| | :--- | :--- | :--- | :--- | :--- |
-| | **POST** | `/ai/completions` | Gera o conteúdo. O Payload define o tipo (ex: `strategy` ou `content`) e envia o contexto. Retorna o texto gerado e um `suggestion_id` temporário. | Sim | Administrador, Coordenador, Professor |
-| | **GET** | `/ai/history` | Recupera o histórico de planejamentos que foram aceitos pelo professor para análise. | Sim | Administrador, Coordenador, Professor |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| RF | **POST** | `/ai/completions` | Gera o conteúdo. O Payload define o tipo (ex: `strategy` ou `content`) e envia o contexto. Retorna o texto gerado e um `suggestion_id` temporário. | Sim | Administrador, Coordenador, Professor |
+| RF | **GET** | `/ai/history` | Recupera o histórico de planejamentos que foram aceitos pelo professor para análise. | Sim | Administrador, Coordenador, Professor |
 
 ### Regra
 A IA não altera registros automaticamente. A aplicação de qualquer sugestão exige **ação explícita do usuário**.
