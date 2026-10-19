@@ -22,8 +22,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 ## Planos Individuais e Controle de Limites
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| RF13 | **GET** | `/contexts` | Consultar o plano individual vigente | Sim | Administrador, Coordenador, Professor — somente o próprio plano |
-| RF13 | **GET** | `/contexts` | Consultar utilização e limites do plano | Sim | Administrador, Coordenador, Professor — somente o próprio consumo |
+| RF13 | **GET** | `/contexts/{id}` | Consultar utilização e limites do plano | Sim | Administrador, Coordenador, Professor — somente o próprio consumo |
 
 ## Usuários
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
