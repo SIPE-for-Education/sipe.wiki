@@ -116,18 +116,21 @@ A IA não altera registros automaticamente. A aplicação de qualquer sugestão 
 | RF29 | Estratégia de ensino | Associar ao plano | Próprio | A DEFINIR | A DEFINIR | A DEFINIR |
 
 ## Avaliações
-| RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
-|---|---|---|---|---|---|---|
-| RF30 | Avaliação | Criar | Próprio | — | A DEFINIR | ✓ |
-| RF31 | Avaliação | Editar | Próprio | — | A DEFINIR | ✓ |
-| RF32 | Avaliação | Excluir | Próprio | A DEFINIR | A DEFINIR | A DEFINIR |
-| RF33 | Avaliação | Sugerir questões com IA | Próprio | — | — | ✓ |
-| RF34 | Avaliação ↔ Cronograma | Associar | Próprio / Sob gestão | — | ✓ | ✓ |
-| — | Avaliação | Aprovar publicação | Sob gestão | — | ✓ | — |
-| — | Avaliação | Publicar após aprovação | Próprio | — | — | ✓ |
+| RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| RF | **POST** | `/assessments` | Criar nova avaliação em estado de `DRAFT` (Rascunho) | Sim | Professor |
+| RF | **GET** | `/assessments` | Listar avaliações (Filtros por turma, disciplina e status) | Sim | Coordenador, Professor |
+| RF | **GET** | `/assessments/{id}` | Visualizar detalhes e conteúdo da avaliação | Sim | Coordenador, Professor |
+| RF | **PUT** | `/assessments/{id}` | Editar conteúdo. Bloqueado se o status for Aprovado ou Publicado | Sim | Professor |
+| RF | **DELETE** | `/assessments/{id}` | Excluir avaliação. Permitido apenas para o autor se o status for Rascunho | Sim | Professor |
+| RF | **PATCH** | `/assessments/{id}/status` | Gerenciar ciclo de vida (Submeter, Aprovar, Solicitar ajuste, Publicar, Arquivar) | Sim | Coordenador, Professor |
+| RF | **POST** | `/assessments/{id}/schedule` | Associar a avaliação a uma data específica no cronograma da turma | Sim | Coordenador, Professor |
+| RF | **POST** | `/assessments/{id}/questions/ai-suggest` | Solicitar geração de questões via IA com base no escopo e plano de aula | Sim | Professor |
 
 ### Regra de negócio
-A Coordenação é responsável por decidir se uma avaliação criada pelo Professor pode ser disponibilizada.
+- A Coordenação é responsável por decidir se uma avaliação criada pelo Professor pode ser disponibilizada.
+- Coordenador pode apenas APROVAR e ARQUIVAR
+- Professor pode apenas SUBMETER e PUBLICAR
 
 ## Cronograma
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
