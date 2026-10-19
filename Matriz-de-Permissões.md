@@ -43,9 +43,9 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF14 | **POST** | `/institutions` | Criar nova instituição matriz ou filial (enviando `parent_id`) | Sim | Administrador |
-| RF11, RF14 | **GET** | `/institutions` | Listar instituições e filiais vinculadas | Sim | Administrador, Coordenador, Professor |
-| RF11, RF14 | **GET** | `/institutions/{id}` | Visualizar detalhes de uma instituição ou filial específica | Sim | Administrador, Coordenador, Professor |
-| RF11, RF14 | **GET** | `/institutions/{id}/branches` | Listar os contextos disponíveis para o usuário autenticado | Sim | Administrador, Coordenador, Professor |
+| RF11 | **GET** | `/institutions` | Listar instituições e filiais vinculadas | Sim | Administrador, Coordenador, Professor |
+| RF11 | **GET** | `/institutions/{id}` | Visualizar detalhes de uma instituição ou filial específica | Sim | Administrador, Coordenador, Professor |
+| RF11 | **GET** | `/institutions/{id}/branches` | Listar os contextos disponíveis para o usuário autenticado | Sim | Administrador, Coordenador, Professor |
 | RF11 | **GET** | `/institutions/{id}/branches/int_id` | Selecionar ou alterar o contexto de trabalho ativo | Sim | Administrador, Coordenador, Professor |
 | RF15 | **PUT** | `/institutions/{id}` | Atualizar dados completos da instituição | Sim | Administrador |
 | RF15 | **PATCH** | `/institutions/{id}` | Atualizar dados parcialmente | Sim | Administrador |
