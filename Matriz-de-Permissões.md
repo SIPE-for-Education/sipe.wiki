@@ -33,6 +33,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF05 | **PUT** | `/users/{id}` | Atualizar dados cadastrais completos | Sim | Próprio, Administrador |
 | RF05 | **PATCH** | `/users/{id}` | Atualizar dados cadastrais parcialmente | Sim | Próprio, Administrador |
 | RF05 | **PATCH** | `/users/{id}/status` | Alterar status de acesso | Sim | Administrador |
+| RF05, RF06 | **PATCH** | `/users/{id}/email-binding` | Alteração de e-mails profissionais por vínculos institucionais. **Regra:** Professor apenas solicita vinculo, enquanto administrador vincula | Sim | Administrador |
 | RF08 | **DELETE** | `/users/{id}` | Excluir ou anonimizar o registro do usuário | Sim | Administrador |
 
 ## Instituição
