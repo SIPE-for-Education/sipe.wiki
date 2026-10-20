@@ -137,12 +137,6 @@ Os seguintes pontos permanecem `A DEFINIR`:
 ### Regra
 - A IA não altera registros automaticamente. A aplicação de qualquer sugestão exige **ação explícita do usuário**.
 
-## Estratégias pedagógicas
-| RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
-|---|---|---|---|---|---|---|
-| RF28 | Estratégia de ensino | Criar | Institucional | ✓ | A DEFINIR | A DEFINIR |
-| RF29 | Estratégia de ensino | Associar ao plano | Próprio | A DEFINIR | A DEFINIR | A DEFINIR |
-
 ## Avaliações
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
