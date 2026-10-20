@@ -134,23 +134,18 @@ A IA não altera registros automaticamente. A aplicação de qualquer sugestão 
 - Professor pode apenas SUBMETER e PUBLICAR
 
 ## Cronograma
-| RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
-|---|---|---|---|---|---|---|
-| RF35 | Cronograma | Criar | Institucional | ✓ | ✓ | ✓ |
-| RF36 | Cronograma | Associar conteúdo | Sob gestão / Próprio | ✓ | ✓ | ✓ |
-| RF37 | Cronograma | Visualizar por turma | Sob gestão | ✓ | ✓ | ✓ |
-| RF38 | Cronograma | Visualizar por disciplina | Sob gestão | ✓ | ✓ | ✓ |
-
-## Reposição de aulas
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| |  **POST** | `/teacher-attendance/absences` | Registrar falta docente no âmbito institucional | Sim | Administrador, Coordenador |
-| |  **POST** | `/exceptional-events` | Registrar evento excepcional (ex: feriado municipal, suspensão de aulas) | Sim | Administrador, Coordenador, Professor |
-| |  **POST** | `/class-replacements` | Solicitar e sugerir data para reposição de aula | Sim | Administrador, Coordenador, Professor |
-| |  **GET** | `/class-replacements` | Listar solicitações de reposição com filtros por estado, turma e docente | Sim | Administrador, Coordenador, Professor |
-| |  **GET** | `/class-replacements/{id}` | Visualizar detalhes de uma solicitação de reposição específica | Sim | Administrador, Coordenador, Professor |
-| |  **PATCH** | `/class-replacements/{id}/status` | Aprovar, rejeitar ou solicitar ajustes na reposição | Sim | Coordenador, Administrador |
-
+| RF | **GET** | `/schedules/classes/{class_id}` | Visualizar cronograma e eventos por turma | Sim | Administrador, Coordenador, Professor |
+| RF | **GET** | `/schedules/subjects/{subject_id}` | Visualizar cronograma e eventos por disciplina | Sim | Administrador, Coordenador, Professor |
+| RF | **GET** | `/schedule/class-replacements` | Listar solicitações de reposição com filtros por estado, turma e docente | Sim | Administrador, Coordenador, Professor |
+| RF | **GET** | `/schedule/class-replacements/{id}` | Visualizar detalhes de uma solicitação de reposição específica | Sim | Administrador, Coordenador, Professor |
+| RF | **POST** | `/schedules` | Criar evento no cronograma (Aulas, Feriados ou Eventos Excepcionais) | Sim | Administrador, Coordenador, Professor |
+| RF | **POST** | `/schedule/replacements` | Solicitar e sugerir data para reposição de aula | Sim | Administrador, Coordenador, Professor |
+| RF | **POST** | `/schedule/absences` | Registrar falta docente no âmbito institucional | Sim | Administrador, Coordenador |
+| RF | **POST** | `/schedule/exceptional-events` | Registrar evento excepcional (ex: feriado municipal, suspensão de aulas) | Sim | Administrador, Coordenador, Professor |
+| RF | **PATCH** | `/schedule/class-replacements/{id}/status` | Aprovar, rejeitar ou solicitar ajustes na reposição | Sim | Coordenador, Administrador |
+| RF | **PATCH** | `/schedules/replacements/{id}/status` | Aprovar ou rejeitar a data de reposição sugerida | Sim | Coordenador, Administrador |
 
 ### Regra de negócio
 - Professor solicita/registra reposição enquanto Coordenador/Administrador gerencia/aprova
