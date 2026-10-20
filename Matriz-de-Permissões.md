@@ -127,6 +127,8 @@ Os seguintes pontos permanecem `A DEFINIR`:
 - Administradores e coordenadores podem visualizar apenas planos enviados para aprovação ou aprovados
 - A alteração do plano será bloqueado após APROVADO ou ARQUIVADO
 - Apenas planos em RASCUNHO podem ser excluídos. Em outros casos o sistema implementará um soft delete
+- Todo planejamento deve conter data e horário de entrega, disciplina e turma
+- Todo planejamento deve conter uma seção para realizar um diagnóstico e revisar o planejamento antes da entrega ao coordenador
 
 ## Inteligência artificial
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
@@ -183,18 +185,3 @@ Os seguintes pontos permanecem `A DEFINIR`:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF | **GET** | `/dashboards/management-overview` | Consolida em um único payload relatórios com os dados de métricas consolidadas de planejamentos (Aprovados, Pendentes, Rascunhos), progresso pedagógico com cumprimento de ementa, KPIs de desempenho, seus históricos de relatórios gerados e links para download | Sim | Administrador, Coordenador, Professor |
 | RF | **POST** | `/reports/plannings` | Gerar relatório detalhado e exportação (PDF/CSV) de planejamentos | Sim | Administrador, Coordenador, Professor |
-
-## Registro e acompanhamento de planejamentos
-| RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
-|---|---|---|---|---|---|---|
-| RF56 | Planejamento | Registrar | Próprio | — | — | ✓ |
-| RF57 | Planejamento | Registrar data de entrega | Próprio | — | — | ✓ |
-| RF58 | Planejamento | Registrar horário de entrega | Próprio | — | — | ✓ |
-| RF59 | Planejamento | Registrar disciplina | Próprio | — | — | ✓ |
-| RF60 | Planejamento | Registrar turma | Próprio | — | — | ✓ |
-| RF61 | Planejamento | Visualizar planejamento | Escopo permitido | A DEFINIR | ✓ | ✓ |
-| RF62 | Planejamento | Visualizar status | Escopo permitido | A DEFINIR | ✓ | ✓ |
-| RF63 | Planejamento | Inserir comentário/apontamento | Sob gestão | — | ✓ | — |
-| RF64 | Planejamento | Notificar ajuste necessário | Automático | SISTEMA | SISTEMA | SISTEMA |
-| RF65 | IA | Realizar diagnóstico durante edição | Próprio | — | — | ✓ |
-| RF66 | Planejamento | Reenviar após ajuste | Próprio | — | — | ✓ |
