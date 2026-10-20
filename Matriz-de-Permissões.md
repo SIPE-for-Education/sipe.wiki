@@ -90,6 +90,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF12 | **GET** | `/lesson-plans` | Listar planos de aula (Filtros: turma, disciplina, estado, professor).  | Sim | Administrador, Coordenador, Professor |
 | RF12 | **GET** | `/lesson-plans/{id}` | Visualizar os detalhes completos do plano de aula | Sim | Administrador, Coordenador, Professor |
 | | **PUT** | `/lesson-plans/{id}` | Editar o plano | Sim | Professor |
+| |  **PUT** | `/lesson-plans/{plan_id}/replacement` | Atualizar e vincular o conteúdo do planeamento à aula de reposição aprovada | Sim | Coordenador, Professor |
 | | **POST** | `/lesson-plans/{id}/duplicate` | Duplicar um plano de aula existente para reaproveitamento noutra turma | Sim | Professor |
 | RF12 | **POST** | `/lesson-plans/{id}/comment` | Comentar em um plano de aula que foi enviado pelo professor | Sim | Administrador, Coordenador |
 | | **PATCH** | `/lesson-plans/{id}/status` | Alterar o fluxo do plano (Submeter para revisão, Aprovar, Solicitar Ajuste ou Arquivar/Inativar) | Sim | Administrador, Coordenador |
@@ -141,25 +142,18 @@ A IA não altera registros automaticamente. A aplicação de qualquer sugestão 
 | RF38 | Cronograma | Visualizar por disciplina | Sob gestão | ✓ | ✓ | ✓ |
 
 ## Reposição de aulas
-| RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
-|---|---|---|---|---|---|---|
-| RF39 | Frequência docente | Registrar falta | Institucional | ✓ | ✓ | A DEFINIR |
-| RF40 | Frequência docente | Registrar atraso | Institucional | ✓ | ✓ | A DEFINIR |
-| RF41 | Evento excepcional | Registrar | Próprio / Sob gestão | ✓ | ✓ | ✓ |
-| RF42 | Reposição | Sugerir data | Próprio / Sob gestão | ✓ | ✓ | ✓ |
-| RF43 | Planejamento | Atualizar após reposição | Próprio | — | ✓ | ✓ |
+| RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| |  **POST** | `/teacher-attendance/absences` | Registrar falta docente no âmbito institucional | Sim | Administrador, Coordenador |
+| |  **POST** | `/exceptional-events` | Registrar evento excepcional (ex: feriado municipal, suspensão de aulas) | Sim | Administrador, Coordenador, Professor |
+| |  **POST** | `/class-replacements` | Solicitar e sugerir data para reposição de aula | Sim | Administrador, Coordenador, Professor |
+| |  **GET** | `/class-replacements` | Listar solicitações de reposição com filtros por estado, turma e docente | Sim | Administrador, Coordenador, Professor |
+| |  **GET** | `/class-replacements/{id}` | Visualizar detalhes de uma solicitação de reposição específica | Sim | Administrador, Coordenador, Professor |
+| |  **PATCH** | `/class-replacements/{id}/status` | Aprovar, rejeitar ou solicitar ajustes na reposição | Sim | Coordenador, Administrador |
+
 
 ### Regra de negócio
-O fluxo de reposição segue:
-```text
-Professor
-   ↓
-Solicita / registra
-   ↓
-Coordenador
-   ↓
-Gerencia / aprova
-```
+- Professor solicita/registra reposição enquanto Coordenador/Administrador gerencia/aprova
 
 ## Chatbot
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
