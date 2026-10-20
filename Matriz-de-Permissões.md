@@ -164,13 +164,13 @@ A IA não altera registros automaticamente. A aplicação de qualquer sugestão 
 | RF47 | Chatbot | Sugerir atividade pedagógica | Próprio | ✓ | ✓ | ✓ |
 
 ## Relatórios
-| RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
-|---|---|---|---|---|---|---|
-| RF48 | Relatório de planejamento | Gerar | Institucional | ✓ | ✓ | ✓* |
-| RF49 | Relatório de progresso | Gerar | Institucional | ✓ | ✓ | ✓* |
-| RF50 | Indicador de desempenho | Gerar | Institucional | ✓ | ✓ | ✓* |
+| RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| RF | **GET** | `/dashboards/management-overview` | Consolida em um único payload relatórios com os dados de métricas consolidadas de planejamentos (Aprovados, Pendentes, Rascunhos), progresso pedagógico com cumprimento de ementa, KPIs de desempenho, seus históricos de relatórios gerados e links para download | Sim | Administrador, Coordenador, Professor |
+| RF | **POST** | `/reports/plannings` | Gerar relatório detalhado e exportação (PDF/CSV) de planejamentos | Sim | Administrador, Coordenador, Professor |
 
-\* O Professor acessa exclusivamente dados relativos ao seu próprio escopo.
+### Regra de negócio
+- O Professor acessa exclusivamente dados relativos ao seu próprio escopo.
 
 ### Escopo
 ```text
