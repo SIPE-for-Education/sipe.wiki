@@ -1,12 +1,39 @@
 ## Objetivo
 Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os recursos do sistema, considerando também o **escopo de atuação** de cada perfil.
 
-### Perfis
-| Perfil | Responsabilidade |
-|---|---|
-| **Administrador** | Administração institucional, configuração do sistema e gestão de recursos administrativos. |
-| **Coordenador** | Gestão pedagógica, acompanhamento dos professores, revisão de planejamentos e gestão dos processos sob sua responsabilidade. |
-| **Professor** | Criação e manutenção dos próprios planejamentos, avaliações e atividades pedagógicas vinculadas às suas turmas e disciplinas. |
+Será adotado a **Princípio de menor privilégio** Cada perfil deve possuir somente as permissões necessárias para desempenhar sua função.
+```text
+Administrador
+    → administração institucional
+    → configuração
+    → gestão administrativa
+
+Coordenador
+    → gestão pedagógica
+    → revisão
+    → aprovação
+    → acompanhamento
+
+Professor
+    → produção pedagógica
+    → próprios planejamentos
+    → próprias avaliações
+```
+
+# Permissões ainda pendentes
+Os seguintes pontos permanecem `A DEFINIR`:
+- Permissão do Coordenador para cadastrar e editar turmas, disciplinas e séries.
+- Permissão do Professor e Coordenador para cadastrar estratégias de ensino.
+- Permissão de exclusão de avaliações.
+- Permissões administrativas do Administrador sobre avaliações pedagógicas.
+- Permissões para duplicação de planejamentos.
+- Permissões do Coordenador e Administrador para associar conteúdos, objetivos e materiais.
+- Permissões do Professor para registrar faltas, atrasos e eventos excepcionais.
+- Permissões sobre atualização do planejamento após reposição.
+- Permissões de configuração de notificações pelo Professor.
+- Participação do Coordenador na criação e gestão de contas.
+- Permissões administrativas relacionadas ao histórico detalhado.
+- Escopo exato de integração com sistemas externos.
 
 # Matriz de permissões
 ## Autenticação
@@ -15,7 +42,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF03, RF10, RF13 | **POST** | `/auth/login` | Autenticar usuário e gerar tokens (Access/Refresh) | Não | Público |
 | RF02, RF03, RF10, RF13 | **POST** | `/auth/sing-up` | criar nova conta individual | Não | Público |
 | RF03, RF10, RF13 | **POST** | `/auth/refresh` | Renovar o token de acesso expirado | Sim | Administrador, Coordenador, Professor |
-|  | **POST** | `/auth/logout` | Invalidar a sessão e revogar os tokens ativos | Sim | Administrador, Coordenador, Professor |
+| RF | **POST** | `/auth/logout` | Invalidar a sessão e revogar os tokens ativos | Sim | Administrador, Coordenador, Professor |
 | RF07, RF03 | **POST** | `/auth/forgot-password` | Gerar credencial temporária/link de recuperação | Não | Público |
 | RF07, RF03 | **PATCH** | `/auth/change-password` | Redefinir senha de um usuário já logado no sistema | Sim | Administrador, Coordenador, Professor |
 
@@ -29,7 +56,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF01, RF04, RF06 | **POST** | `/users` | Criar nova conta no escopo Institucional | Sim | Administrador |
 | RF09 | **GET** | `/users` | Gerenciar usuários da instituição | Sim | Administrador, Coordenador |
-|  | **GET** | `/users/{id}` | Visualizar dados cadastrais de um usuário específico | Sim | Próprio, Administrador |
+| RF | **GET** | `/users/{id}` | Visualizar dados cadastrais de um usuário específico | Sim | Próprio, Administrador |
 | RF05 | **PUT** | `/users/{id}` | Atualizar dados cadastrais completos | Sim | Próprio, Administrador |
 | RF05 | **PATCH** | `/users/{id}` | Atualizar dados cadastrais parcialmente | Sim | Próprio, Administrador |
 | RF05 | **PATCH** | `/users/{id}/status` | Alterar status de acesso | Sim | Administrador |
@@ -58,43 +85,43 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF16 | **POST** | `/institutions/{id}/integrations` | Associar novo sistema e salvar credenciais/API Keys | Sim | Administrador |
 | RF18 | **GET** | `/institutions/{id}/integrations` | Listar integrações ativas e seus respectivos status de conexão | Sim | Administrador, Coordenador |
 | RF18 | **GET** | `/institutions/{id}/integrations/{int_id}` | Detalhes técnicos da integração | Sim | Administrador, Coordenador |
-| | **PUT** | `/institutions/{id}/integrations/{int_id}` | Atualizar credenciais de acesso ou URLs de Webhook do parceiro | Sim | Administrador |
+| RF | **PUT** | `/institutions/{id}/integrations/{int_id}` | Atualizar credenciais de acesso ou URLs de Webhook do parceiro | Sim | Administrador |
 | RF18 | **PATCH** | `/institutions/{id}/integrations/{int_id}/status` | Pausar ou retomar a integração com o sistema externo | Sim | Administrador, Coordenador |
 | RF18 | **DELETE** | `/institutions/{id}/integrations/{int_id}` | Desconectar e remover a integração definitivamente | Sim | Administrador |
 
 ## Estrutura acadêmica
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | **POST** | `/grades` | Criar nova Série | Sim | Administrador, Coordenador |
-| | **GET** | `/grades` | Listar todas as séries cadastradas | Sim | Administrador, Coordenador, Professor |
-| | **PUT** | `/grades/{id}` | Editar informações gerais da Série | Sim | Administrador, Coordenador |
-| | **DELETE** | `/grades/{id}` | Inativar Série | Sim | Administrador |
-| | **POST** | `/subjects` | Criar nova Disciplina | Sim | Administrador, Coordenador |
-| | **GET** | `/subjects` | Listar catálogo de disciplinas da instituição | Sim | Administrador, Coordenador, Professor |
-| | **PUT** | `/subjects/{id}` | Editar detalhes da disciplina | Sim | Administrador, Coordenador |
-| | **DELETE** | `/subjects/{id}` | Inativar Disciplina | Sim | Administrador |
+| RF | **POST** | `/grades` | Criar nova Série | Sim | Administrador, Coordenador |
+| RF | **GET** | `/grades` | Listar todas as séries cadastradas | Sim | Administrador, Coordenador, Professor |
+| RF | **PUT** | `/grades/{id}` | Editar informações gerais da Série | Sim | Administrador, Coordenador |
+| RF | **DELETE** | `/grades/{id}` | Inativar Série | Sim | Administrador |
+| RF | **POST** | `/subjects` | Criar nova Disciplina | Sim | Administrador, Coordenador |
+| RF | **GET** | `/subjects` | Listar catálogo de disciplinas da instituição | Sim | Administrador, Coordenador, Professor |
+| RF | **PUT** | `/subjects/{id}` | Editar detalhes da disciplina | Sim | Administrador, Coordenador |
+| RF | **DELETE** | `/subjects/{id}` | Inativar Disciplina | Sim | Administrador |
 
 ### Diretrizes Pedagógicas
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF17 | **POST** | `/pedagogical-guidelines` | Cadastrar nova diretriz pedagógica | Sim | Administrador, Coordenador |
-|  | **GET** | `/pedagogical-guidelines` | Listar diretrizes pedagógicas cadastradas | Sim | Administrador, Coordenador, Professor |
-|  | **GET** | `/pedagogical-guidelines/{id}` | Visualizar uma diretriz pedagógica específica | Sim | Administrador, Coordenador, Professor |
-|  | **PUT** | `/pedagogical-guidelines/{id}` | Editar informações da diretriz pedagógica | Sim | Administrador, Coordenador |
-|  | **DELETE** | `/pedagogical-guidelines/{id}` | Inativar diretriz pedagógica | Sim | Administrador |
+| RF | **GET** | `/pedagogical-guidelines` | Listar diretrizes pedagógicas cadastradas | Sim | Administrador, Coordenador, Professor |
+| RF | **GET** | `/pedagogical-guidelines/{id}` | Visualizar uma diretriz pedagógica específica | Sim | Administrador, Coordenador, Professor |
+| RF | **PUT** | `/pedagogical-guidelines/{id}` | Editar informações da diretriz pedagógica | Sim | Administrador, Coordenador |
+| RF | **DELETE** | `/pedagogical-guidelines/{id}` | Inativar diretriz pedagógica | Sim | Administrador |
 
 ## Planejamento de aulas
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | **POST** | `/lesson-plans` | Criar plano de aula. O payload define a `base_type` (ex: `NONE` para BNCC, Anglo e outros) | Sim | Professor |
+| RF | **POST** | `/lesson-plans` | Criar plano de aula. O payload define a `base_type` (ex: `NONE` para BNCC, Anglo e outros) | Sim | Professor |
 | RF12 | **GET** | `/lesson-plans` | Listar planos de aula (Filtros: turma, disciplina, estado, professor).  | Sim | Administrador, Coordenador, Professor |
 | RF12 | **GET** | `/lesson-plans/{id}` | Visualizar os detalhes completos do plano de aula | Sim | Administrador, Coordenador, Professor |
-| | **PUT** | `/lesson-plans/{id}` | Editar o plano | Sim | Professor |
-| |  **PUT** | `/lesson-plans/{plan_id}/replacement` | Atualizar e vincular o conteúdo do planeamento à aula de reposição aprovada | Sim | Coordenador, Professor |
-| | **POST** | `/lesson-plans/{id}/duplicate` | Duplicar um plano de aula existente para reaproveitamento noutra turma | Sim | Professor |
+| RF | **PUT** | `/lesson-plans/{id}` | Editar o plano | Sim | Professor |
+| RF |  **PUT** | `/lesson-plans/{plan_id}/replacement` | Atualizar e vincular o conteúdo do planeamento à aula de reposição aprovada | Sim | Coordenador, Professor |
+| RF | **POST** | `/lesson-plans/{id}/duplicate` | Duplicar um plano de aula existente para reaproveitamento noutra turma | Sim | Professor |
 | RF12 | **POST** | `/lesson-plans/{id}/comment` | Comentar em um plano de aula que foi enviado pelo professor | Sim | Administrador, Coordenador |
-| | **PATCH** | `/lesson-plans/{id}/status` | Alterar o fluxo do plano (Submeter para revisão, Aprovar, Solicitar Ajuste ou Arquivar/Inativar) | Sim | Administrador, Coordenador |
-| | **DELETE** | `/lesson-plans/{id}` | Excluir plano de aula | Sim | Professor |
+| RF | **PATCH** | `/lesson-plans/{id}/status` | Alterar o fluxo do plano (Submeter para revisão, Aprovar, Solicitar Ajuste ou Arquivar/Inativar) | Sim | Administrador, Coordenador |
+| RF | **DELETE** | `/lesson-plans/{id}` | Excluir plano de aula | Sim | Professor |
 
 ### Regras
 - Administradores e coordenadores podem visualizar apenas planos enviados para aprovação ou aprovados
@@ -108,7 +135,7 @@ Definir quais **ações funcionais** cada perfil do SIPE pode executar sobre os 
 | RF | **GET** | `/ai/history` | Recupera o histórico de planejamentos que foram aceitos pelo professor para análise. | Sim | Administrador, Coordenador, Professor |
 
 ### Regra
-A IA não altera registros automaticamente. A aplicação de qualquer sugestão exige **ação explícita do usuário**.
+- A IA não altera registros automaticamente. A aplicação de qualquer sugestão exige **ação explícita do usuário**.
 
 ## Estratégias pedagógicas
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
@@ -129,8 +156,7 @@ A IA não altera registros automaticamente. A aplicação de qualquer sugestão 
 | RF | **POST** | `/assessments/{id}/questions/ai-suggest` | Solicitar geração de questões via IA com base no escopo e plano de aula | Sim | Professor |
 
 ### Regra de negócio
-- A Coordenação é responsável por decidir se uma avaliação criada pelo Professor pode ser disponibilizada.
-- Coordenador pode apenas APROVAR e ARQUIVAR
+- Coordenador pode apenas retornar como REPROVADO, APROVADO, REVISAR e ARQUIVADO
 - Professor pode apenas SUBMETER e PUBLICAR
 
 ## Cronograma
@@ -147,9 +173,6 @@ A IA não altera registros automaticamente. A aplicação de qualquer sugestão 
 | RF | **PATCH** | `/schedule/class-replacements/{id}/status` | Aprovar, rejeitar ou solicitar ajustes na reposição | Sim | Coordenador, Administrador |
 | RF | **PATCH** | `/schedules/replacements/{id}/status` | Aprovar ou rejeitar a data de reposição sugerida | Sim | Coordenador, Administrador |
 
-### Regra de negócio
-- Professor solicita/registra reposição enquanto Coordenador/Administrador gerencia/aprova
-
 ## Chatbot
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
 |---|---|---|---|---|---|---|
@@ -163,16 +186,6 @@ A IA não altera registros automaticamente. A aplicação de qualquer sugestão 
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF | **GET** | `/dashboards/management-overview` | Consolida em um único payload relatórios com os dados de métricas consolidadas de planejamentos (Aprovados, Pendentes, Rascunhos), progresso pedagógico com cumprimento de ementa, KPIs de desempenho, seus históricos de relatórios gerados e links para download | Sim | Administrador, Coordenador, Professor |
 | RF | **POST** | `/reports/plannings` | Gerar relatório detalhado e exportação (PDF/CSV) de planejamentos | Sim | Administrador, Coordenador, Professor |
-
-### Regra de negócio
-- O Professor acessa exclusivamente dados relativos ao seu próprio escopo.
-
-### Escopo
-```text
-Administrador       → Instituição
-Coordenador   → Dados sob sua gestão
-Professor     → Próprios dados
-```
 
 ## Registro e acompanhamento de planejamentos
 | RF | Recurso | Ação | Escopo | Administrador | Coordenador | Professor |
@@ -188,55 +201,3 @@ Professor     → Próprios dados
 | RF64 | Planejamento | Notificar ajuste necessário | Automático | SISTEMA | SISTEMA | SISTEMA |
 | RF65 | IA | Realizar diagnóstico durante edição | Próprio | — | — | ✓ |
 | RF66 | Planejamento | Reenviar após ajuste | Próprio | — | — | ✓ |
-
-# Regras gerais de autorização
-## Princípio de menor privilégio
-Cada perfil deve possuir somente as permissões necessárias para desempenhar sua função.
-```text
-Administrador
-    → administração institucional
-    → configuração
-    → gestão administrativa
-
-Coordenador
-    → gestão pedagógica
-    → revisão
-    → aprovação
-    → acompanhamento
-
-Professor
-    → produção pedagógica
-    → próprios planejamentos
-    → próprias avaliações
-```
-
-## Planejamento
-O Administrador possui acesso administrativo, mas não edita o conteúdo pedagógico dos planejamentos dos professores.
-O Coordenador atua como responsável pela revisão e acompanhamento.
-O Professor é responsável pela criação, manutenção e correção dos próprios planejamentos.
-
-## IA
-Os três perfis podem utilizar recursos de IA.
-A IA funciona como mecanismo de **sugestão**, não como mecanismo de alteração automática dos dados.
-
-## Avaliações
-O Professor pode criar e preparar avaliações.
-A Coordenação é responsável pela decisão de publicação.
-A disponibilização ocorre somente após aprovação.
-
-# Permissões ainda pendentes
-Os seguintes pontos permanecem `A DEFINIR`:
-- Permissão do Coordenador para cadastrar e editar turmas, disciplinas e séries.
-- Permissão do Professor e Coordenador para cadastrar estratégias de ensino.
-- Permissão de exclusão de avaliações.
-- Permissões administrativas do Administrador sobre avaliações pedagógicas.
-- Permissões para duplicação de planejamentos.
-- Permissões do Coordenador e Administrador para associar conteúdos, objetivos e materiais.
-- Permissões do Professor para registrar faltas, atrasos e eventos excepcionais.
-- Permissões sobre atualização do planejamento após reposição.
-- Permissões de configuração de notificações pelo Professor.
-- Participação do Coordenador na criação e gestão de contas.
-- Permissões administrativas relacionadas ao histórico detalhado.
-- Escopo exato de integração com sistemas externos.
-
-Essas permissões devem permanecer como `A DEFINIR` até que sejam formalmente decididas.
