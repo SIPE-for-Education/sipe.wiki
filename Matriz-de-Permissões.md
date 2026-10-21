@@ -172,13 +172,13 @@ Os seguintes pontos permanecem `A DEFINIR`:
 ## Chatbot
 | RF | Método | Endpoint | Recurso / Ação no SIPE | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| RF | **POST** | `/chatbot/sessions` | Iniciar novo chat (define escopo: Geral, BNCC, Anglo ou Avaliações) | Sim | Administrador, Coordenador, Professor |
-| RF | **GET** | `/chatbot/sessions` | Listar histórico de conversas do usuário logado | Sim | Administrador, Coordenador, Professor |
-| RF | **GET** | `/chatbot/sessions/{id}/messages` | Obter histórico de mensagens de uma sessão de estudo/planejamento | Sim | Administrador, Coordenador, Professor |
-| RF | **POST** | `/chatbot/sessions/{id}/messages` | Enviar mensagem e receber resposta via Streaming (SSE) com RAG do SIPE | Sim | Administrador, Coordenador, Professor |
-| RF | **POST** | `/chatbot/sessions/{id}/actions/draft-plan` | Transformar sugestão do chat em Rascunho no módulo `/lesson-plans` | Sim | Professor |
-| RF | **POST** | `/chatbot/sessions/{id}/actions/suggest-pcd` | Gerar adaptações pedagógicas/PCD com base no perfil da Turma | Sim | Coordenador, Professor |
-| RF | **DELETE** | `/chatbot/sessions/{id}` | Encerrar e arquivar sessão de chat | Sim | Administrador, Coordenador, Professor |
+| RF56 | **POST** | `/chatbot/sessions` | Iniciar novo chat (define escopo: Geral, BNCC, Anglo ou Avaliações) | Sim | Administrador, Coordenador, Professor |
+| RF56 | **GET** | `/chatbot/sessions` | Listar histórico de conversas do usuário logado | Sim | Administrador, Coordenador, Professor |
+| RF56 | **GET** | `/chatbot/sessions/{id}/messages` | Obter histórico de mensagens de uma sessão de estudo/planejamento | Sim | Administrador, Coordenador, Professor |
+| RF56, RF57, RF58, RF59 | **POST** | `/chatbot/sessions/{id}/messages` | Enviar mensagem e receber resposta via Streaming (SSE) com RAG do SIPE | Sim | Administrador, Coordenador, Professor |
+| RF56, RF58 | **POST** | `/chatbot/sessions/{id}/actions/draft-plan` | Transformar sugestão do chat em Rascunho no módulo `/lesson-plans` | Sim | Professor |
+| RF56, RF58 | **POST** | `/chatbot/sessions/{id}/actions/suggest-pcd` | Gerar adaptações pedagógicas/PCD com base no perfil da Turma | Sim | Coordenador, Professor |
+| RF56 | **DELETE** | `/chatbot/sessions/{id}` | Encerrar e arquivar sessão de chat | Sim | Administrador, Coordenador, Professor |
 
 ## Relatórios
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
