@@ -158,11 +158,11 @@ Os seguintes pontos permanecem `A DEFINIR`:
 ## Cronograma
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| RF | **GET** | `/schedules/classes/{class_id}` | Visualizar cronograma e eventos por turma | Sim | Administrador, Coordenador, Professor |
-| RF | **GET** | `/schedules/subjects/{subject_id}` | Visualizar cronograma e eventos por disciplina | Sim | Administrador, Coordenador, Professor |
+| RF54 | **GET** | `/schedules/classes/{class_id}` | Visualizar cronograma e eventos por turma | Sim | Administrador, Coordenador, Professor |
+| RF55 | **GET** | `/schedules/subjects/{subject_id}` | Visualizar cronograma e eventos por disciplina | Sim | Administrador, Coordenador, Professor |
 | RF | **GET** | `/schedule/class-replacements` | Listar solicitações de reposição com filtros por estado, turma e docente | Sim | Administrador, Coordenador, Professor |
 | RF | **GET** | `/schedule/class-replacements/{id}` | Visualizar detalhes de uma solicitação de reposição específica | Sim | Administrador, Coordenador, Professor |
-| RF | **POST** | `/schedules` | Criar evento no cronograma (Aulas, Feriados ou Eventos Excepcionais) | Sim | Administrador, Coordenador, Professor |
+| RF52, RF53 | **POST** | `/schedules` | Criar evento no cronograma (Aulas, Feriados ou Eventos Excepcionais) | Sim | Administrador, Coordenador, Professor |
 | RF | **POST** | `/schedule/replacements` | Solicitar e sugerir data para reposição de aula | Sim | Administrador, Coordenador, Professor |
 | RF | **POST** | `/schedule/absences` | Registrar falta docente no âmbito institucional | Sim | Administrador, Coordenador |
 | RF | **POST** | `/schedule/exceptional-events` | Registrar evento excepcional (ex: feriado municipal, suspensão de aulas) | Sim | Administrador, Coordenador, Professor |
