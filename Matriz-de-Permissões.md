@@ -69,11 +69,11 @@ Os seguintes pontos permanecem `A DEFINIR`:
 ## Instituição
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| RF14 | **POST** | `/institutions` | Criar nova instituição matriz ou filial (enviando `parent_id`) | Sim | Administrador |
 | RF11 | **GET** | `/institutions` | Listar instituições e filiais vinculadas | Sim | Administrador, Coordenador, Professor |
 | RF11 | **GET** | `/institutions/{id}` | Visualizar detalhes de uma instituição ou filial específica | Sim | Administrador, Coordenador, Professor |
 | RF11 | **GET** | `/institutions/{id}/branches` | Listar os contextos disponíveis para o usuário autenticado | Sim | Administrador, Coordenador, Professor |
 | RF11 | **GET** | `/institutions/{id}/branches/int_id` | Selecionar ou alterar o contexto de trabalho ativo | Sim | Administrador, Coordenador, Professor |
+| RF14 | **POST** | `/institutions` | Criar nova instituição matriz ou filial (enviando `parent_id`) | Sim | Administrador |
 | RF15 | **PUT** | `/institutions/{id}` | Atualizar dados completos da instituição | Sim | Administrador |
 | RF15 | **PATCH** | `/institutions/{id}` | Atualizar dados parcialmente | Sim | Administrador |
 | RF15 | **PATCH** | `/institutions/{id}/status` | Ativar ou inativar uma matriz/filial operacionalmente | Sim | Administrador |
@@ -82,9 +82,9 @@ Os seguintes pontos permanecem `A DEFINIR`:
 ## Sistema de ensino
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| RF16 | **POST** | `/institutions/{id}/integrations` | Associar novo sistema e salvar credenciais/API Keys | Sim | Administrador |
 | RF18 | **GET** | `/institutions/{id}/integrations` | Listar integrações ativas e seus respectivos status de conexão | Sim | Administrador, Coordenador |
 | RF18 | **GET** | `/institutions/{id}/integrations/{int_id}` | Detalhes técnicos da integração | Sim | Administrador, Coordenador |
+| RF16 | **POST** | `/institutions/{id}/integrations` | Associar novo sistema e salvar credenciais/API Keys | Sim | Administrador |
 | RF | **PUT** | `/institutions/{id}/integrations/{int_id}` | Atualizar credenciais de acesso ou URLs de Webhook do parceiro | Sim | Administrador |
 | RF18 | **PATCH** | `/institutions/{id}/integrations/{int_id}/status` | Pausar ou retomar a integração com o sistema externo | Sim | Administrador, Coordenador |
 | RF18 | **DELETE** | `/institutions/{id}/integrations/{int_id}` | Desconectar e remover a integração definitivamente | Sim | Administrador |
@@ -92,34 +92,34 @@ Os seguintes pontos permanecem `A DEFINIR`:
 ## Estrutura acadêmica
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| RF | **POST** | `/grades` | Criar nova Série | Sim | Administrador, Coordenador |
 | RF | **GET** | `/grades` | Listar todas as séries cadastradas | Sim | Administrador, Coordenador, Professor |
-| RF | **PUT** | `/grades/{id}` | Editar informações gerais da Série | Sim | Administrador, Coordenador |
-| RF | **DELETE** | `/grades/{id}` | Inativar Série | Sim | Administrador |
-| RF | **POST** | `/subjects` | Criar nova Disciplina | Sim | Administrador, Coordenador |
 | RF | **GET** | `/subjects` | Listar catálogo de disciplinas da instituição | Sim | Administrador, Coordenador, Professor |
+| RF | **POST** | `/grades` | Criar nova Série | Sim | Administrador, Coordenador |
+| RF | **POST** | `/subjects` | Criar nova Disciplina | Sim | Administrador, Coordenador |
+| RF | **PUT** | `/grades/{id}` | Editar informações gerais da Série | Sim | Administrador, Coordenador |
 | RF | **PUT** | `/subjects/{id}` | Editar detalhes da disciplina | Sim | Administrador, Coordenador |
+| RF | **DELETE** | `/grades/{id}` | Inativar Série | Sim | Administrador |
 | RF | **DELETE** | `/subjects/{id}` | Inativar Disciplina | Sim | Administrador |
 
 ### Diretrizes Pedagógicas
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| RF17 | **POST** | `/pedagogical-guidelines` | Cadastrar nova diretriz pedagógica | Sim | Administrador, Coordenador |
 | RF | **GET** | `/pedagogical-guidelines` | Listar diretrizes pedagógicas cadastradas | Sim | Administrador, Coordenador, Professor |
 | RF | **GET** | `/pedagogical-guidelines/{id}` | Visualizar uma diretriz pedagógica específica | Sim | Administrador, Coordenador, Professor |
+| RF17 | **POST** | `/pedagogical-guidelines` | Cadastrar nova diretriz pedagógica | Sim | Administrador, Coordenador |
 | RF | **PUT** | `/pedagogical-guidelines/{id}` | Editar informações da diretriz pedagógica | Sim | Administrador, Coordenador |
 | RF | **DELETE** | `/pedagogical-guidelines/{id}` | Inativar diretriz pedagógica | Sim | Administrador |
 
 ## Planejamento de aulas
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| RF | **POST** | `/lesson-plans` | Criar plano de aula. O payload define a `base_type` (ex: `NONE` para BNCC, Anglo e outros) | Sim | Professor |
 | RF12 | **GET** | `/lesson-plans` | Listar planos de aula (Filtros: turma, disciplina, estado, professor).  | Sim | Administrador, Coordenador, Professor |
 | RF12 | **GET** | `/lesson-plans/{id}` | Visualizar os detalhes completos do plano de aula | Sim | Administrador, Coordenador, Professor |
-| RF | **PUT** | `/lesson-plans/{id}` | Editar o plano | Sim | Professor |
-| RF |  **PUT** | `/lesson-plans/{plan_id}/replacement` | Atualizar e vincular o conteúdo do planeamento à aula de reposição aprovada | Sim | Coordenador, Professor |
+| RF | **POST** | `/lesson-plans` | Criar plano de aula. O payload define a `base_type` (ex: `NONE` para BNCC, Anglo e outros) | Sim | Professor |
 | RF | **POST** | `/lesson-plans/{id}/duplicate` | Duplicar um plano de aula existente para reaproveitamento noutra turma | Sim | Professor |
 | RF12 | **POST** | `/lesson-plans/{id}/comment` | Comentar em um plano de aula que foi enviado pelo professor | Sim | Administrador, Coordenador |
+| RF | **PUT** | `/lesson-plans/{id}` | Editar o plano | Sim | Professor |
+| RF |  **PUT** | `/lesson-plans/{plan_id}/replacement` | Atualizar e vincular o conteúdo do planeamento à aula de reposição aprovada | Sim | Coordenador, Professor |
 | RF | **PATCH** | `/lesson-plans/{id}/status` | Alterar o fluxo do plano (Submeter para revisão, Aprovar, Solicitar Ajuste ou Arquivar/Inativar) | Sim | Administrador, Coordenador |
 | RF | **DELETE** | `/lesson-plans/{id}` | Excluir plano de aula | Sim | Professor |
 
@@ -133,8 +133,8 @@ Os seguintes pontos permanecem `A DEFINIR`:
 ## Inteligência artificial
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| RF | **POST** | `/ai/completions` | Gera o conteúdo. O Payload define o tipo (ex: `strategy` ou `content`) e envia o contexto. Retorna o texto gerado e um `suggestion_id` temporário. | Sim | Administrador, Coordenador, Professor |
 | RF | **GET** | `/ai/history` | Recupera o histórico de planejamentos que foram aceitos pelo professor para análise. | Sim | Administrador, Coordenador, Professor |
+| RF | **POST** | `/ai/completions` | Gera o conteúdo. O Payload define o tipo (ex: `strategy` ou `content`) e envia o contexto. Retorna o texto gerado e um `suggestion_id` temporário. | Sim | Administrador, Coordenador, Professor |
 
 ### Regra
 - A IA não altera registros automaticamente. A aplicação de qualquer sugestão exige **ação explícita do usuário**.
@@ -142,14 +142,14 @@ Os seguintes pontos permanecem `A DEFINIR`:
 ## Avaliações
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| RF47 | **POST** | `/assessments` | Criar nova avaliação em estado de `DRAFT` (Rascunho) | Sim | Professor |
 | RF | **GET** | `/assessments` | Listar avaliações (Filtros por turma, disciplina e status) | Sim | Coordenador, Professor |
 | RF | **GET** | `/assessments/{id}` | Visualizar detalhes e conteúdo da avaliação | Sim | Coordenador, Professor |
-| RF48 | **PUT** | `/assessments/{id}` | Editar conteúdo. Bloqueado se o status for Aprovado ou Publicado | Sim | Professor |
-| RF49 | **DELETE** | `/assessments/{id}` | Excluir avaliação. Permitido apenas para o autor se o status for Rascunho | Sim | Professor |
-| RF48 | **PATCH** | `/assessments/{id}/status` | Gerenciar ciclo de vida (Submeter, Aprovar, Solicitar ajuste, Publicar, Arquivar) | Sim | Coordenador, Professor |
+| RF47 | **POST** | `/assessments` | Criar nova avaliação em estado de `DRAFT` (Rascunho) | Sim | Professor |
 | RF51, RF53 | **POST** | `/assessments/{id}/schedule` | Associar a avaliação a uma data específica no cronograma da turma | Sim | Coordenador, Professor |
 | RF50 | **POST** | `/assessments/{id}/questions/ai-suggest` | Solicitar geração de questões via IA com base no escopo e plano de aula | Sim | Professor |
+| RF48 | **PUT** | `/assessments/{id}` | Editar conteúdo. Bloqueado se o status for Aprovado ou Publicado | Sim | Professor |
+| RF48 | **PATCH** | `/assessments/{id}/status` | Gerenciar ciclo de vida (Submeter, Aprovar, Solicitar ajuste, Publicar, Arquivar) | Sim | Coordenador, Professor |
+| RF49 | **DELETE** | `/assessments/{id}` | Excluir avaliação. Permitido apenas para o autor se o status for Rascunho | Sim | Professor |
 
 ### Regra de negócio
 - Coordenador pode apenas retornar como REPROVADO, APROVADO, REVISAR e ARQUIVADO
@@ -172,9 +172,9 @@ Os seguintes pontos permanecem `A DEFINIR`:
 ## Chatbot
 | RF | Método | Endpoint | Recurso / Ação no SIPE | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| RF56 | **POST** | `/chatbot/sessions` | Iniciar novo chat (define escopo: Geral, BNCC, Anglo ou Avaliações) | Sim | Administrador, Coordenador, Professor |
 | RF56 | **GET** | `/chatbot/sessions` | Listar histórico de conversas do usuário logado | Sim | Administrador, Coordenador, Professor |
 | RF56 | **GET** | `/chatbot/sessions/{id}/messages` | Obter histórico de mensagens de uma sessão de estudo/planejamento | Sim | Administrador, Coordenador, Professor |
+| RF56 | **POST** | `/chatbot/sessions` | Iniciar novo chat (define escopo: Geral, BNCC, Anglo ou Avaliações) | Sim | Administrador, Coordenador, Professor |
 | RF56, RF57, RF58, RF59 | **POST** | `/chatbot/sessions/{id}/messages` | Enviar mensagem e receber resposta via Streaming (SSE) com RAG do SIPE | Sim | Administrador, Coordenador, Professor |
 | RF56, RF58 | **POST** | `/chatbot/sessions/{id}/actions/draft-plan` | Transformar sugestão do chat em Rascunho no módulo `/lesson-plans` | Sim | Professor |
 | RF56, RF58 | **POST** | `/chatbot/sessions/{id}/actions/suggest-pcd` | Gerar adaptações pedagógicas/PCD com base no perfil da Turma | Sim | Coordenador, Professor |
