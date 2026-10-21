@@ -142,14 +142,14 @@ Os seguintes pontos permanecem `A DEFINIR`:
 ## Avaliações
 | RF | Método | Endpoint | Função / Recurso | Requer Autorização? | Papéis Autorizados |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| RF | **POST** | `/assessments` | Criar nova avaliação em estado de `DRAFT` (Rascunho) | Sim | Professor |
+| RF47 | **POST** | `/assessments` | Criar nova avaliação em estado de `DRAFT` (Rascunho) | Sim | Professor |
 | RF | **GET** | `/assessments` | Listar avaliações (Filtros por turma, disciplina e status) | Sim | Coordenador, Professor |
 | RF | **GET** | `/assessments/{id}` | Visualizar detalhes e conteúdo da avaliação | Sim | Coordenador, Professor |
-| RF | **PUT** | `/assessments/{id}` | Editar conteúdo. Bloqueado se o status for Aprovado ou Publicado | Sim | Professor |
-| RF | **DELETE** | `/assessments/{id}` | Excluir avaliação. Permitido apenas para o autor se o status for Rascunho | Sim | Professor |
-| RF | **PATCH** | `/assessments/{id}/status` | Gerenciar ciclo de vida (Submeter, Aprovar, Solicitar ajuste, Publicar, Arquivar) | Sim | Coordenador, Professor |
-| RF | **POST** | `/assessments/{id}/schedule` | Associar a avaliação a uma data específica no cronograma da turma | Sim | Coordenador, Professor |
-| RF | **POST** | `/assessments/{id}/questions/ai-suggest` | Solicitar geração de questões via IA com base no escopo e plano de aula | Sim | Professor |
+| RF48 | **PUT** | `/assessments/{id}` | Editar conteúdo. Bloqueado se o status for Aprovado ou Publicado | Sim | Professor |
+| RF49 | **DELETE** | `/assessments/{id}` | Excluir avaliação. Permitido apenas para o autor se o status for Rascunho | Sim | Professor |
+| RF48 | **PATCH** | `/assessments/{id}/status` | Gerenciar ciclo de vida (Submeter, Aprovar, Solicitar ajuste, Publicar, Arquivar) | Sim | Coordenador, Professor |
+| RF51, RF53 | **POST** | `/assessments/{id}/schedule` | Associar a avaliação a uma data específica no cronograma da turma | Sim | Coordenador, Professor |
+| RF50 | **POST** | `/assessments/{id}/questions/ai-suggest` | Solicitar geração de questões via IA com base no escopo e plano de aula | Sim | Professor |
 
 ### Regra de negócio
 - Coordenador pode apenas retornar como REPROVADO, APROVADO, REVISAR e ARQUIVADO
